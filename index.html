@@ -1,0 +1,1069 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Аліса англійською</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#3347c9"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: one reading column; level switch + tabs on top; word sheet slides up from the bottom */
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --ink:#1b2136; --muted:#5e6680; --line:#dfe3ee;
+  --accent:#3347c9; --accent-soft:#e7eafb; --ok:#1f8a5b; --ok-soft:#e2f4eb; --bad:#c2413b; --bad-soft:#fbe7e5;
+  --read:"Literata",Georgia,"Times New Roman",serif;
+  --ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11131b; --surface:#1a1d29; --ink:#e7e9f2; --muted:#9aa1b9; --line:#2c3142;
+  --accent:#8c9bff; --accent-soft:#252b4a; --ok:#5fd09a; --ok-soft:#183427; --bad:#ff8a80; --bad-soft:#3a1f1e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11131b; --surface:#1a1d29; --ink:#e7e9f2; --muted:#9aa1b9; --line:#2c3142;
+  --accent:#8c9bff; --accent-soft:#252b4a; --ok:#5fd09a; --ok-soft:#183427; --bad:#ff8a80; --bad-soft:#3a1f1e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 120px}
+header{display:grid;gap:14px;margin-bottom:18px}
+h1{font-family:var(--read);font-weight:600;font-size:1.7rem;line-height:1.2;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:2px 0 0}
+.levels{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.levels span{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:4px}
+.chip{font:inherit;font-weight:700;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip small{font-weight:500;color:var(--muted);margin-left:4px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.chip[aria-pressed="true"] small{color:inherit;opacity:.8}
+.tabs{display:flex;border-bottom:1.5px solid var(--line);gap:4px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;margin-bottom:20px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tab{font:inherit;font-weight:700;background:none;border:0;color:var(--muted);padding:12px 12px 10px;border-bottom:3px solid transparent;margin-bottom:-1.5px;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--accent);border-color:var(--accent)}
+.tab .n{display:inline-block;min-width:20px;font-size:.75rem;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 6px;margin-left:4px;font-variant-numeric:tabular-nums}
+button:focus-visible,a:focus-visible,.w:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.parts{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scroll-snap-type:x mandatory}
+.part{flex:0 0 auto;scroll-snap-align:start;font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;min-width:0}
+.part b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.part[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.part .done{color:var(--ok)}
+.chap{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.chap span{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.chap select{font:inherit;font-weight:700;flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.nextbtn{justify-self:start}
+.book{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.book h2{font-family:var(--read);font-weight:600;font-size:1.3rem;margin:0 0 4px;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--muted);font-size:.85rem;margin-bottom:14px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 14px;background:var(--accent-soft);color:var(--accent);cursor:pointer}
+.btn.solid{background:var(--accent);color:var(--bg)}
+.text p{font-family:var(--read);font-size:1.16rem;line-height:1.75;margin:0 0 1em;max-width:62ch}
+.w{cursor:pointer;border-radius:3px}
+.w.k{text-decoration:underline dotted var(--muted);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.w:hover{background:var(--accent-soft)}
+.w.on{background:var(--accent);color:var(--bg)}
+.hint{font-size:.85rem;color:var(--muted);margin:4px 0 0}
+.quiz{margin-top:22px;display:grid;gap:16px}
+.quiz h3{margin:0;font-size:1.05rem}
+.q{display:grid;gap:8px}
+.q p{margin:0;font-weight:700}
+.q .uk{font-weight:500;color:var(--muted);font-size:.85rem}
+.opts{display:grid;gap:6px}
+.opt{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.result{font-weight:700}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.12);padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet .in{max-width:680px;margin:0 auto;display:grid;gap:10px}
+.sheet .row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sheet .en{font-family:var(--read);font-size:1.4rem;font-weight:600}
+.sheet .tr{font-size:1.1rem}
+.sheet .acts{display:flex;gap:8px;flex-wrap:wrap}
+.sheet a{color:var(--accent);font-weight:700}
+.close{margin-left:auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.flash{min-height:200px;display:grid;place-items:center;text-align:center;cursor:pointer;border:1.5px dashed var(--line);border-radius:14px;padding:20px;margin:12px 0;width:100%;font:inherit;background:var(--bg);color:var(--ink)}
+.flash .big{font-family:var(--read);font-size:2rem;font-weight:600}
+.flash .small{color:var(--muted);font-size:.9rem}
+.stats{display:flex;gap:14px;color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.vlist{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.vlist a{display:grid;gap:2px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.vlist a:hover{border-color:var(--accent)}
+.vlist b{color:var(--accent)}
+.vlist span{color:var(--muted);font-size:.9rem}
+.tips{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--accent-soft)}
+.tips ul{margin:6px 0 0;padding-left:20px}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.stopfab{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));font:inherit;font-weight:800;border:0;border-radius:999px;padding:10px 16px;background:var(--ink);color:var(--bg);box-shadow:0 6px 20px rgba(0,0,0,.2);cursor:pointer}
+.wl{margin-top:18px}
+.wl h3{margin:0 0 4px;font-size:1.05rem}
+.wlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.wlist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.wlist .say{padding:8px 11px}
+.wlist b{font-family:var(--read);font-size:1.1rem}
+.wlist .u{display:block;color:var(--muted);font-size:.88rem;font-weight:500;font-family:var(--ui)}
+.wlist a{color:var(--accent);font-weight:700;font-size:.85rem;text-decoration:none}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(20px);opacity:.6}}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Аліса в Країні чудес</h1>
+      <p class="sub">Уся книжка, 12 розділів, три рівні. Працює без інтернету</p>
+      <button class="btn solid" id="installBtn" hidden>📲 Встановити застосунок</button>
+    </div>
+    <div class="levels" id="levels"><span>Рівень</span></div>
+    <p class="hint" style="margin:0">Не знаєте свого рівня? Почніть з A1. Якщо текст здається легким, перемкніть на A2.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-read" data-view="read">Книжка</button>
+    <button class="tab" role="tab" id="t-cards" data-view="cards">Мої слова <span class="n" id="cnt">0</span></button>
+    <button class="tab" role="tab" id="t-video" data-view="video">Відео</button>
+  </nav>
+
+  <section id="v-read">
+    <label class="chap" for="chap"><span>Розділ</span><select id="chap"></select></label>
+    <div class="parts" id="parts"></div>
+    <article class="book">
+      <h2 id="ptitle"></h2>
+      <div class="meta"><span id="pmeta"></span><button class="btn" id="speak" hidden>▶ Слухати</button><span id="voiceNote"></span></div>
+      <div class="text" id="text"></div>
+      <p class="hint">Натисніть на будь-яке слово, щоб побачити переклад. Підкреслені слова є в словнику.</p>
+      <div class="quiz" id="quiz"></div>
+    </article>
+  </section>
+
+  <section id="v-cards" hidden></section>
+  <section id="v-video" hidden></section>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="in">
+    <div class="row"><span class="en" id="s-en"></span><span class="tr" id="s-tr"></span><button class="btn close" id="s-close" aria-label="Закрити">✕</button></div>
+    <div class="acts"><button class="btn solid" id="s-add">+ У мої слова</button><button class="btn" id="s-say">▶ Вимова</button><a id="s-cam" target="_blank" rel="noopener">Cambridge 🔊 ↗</a><a id="s-gt" target="_blank" rel="noopener">Google Перекладач ↗</a></div>
+  </div>
+</div>
+<button class="stopfab" id="stopfab" hidden>■ Стоп</button>
+
+<script>
+const LEVELS={A1:"початківець",A2:"базовий",B1:"середній"};
+
+const DICT={girl:"дівчинка",little:"маленький",sits:"сидить",sit:"сидіти",sitting:"сидіти",river:"річка",sister:"сестра",hot:"спекотний",day:"день",
+reads:"читає",reading:"читає",book:"книжка",pictures:"малюнки",picture:"малюнок",bored:"нудно (їй нудно)",fun:"весело, цікаво",thinks:"думає",thought:"подумала",sleepy:"сонний",
+suddenly:"раптом",rabbit:"кролик",white:"білий",runs:"біжить",ran:"побіг(ла)",past:"повз",pink:"рожевий",eyes:"очі",late:"запізнююсь (be late — запізнюватися)",dear:"(Oh dear!) — Ой лишенько!",
+takes:"бере, дістає",took:"дістав(ла)",watch:"годинник (наручний або кишеньковий)",pocket:"кишеня",surprised:"здивований",jumps:"стрибає",jumped:"схопилася, стрибнула",after:"за, слідом",
+conversations:"розмови",use:"користь",felt:"почувалася",strange:"дивний",shall:"(I shall be) — я буду",waistcoat:"жилет",never:"ніколи",before:"раніше",across:"через",field:"поле",
+tired:"втомлений",bank:"берег",once:"одного разу",twice:"двічі",wondering:"роздумувала",wonder:"цікаво, чи…",daisy:"ромашка",chain:"ланцюжок (daisy-chain — віночок)",worth:"вартий",trouble:"клопіт",
+remarkable:"незвичайний",actually:"насправді",hurried:"поспішив",feet:"ноги, ступні",burning:"що горить",curiosity:"цікавість",time:"час",disappear:"зникнути",disappeared:"зник",large:"великий",hole:"нора, яма",hedge:"живопліт",
+goes:"іде",too:"теж; занадто",deep:"глибокий",falls:"падає",fell:"впала",fall:"падіння; падати",fallen:"впала",falling:"падала",slowly:"повільно",sees:"бачить",shelves:"полиці",shelf:"полиця",walls:"стіни",jar:"банка",
+says:"каже",said:"сказав(ла)",orange:"апельсиновий",marmalade:"джем",empty:"порожній",sad:"сумний",sadly:"сумно",cat:"кіт, кішка",miss:"сумувати за",bump:"бух!",thump:"гуп!",heap:"купа",leaves:"листя",hurt:"забилася",
+straight:"прямо",tunnel:"тунель",stop:"зупинитися",well:"колодязь",around:"навколо",full:"повний",cupboards:"шафи",great:"великий",disappointment:"розчарування",miles:"милі",maybe:"можливо",right:"прямо, якраз",through:"крізь",
+earth:"Земля",tonight:"сьогодні ввечері",landed:"приземлилася",sticks:"палиці",dry:"сухий",over:"закінчилося",dipped:"різко пішов униз",moment:"мить",found:"знайшла",plenty:"багато",happen:"статися",next:"далі",
+sides:"стінки",filled:"заповнені",passed:"пролітала повз",labelled:"з написом",end:"кінець",aloud:"вголос",centre:"центр",somewhere:"десь",near:"біля",bit:"(not a bit) — анітрохи",
+hall:"зала",doors:"двері",door:"двері",locked:"замкнений",glass:"скло; скляний",table:"стіл",tiny:"крихітний",gold:"золотий",golden:"золотий",key:"ключ",finds:"знаходить",opens:"відчиняє",opened:"відчинила",
+behind:"за, позаду",lovely:"чудовий",loveliest:"найчарівніший",garden:"сад",flowers:"квіти",small:"малий",bottle:"пляшечка",label:"етикетка, напис",drink:"пити; випий",drinks:"п'є",smaller:"менший",high:"високо; заввишки",
+low:"низький",round:"навколо",curtain:"завіса, шторка",fifteen:"п'ятнадцять",ten:"десять",inches:"дюйми (1 дюйм ≈ 2,5 см)",tried:"спробувала",lock:"замок",fitted:"підійшов",bright:"яскравий",cool:"прохолодний",fountains:"фонтани",
+even:"навіть",head:"голова",doorway:"дверний отвір",marked:"позначений",poison:"отрута",tasted:"скуштувала",taste:"скуштувати",curious:"дивний",feeling:"відчуття",shutting:"складаюся",telescope:"телескоп",
+soon:"скоро",reach:"дістати",lit:"освітлений",row:"ряд",lamps:"лампи",hanging:"що висять",roof:"стеля, дах",middle:"середина",ever:"колись",legged:"ногий (three-legged — триногий)",solid:"суцільний",
+except:"крім",second:"другий",delight:"радість",led:"вела",passage:"прохід",knelt:"стала на коліна",along:"уздовж",longed:"дуже хотіла",wander:"бродити",among:"серед",beds:"клумби",letters:"літери",
+ventured:"наважилася",finished:"допила",indeed:"справді",alas:"на жаль",poor:"бідолашна",forgotten:"забула",possibly:"ніяк",nice:"смачний, приємний",sees_:"",again:"знову",ago:"тому",
+oh:"о!",no:"ні",now:"тепер",very:"дуже",think:"думати",began:"почала",close:"близько",nothing:"нічого",whether:"чи",getting:"вставати; ставати",
+makes:"робить",made:"зроблений",making:"плести, робити",looked:"подивилася",look:"дивитися",quite:"досить",gets:"стає",help:"допомога",
+cries:"плаче",cry:"плакати",cried:"заплакала; вигукнула",box:"коробочка",cake:"тістечко",words:"слова",eat:"їсти; з'їж",eats:"їсть",ate:"з'їла",bigger:"більший",big:"великий",tall:"високий",ceiling:"стеля",
+goodbye:"до побачення",good:"добрий (good-bye — до побачення)",bye:"бувай",tears:"сльози",pool:"калюжа, ставок",floor:"підлога",written:"написаний",currants:"родзинки",grow:"рости",grew:"виросла",
+curiouser:"чимдалі дивовижніше (жартівливе слово)",speak:"говорити",english:"англійська",hit:"вдарилася",nine:"дев'ять",far:"далеко",away:"геть, далеко",lying:"лежачи",eye:"око",gallons:"галони, цілі відра",
+beautifully:"гарно",creep:"проповзти",way:"шлях, спосіб",larger:"більший",largest:"найбільший",struck:"вдарилася",fact:"(in fact) насправді",hopeless:"безнадійний",shedding:"проливаючи",half:"половина",four:"чотири",reaching:"сягаючи",opening:"розсуваюся",
+comes:"приходить",back:"назад",gloves:"рукавички",fan:"віяло",fans:"обмахується",fanned:"обмахувалася",fanning:"обмахуючись",duchess:"герцогиня",angry:"сердитий",angrily:"сердито",please:"будь ласка",sir:"пане",scared:"наляканий",
+drops:"впускає",dropped:"впустив(ла)",hands:"руки",hand:"рука",closed:"зачинений",shut:"зачинений",splash:"плюх!",water:"вода",salty:"солоний",salt:"сіль; солоний",heard:"почула",wearing:"був одягнений у",clothes:"одяг",pair:"пара",
+wait:"чекати",waiting:"чекати",wanted:"хотіла",quiet:"тихий",voice:"голос",fast:"швидко",picked:"підняла",still:"досі",different:"інший",person:"людина",quickly:"швидко",shrinking:"зменшення; що зменшується",stopped:"припинилося",
+worse:"гірше",slipped:"послизнулася",foot:"нога, ступня",chin:"підборіддя",pattering:"тупотіння",distance:"далечінь",returning:"що повертався",splendidly:"розкішно",dressed:"одягнений",kid:"(kid gloves) лайкові рукавички",
+trotting:"дріботів",hurry:"поспіх",muttering:"бурмочучи",savage:"лютий",kept:"змусив",desperate:"у відчаї",anyone:"будь-хто",timid:"несміливий",started:"здригнувся",violently:"сильно",darkness:"темрява",hard:"щосили",
+queer:"дивний",changed:"змінена",night:"ніч",rapidly:"швидко",cause:"причина",holding:"тримала",hastily:"поспішно",avoid:"уникнути",altogether:"зовсім",wept:"виплакала",
+swims:"пливе",swim:"плавати",swam:"попливла",swimming:"плавати",something:"щось",animal:"тварина",animals:"тварини",mouse:"миша",hello:"привіт",answer:"відповідати",french:"французька; французький",means:"означає",
+sorry:"вибач",like:"любити; як",dogs:"собаки",dog:"собака",many:"багато",duck:"качка",dodo:"птах додо",parrot:"папуга",eagle:"орел",land:"суша, берег",splashing:"хлюпалося",walrus:"морж",hippopotamus:"бегемот",
+remembered:"згадала",only:"лише",understand:"розуміти",perhaps:"можливо",first:"перший",sentence:"речення",shook:"тремтіла",fear:"страх",forgot:"забула",birds:"птахи",lory:"лорі (папуга)",eaglet:"орлятко",
+creatures:"створіння",whole:"увесь",party:"компанія",shore:"берег",nearer:"ближче",inquisitively:"допитливо",daresay:"мабуть",lesson:"урок",sudden:"раптовий",leap:"стрибок",seemed:"здавалося",quiver:"тремтіти",
+fright:"переляк",beg:"(I beg your pardon) перепрошую",pardon:"вибачення",shrill:"пронизливий",passionate:"палкий",crowded:"переповнений",several:"кілька",rather:"досить",feelings:"почуття",understand_:"",
+hello_:"",ma:"(фр.) моя",est:"(фр.) є",chatte:"(фр.) кішка",o:"о!",fell_:""};
+
+const BOOK=[
+{title:"Білий Кролик",en:"The White Rabbit",
+ text:{
+ A1:["Alice is a little girl. She sits by the river with her sister. It is a hot day.",
+  "Her sister reads a book. The book has no pictures. Alice is bored. “A book with no pictures is not fun,” she thinks. She is sleepy.",
+  "Suddenly, a White Rabbit runs past her. The rabbit has pink eyes. It says, “Oh dear! Oh dear! I am late!”",
+  "Then the rabbit takes a watch out of its pocket. Alice is very surprised. A rabbit with a watch? She jumps up and runs after it."],
+ A2:["Alice was sitting by the river with her sister, and she was very bored. Her sister was reading a book, but it had no pictures and no conversations. “What is the use of a book without pictures?” Alice thought.",
+  "It was a hot day, and Alice felt sleepy. Suddenly, a White Rabbit with pink eyes ran past her.",
+  "That was not very strange. Alice did not think it was strange when the Rabbit said, “Oh dear! Oh dear! I shall be late!”",
+  "But then the Rabbit took a watch out of its waistcoat pocket and looked at it. Alice had never seen a rabbit with a pocket or a watch before! She jumped up and ran across the field after it."],
+ B1:["Alice was beginning to get very tired of sitting by her sister on the bank of the river with nothing to do. Once or twice she had looked into the book her sister was reading, but it had no pictures or conversations in it. “And what is the use of a book,” thought Alice, “without pictures or conversations?”",
+  "The hot day made her feel very sleepy, and she was wondering whether making a daisy-chain would be worth the trouble of getting up, when suddenly a White Rabbit with pink eyes ran close by her.",
+  "There was nothing very remarkable in that, and Alice did not think it very strange to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!”",
+  "But when the Rabbit actually took a watch out of its waistcoat pocket, looked at it, and hurried on, Alice jumped to her feet. She had never before seen a rabbit with either a waistcoat pocket or a watch. Burning with curiosity, she ran across the field after it, just in time to see it disappear down a large rabbit-hole under the hedge."]},
+ quiz:[{q:"Why is Alice bored?",uk:"Чому Алісі нудно?",o:["Her sister's book has no pictures","It is raining","She is hungry"],a:0},
+  {q:"What does the Rabbit take out of its pocket?",uk:"Що Кролик дістає з кишені?",o:["A key","A watch","An apple"],a:1},
+  {q:"What colour are the Rabbit's eyes?",uk:"Якого кольору очі в Кролика?",o:["Blue","Green","Pink"],a:2}]},
+{title:"Униз кролячою норою",en:"Down the Rabbit-Hole",
+ text:{
+ A1:["The rabbit goes into a big hole. Alice goes into the hole too.",
+  "The hole is very deep. Alice falls down, down, down. She falls very slowly.",
+  "She sees shelves on the walls. She takes a jar from a shelf. The jar says “ORANGE MARMALADE”. But the jar is empty! Alice is sad.",
+  "Alice thinks about her cat, Dinah. “I miss you, Dinah!” she says. Then, bump! She is on a heap of leaves. She is not hurt."],
+ A2:["The rabbit-hole went straight on like a tunnel, and then it suddenly went down. Alice did not have time to stop. She fell into a very deep well.",
+  "She was falling very slowly, so she had time to look around. The walls of the well were full of cupboards and shelves. She took a jar from one of the shelves. It said “ORANGE MARMALADE”, but to her great disappointment it was empty.",
+  "Down, down, down. “I wonder how many miles I've fallen?” she said. “Maybe I will fall right through the Earth!” Then she began to think about her cat. “Dinah will miss me very much tonight,” she said sadly.",
+  "Suddenly, thump! thump! She landed on a heap of sticks and dry leaves, and the fall was over. She was not hurt at all."],
+ B1:["The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment to think about stopping herself before she found herself falling down a very deep well.",
+  "Either the well was very deep, or she fell very slowly, for she had plenty of time as she went down to look about her and to wonder what was going to happen next. The sides of the well were filled with cupboards and book-shelves. She took down a jar from one of the shelves as she passed; it was labelled “ORANGE MARMALADE”, but to her great disappointment it was empty.",
+  "Down, down, down. Would the fall never come to an end? “I wonder how many miles I've fallen by this time?” she said aloud. “I must be getting somewhere near the centre of the Earth.” Then she began talking about her cat: “Dinah'll miss me very much tonight, I should think!”",
+  "Suddenly, thump! thump! down she came upon a heap of sticks and dry leaves, and the fall was over. Alice was not a bit hurt, and she jumped up on to her feet in a moment."]},
+ quiz:[{q:"Where does Alice go after the Rabbit?",uk:"Куди Аліса біжить за Кроликом?",o:["Into a house","Down a rabbit-hole","Into the river"],a:1},
+  {q:"What is in the jar?",uk:"Що в банці?",o:["Nothing, it is empty","Orange marmalade","A key"],a:0},
+  {q:"Who is Dinah?",uk:"Хто така Діна?",o:["Alice's sister","The Rabbit","Alice's cat"],a:2}]},
+{title:"Пляшечка з написом «Випий мене»",en:"Drink Me",
+ text:{
+ A1:["Alice is in a long hall. There are many doors in the hall. But all the doors are locked.",
+  "On a glass table, she sees a tiny gold key. She finds a very little door. The key opens it!",
+  "Behind the door is a lovely garden with flowers. But the door is too small for Alice. She is sad.",
+  "Now there is a little bottle on the table. The label says “DRINK ME”. Alice drinks. She gets smaller and smaller! But oh no! The key is on the table, and the table is very high now."],
+ A2:["Alice was in a long, low hall. There were doors all round the hall, but they were all locked. How was she going to get out again?",
+  "Suddenly she saw a little table made of glass. On it was a tiny golden key. Behind a low curtain she found a little door, about fifteen inches high. She tried the key in the lock, and it fitted!",
+  "Alice opened the door and looked through it into the loveliest garden you ever saw, with bright flowers and cool fountains. But she could not even get her head through the doorway.",
+  "She went back to the table and found a little bottle on it. The label said “DRINK ME”. It was not marked “poison”, so Alice tasted it. It was very nice! “What a curious feeling!” said Alice. “I'm shutting up like a telescope!” Soon she was only ten inches high. But now the key was on the table, and she was too small to reach it!"],
+ B1:["Alice found herself in a long, low hall, which was lit up by a row of lamps hanging from the roof. There were doors all round the hall, but they were all locked, and she walked sadly down the middle, wondering how she was ever to get out again.",
+  "Suddenly she came upon a little three-legged table, all made of solid glass. There was nothing on it except a tiny golden key. On the second time round, she came upon a low curtain, and behind it was a little door about fifteen inches high. She tried the little golden key in the lock, and to her great delight it fitted!",
+  "Alice opened the door and found that it led into a small passage. She knelt down and looked along the passage into the loveliest garden you ever saw. How she longed to wander about among those beds of bright flowers and those cool fountains! But she could not even get her head through the doorway.",
+  "She went back to the table and found a little bottle on it, with a paper label that said “DRINK ME” in large letters. It was not marked “poison”, so Alice ventured to taste it, and finding it very nice, she very soon finished it off. “What a curious feeling!” said Alice. “I must be shutting up like a telescope.” And so it was indeed: she was now only ten inches high. But, alas for poor Alice! When she got to the door, she found she had forgotten the little golden key, and when she went back to the table for it, she found she could not possibly reach it."]},
+ quiz:[{q:"What does Alice find on the glass table?",uk:"Що Аліса знаходить на скляному столі?",o:["A tiny golden key","A bottle of milk","A watch"],a:0},
+  {q:"What can she see through the little door?",uk:"Що вона бачить крізь маленькі двері?",o:["The river","A lovely garden","Her sister"],a:1},
+  {q:"What happens after she drinks from the bottle?",uk:"Що стається, коли вона п'є з пляшечки?",o:["She gets very tall","She falls asleep","She gets very small"],a:2}]},
+{ch:2,title:"Тістечко з написом «З'їж мене»",en:"Eat Me",
+ text:{
+ A1:["Alice is very small now. She sits down and cries.",
+  "Then she sees a little box under the table. In the box there is a small cake. On the cake are the words “EAT ME”.",
+  "Alice eats the cake. She gets bigger and bigger! Now she is very, very tall. Her head is near the ceiling. She cannot see her feet!",
+  "“Goodbye, feet!” says Alice. She takes the little gold key. But now she is too big for the little door. She sits down and cries again. She cries and cries. Her tears make a big pool on the floor."],
+ A2:["Soon Alice saw a little glass box under the table. She opened it and found a very small cake. On the cake, the words “EAT ME” were written in currants. “Well, I'll eat it,” said Alice. “If it makes me bigger, I can reach the key. If it makes me smaller, I can go under the door.”",
+  "She ate the cake, and very soon she began to grow. “Curiouser and curiouser!” cried Alice. She was so surprised that she forgot how to speak good English.",
+  "She grew and grew until her head hit the ceiling of the hall. Now she was more than nine feet high! When she looked down at her feet, they were so far away that she said, “Goodbye, feet!”",
+  "She took the little golden key and hurried to the garden door. But now she could only look through it with one eye, lying on the floor. She sat down and began to cry. She cried gallons of tears, until there was a large pool all round her."],
+ B1:["Soon her eye fell on a little glass box that was lying under the table. She opened it, and found in it a very small cake, on which the words “EAT ME” were beautifully marked in currants. “Well, I'll eat it,” said Alice, “and if it makes me grow larger, I can reach the key; and if it makes me grow smaller, I can creep under the door; so either way I'll get into the garden.”",
+  "She ate a little bit, and very soon finished off the cake. “Curiouser and curiouser!” cried Alice (she was so much surprised that for the moment she quite forgot how to speak good English). “Now I'm opening out like the largest telescope that ever was! Good-bye, feet!”",
+  "Just then her head struck against the roof of the hall: in fact she was now more than nine feet high, and she at once took up the little golden key and hurried off to the garden door.",
+  "Poor Alice! It was as much as she could do, lying down on one side, to look through into the garden with one eye; but to get through was more hopeless than ever. She sat down and began to cry again, shedding gallons of tears, until there was a large pool all round her, about four inches deep and reaching half down the hall."]},
+ quiz:[{q:"What is written on the cake?",uk:"Що написано на тістечку?",o:["DRINK ME","EAT ME","OPEN ME"],a:1},
+  {q:"What happens after Alice eats the cake?",uk:"Що стається, коли Аліса з'їдає тістечко?",o:["She gets very tall","She gets very small","She falls asleep"],a:0},
+  {q:"What makes the big pool?",uk:"Звідки взялася велика калюжа?",o:["Rain","A river","Alice's tears"],a:2}]},
+{ch:2,title:"Віяло й рукавички",en:"The Fan and the Gloves",
+ text:{
+ A1:["Then the White Rabbit comes back. He has white gloves and a fan. “Oh! The Duchess! She will be angry! I am late!” he says.",
+  "Alice says, “Please, sir…” The Rabbit is very scared. He drops the gloves and the fan and runs away.",
+  "Alice takes the fan. It is hot in the hall, so she fans herself. Then she looks at her hands. Oh! She is small again!",
+  "Alice runs to the little door. But the door is closed, and the key is on the table again. Then, splash! Alice falls into water. It is salty water. It is the pool of her tears!"],
+ A2:["After some time, Alice heard little feet. It was the White Rabbit again. He was wearing nice clothes, and he had a pair of white gloves in one hand and a big fan in the other. “Oh! The Duchess, the Duchess! She will be so angry if I make her wait!” he said.",
+  "Alice wanted help, so she said in a quiet voice, “If you please, sir…” The Rabbit jumped, dropped the gloves and the fan, and ran away into the dark as fast as he could.",
+  "Alice picked up the fan and the gloves. The hall was very hot, so she fanned herself. “How strange everything is today!” she said. “Am I still me? Or am I a different person?” Then she looked at her hands and saw that she had put on one of the Rabbit's little gloves. She was getting small again!",
+  "She quickly dropped the fan, and the shrinking stopped. She ran to the little door, but it was shut, and the golden key was on the glass table again. “Things are worse than ever!” thought Alice. Just then her foot slipped, and splash! She was up to her chin in salt water. It was the pool of tears that she had cried when she was nine feet high!"],
+ B1:["After a time she heard a little pattering of feet in the distance. It was the White Rabbit returning, splendidly dressed, with a pair of white kid gloves in one hand and a large fan in the other. He came trotting along in a great hurry, muttering to himself, “Oh! the Duchess, the Duchess! Oh! won't she be savage if I've kept her waiting!”",
+  "Alice felt so desperate that she was ready to ask help of anyone, so when the Rabbit came near her, she began, in a low, timid voice, “If you please, sir…” The Rabbit started violently, dropped the white kid gloves and the fan, and hurried away into the darkness as hard as he could go.",
+  "Alice took up the fan and gloves, and, as the hall was very hot, she kept fanning herself all the time she went on talking: “Dear, dear! How queer everything is today! I wonder if I've been changed in the night?” As she said this, she looked down at her hands, and was surprised to see that she had put on one of the Rabbit's little white kid gloves. She was shrinking rapidly!",
+  "She soon found out that the cause of this was the fan she was holding, and she dropped it hastily, just in time to avoid shrinking away altogether. She ran back to the little door, but it was shut again, and the little golden key was lying on the glass table as before. Just then her foot slipped, and in another moment, splash! she was up to her chin in salt water. It was the pool of tears which she had wept when she was nine feet high."]},
+ quiz:[{q:"What does the Rabbit drop?",uk:"Що впускає Кролик?",o:["A key and a bottle","Gloves and a fan","His watch"],a:1},
+  {q:"Why does Alice get small again?",uk:"Чому Аліса знову стає маленькою?",o:["Because of the fan","Because of the cake","Because she is sad"],a:0},
+  {q:"Where does Alice fall?",uk:"Куди падає Аліса?",o:["Into the river","Down a rabbit-hole","Into the pool of her tears"],a:2}]},
+{ch:2,title:"Миша в калюжі сліз",en:"The Mouse in the Pool",
+ text:{
+ A1:["Alice swims in the pool. Then she sees something in the water. Is it a big animal? No, it is a little mouse.",
+  "“Hello, Mouse!” says Alice. The mouse does not answer. “Maybe it is a French mouse,” Alice thinks. So she says in French, “Où est ma chatte?” That means “Where is my cat?”",
+  "The mouse jumps in the water. It is very scared! “Oh, sorry!” says Alice. “You do not like cats!” “No, I do not like cats!” says the mouse. “And I do not like dogs!”",
+  "Now there are many animals in the pool: a duck, a dodo, a parrot, an eagle and more. Alice swims to the land, and all the animals swim after her."],
+ A2:["Alice was swimming in the pool when she heard something splashing near her. At first she thought it was a walrus or a hippopotamus. Then she remembered how small she was, and she saw that it was only a mouse.",
+  "“O Mouse, do you know the way out of this pool?” said Alice. The Mouse looked at her but said nothing. “Perhaps it doesn't understand English,” thought Alice. “Maybe it is a French mouse.” So she said the first sentence from her French book: “Où est ma chatte?” which means “Where is my cat?”",
+  "The Mouse jumped out of the water and shook with fear. “Oh, I'm sorry!” cried Alice. “I forgot that you don't like cats.” “Not like cats!” cried the Mouse angrily. “Would YOU like cats if you were me?” Then Alice talked about a nice little dog, but that made the Mouse even more afraid.",
+  "By now the pool was full of birds and animals that had fallen into it: a Duck and a Dodo, a Lory and an Eaglet, and many other strange creatures. Alice led the way, and the whole party swam to the shore."],
+ B1:["Just then she heard something splashing about in the pool a little way off, and she swam nearer to make out what it was. At first she thought it must be a walrus or hippopotamus, but then she remembered how small she was now, and she soon made out that it was only a mouse that had slipped in like herself.",
+  "“Would it be of any use, now,” thought Alice, “to speak to this mouse?” So she began: “O Mouse, do you know the way out of this pool? I am very tired of swimming about here, O Mouse!” The Mouse looked at her rather inquisitively, but it said nothing. “Perhaps it doesn't understand English,” thought Alice; “I daresay it's a French mouse.” So she began again: “Où est ma chatte?” which was the first sentence in her French lesson-book.",
+  "The Mouse gave a sudden leap out of the water, and seemed to quiver all over with fright. “Oh, I beg your pardon!” cried Alice hastily, afraid that she had hurt the poor animal's feelings. “I quite forgot you didn't like cats.” “Not like cats!” cried the Mouse, in a shrill, passionate voice. “Would YOU like cats if you were me?”",
+  "The pool was getting quite crowded with the birds and animals that had fallen into it: there were a Duck and a Dodo, a Lory and an Eaglet, and several other curious creatures. Alice led the way, and the whole party swam to the shore."]},
+ quiz:[{q:"Who is in the pool with Alice?",uk:"Хто в калюжі разом з Алісою?",o:["The White Rabbit","A mouse","Dinah the cat"],a:1},
+  {q:"What does “Où est ma chatte?” mean?",uk:"Що означає «Où est ma chatte?»",o:["Where is my cat?","Hello, Mouse!","I am lost"],a:0},
+  {q:"What does the Mouse NOT like?",uk:"Чого НЕ любить Миша?",o:["Water","French","Cats and dogs"],a:2}]}
+];
+
+const VIDEOS={
+ A1:[{t:"BBC Learning English для початківців",d:"Короткі уроки від BBC: слова, фрази, вимова.",q:"BBC Learning English beginners"},
+  {t:"Аліса в Країні чудес простою англійською",d:"Ця ж історія для дітей і початківців. Ви вже знаєте сюжет, тому розуміти буде легше.",q:"Alice in Wonderland story in English for beginners"},
+  {t:"English Singsing",d:"Дуже прості діалоги й пісеньки. Підходить, щоб звикнути до звучання мови.",q:"English Singsing"},
+  {t:"Повільна англійська на слух",d:"Аудіювання рівня A1 з повільним мовленням.",q:"English listening practice A1 slow"}],
+ A2:[{t:"VOA: Let's Learn English",d:"Серіал-курс від VOA Learning English. Прості сцени з життя, повільне мовлення.",q:"VOA Learning English Let's Learn English"},
+  {t:"BBC: English in a Minute",d:"Хвилинні пояснення фраз і граматики.",q:"BBC Learning English English In A Minute"},
+  {t:"Аліса: адаптована аудіокнига",d:"Адаптовані версії книжки для рівня A2, щоб послухати те, що ви читаєте.",q:"Alice in Wonderland graded reader level 2 audiobook"},
+  {t:"Аудіювання A2",d:"Короткі тексти з субтитрами.",q:"English listening practice A2"}],
+ B1:[{t:"BBC: 6 Minute English",d:"Шість хвилин живої розмови на цікаві теми, з поясненням слів.",q:"BBC Learning English 6 Minute English"},
+  {t:"Easy English",d:"Вуличні інтерв'ю зі справжніми людьми, з субтитрами англійською.",q:"Easy English street interviews"},
+  {t:"Аліса: оригінальна аудіокнига",d:"Повний оригінальний текст. Слухайте розділ, який щойно прочитали на рівні B1.",q:"Alice's Adventures in Wonderland audiobook"},
+  {t:"VOA: News Words",d:"Слова з новин, пояснені за хвилину.",q:"VOA Learning English News Words"}]
+};
+
+const CHAPTERS={1:["Down the Rabbit-Hole","Униз кролячою норою"],2:["The Pool of Tears","Калюжа сліз"],3:["A Caucus-Race and a Long Tale","Перегони по колу"],4:["The Rabbit Sends in a Little Bill","Кролик посилає Білла"],5:["Advice from a Caterpillar","Порада Гусениці"],6:["Pig and Pepper","Порося і перець"],7:["A Mad Tea-Party","Божевільне чаювання"],8:["The Queen's Croquet-Ground","Королівський крокет"],9:["The Mock Turtle's Story","Історія Фальшивого Черепаха"],10:["The Lobster Quadrille","Кадриль з омарами"],11:["Who Stole the Tarts?","Хто вкрав пиріжки?"],12:["Alice's Evidence","Свідчення Аліси"]};
+BOOK.push(
+{ch:3,title:"Найсухіша історія",en:"The Driest Story",
+ text:{
+ A1:["Alice and the animals are on the shore. They are all very wet and cold.",
+  "“How can we get dry?” they ask. The Mouse says, “Sit down and listen to me! I will make you dry!”",
+  "The Mouse tells a story about old kings. It is a very dry, boring story. “This is the driest story I know,” says the Mouse.",
+  "“How do you feel now, my dear?” the Mouse asks Alice. “I am still very wet,” says Alice sadly."],
+ A2:["The birds and animals stood on the shore. They were all wet, cold and unhappy. The first question was how to get dry again.",
+  "At last the Mouse, who seemed important, called out, “Sit down, all of you, and listen to me! I'll soon make you dry enough!” They all sat down in a large ring, with the Mouse in the middle.",
+  "“Ahem!” said the Mouse. “Are you all ready? This is the driest thing I know.” And it began a very boring history lesson about William the Conqueror and old English kings.",
+  "After some time, the Mouse turned to Alice. “How are you getting on now, my dear?” “As wet as ever,” said Alice in a sad voice. “It doesn't seem to dry me at all.”"],
+ B1:["They were indeed a strange-looking party that gathered on the bank: the birds with draggled feathers, the animals with their fur clinging close to them, and all dripping wet, cross, and uncomfortable.",
+  "The first question of course was how to get dry again. At last the Mouse, who seemed to be a person of authority among them, called out, “Sit down, all of you, and listen to me! I'll soon make you dry enough!” They all sat down at once, in a large ring, with the Mouse in the middle.",
+  "“Ahem!” said the Mouse with an important air. “Are you all ready? This is the driest thing I know. Silence all round, if you please!” And it began a long and very dull history of William the Conqueror and the English nobles.",
+  "“How are you getting on now, my dear?” it continued, turning to Alice as it spoke. “As wet as ever,” said Alice in a melancholy tone: “it doesn't seem to dry me at all.”"]},
+ quiz:[{q:"Why are the animals unhappy?",uk:"Чому тварини нещасні?",o:["They are hungry","They are wet and cold","They are lost"],a:1},
+  {q:"What does the Mouse tell?",uk:"Що розповідає Миша?",o:["A boring history story","A funny joke","A song"],a:0},
+  {q:"Is Alice dry after the story?",uk:"Чи висохла Аліса після історії?",o:["Yes, completely","Yes, a little","No, she is still wet"],a:2}]},
+{ch:3,title:"Перегони по колу",en:"The Caucus-Race",
+ text:{
+ A1:["The Dodo has an idea. “Let's have a race!” he says. “It will make us dry.”",
+  "The Dodo draws a big circle. Everybody runs round and round. They start when they like and stop when they like.",
+  "After half an hour, they are all dry. “Who is the winner?” they ask. The Dodo thinks for a long time. “Everybody is a winner, and all must have prizes!”",
+  "“But who gives the prizes?” “She does!” says the Dodo and points at Alice. Alice has a box of sweets in her pocket. She gives a sweet to every animal. Her own prize is her thimble."],
+ A2:["“The best thing to get us dry,” said the Dodo, “would be a Caucus-race.” “What is a Caucus-race?” asked Alice. “The best way to explain it is to do it,” said the Dodo.",
+  "First it marked out a race-course in a sort of circle. Then all the party stood here and there along the course. There was no “One, two, three, and away!” Everybody began running when they liked and stopped when they liked.",
+  "After half an hour, they were all quite dry again. The Dodo suddenly called out, “The race is over!” and they all asked, “But who has won?” The Dodo thought for a long time and at last said, “Everybody has won, and all must have prizes.”",
+  "“But who will give the prizes?” they all asked. “Why, she, of course,” said the Dodo, pointing at Alice. Alice found a box of comfits (little sweets) in her pocket and gave one to each animal. And her own prize? The Dodo very seriously gave her back her own thimble!"],
+ B1:["“In that case,” said the Dodo solemnly, rising to its feet, “the best thing to get us dry would be a Caucus-race.” “What is a Caucus-race?” said Alice. “Why,” said the Dodo, “the best way to explain it is to do it.”",
+  "First it marked out a race-course, in a sort of circle (“the exact shape doesn't matter,” it said), and then all the party were placed along the course, here and there. There was no “One, two, three, and away,” but they began running when they liked, and left off when they liked, so that it was not easy to know when the race was over.",
+  "However, when they had been running half an hour or so, and were quite dry again, the Dodo suddenly called out “The race is over!” and they all crowded round it, panting, and asking, “But who has won?” The Dodo thought for a long time with one finger pressed upon its forehead, and at last said, “Everybody has won, and all must have prizes.”",
+  "“But who is to give the prizes?” quite a chorus of voices asked. “Why, she, of course,” said the Dodo, pointing to Alice. In despair, Alice put her hand in her pocket and pulled out a box of comfits, and handed them round as prizes. Her own prize was her own thimble, which the Dodo solemnly presented to her, and all the animals cheered."]},
+ quiz:[{q:"Who has the idea of a race?",uk:"Кому спадає на думку влаштувати перегони?",o:["The Mouse","The Dodo","Alice"],a:1},
+  {q:"How do they run?",uk:"Як вони бігають?",o:["In a circle","In a straight line","Up a tree"],a:0},
+  {q:"Who wins the race?",uk:"Хто перемагає?",o:["The Dodo","Nobody","Everybody"],a:2}]},
+{ch:3,title:"Довга історія Миші",en:"The Mouse's Tale",
+ text:{
+ A1:["The Mouse wants to tell its story. “It is a long and sad tale,” says the Mouse. Alice looks at the Mouse's tail. “It is a long tail,” she thinks. “But why is it sad?”",
+  "Alice does not listen well. The Mouse is angry and walks away. “Please come back!” says Alice. But the Mouse does not come back.",
+  "“I want my cat Dinah here!” says Alice. “She can catch mice and birds very fast!” The birds and animals are scared. One by one, they all go home.",
+  "Now Alice is alone. “Why did I talk about Dinah?” she thinks. She is sad and she cries a little. Then she hears little feet again."],
+ A2:["“You promised to tell me your history,” said Alice. “Mine is a long and a sad tale!” said the Mouse, sighing. “It is a long tail, certainly,” said Alice, looking down at the Mouse's tail. “But why do you call it sad?”",
+  "The Mouse told its story, but Alice was thinking about tails, not tales. “You are not listening!” said the Mouse angrily. It got up and walked away. “Please come back and finish your story!” Alice called, but the Mouse only walked faster.",
+  "“I wish I had our Dinah here!” said Alice. “She would soon bring it back! And she is so good at catching birds!” Her words made the birds and animals very nervous. One by one, they all left, and soon Alice was alone.",
+  "“I wish I hadn't mentioned Dinah!” she said to herself. “Nobody seems to like her down here.” Poor Alice began to cry again. But after a while she heard a little pattering of feet in the distance."],
+ B1:["“You promised to tell me your history, you know,” said Alice. “Mine is a long and a sad tale!” said the Mouse, turning to Alice, and sighing. “It is a long tail, certainly,” said Alice, looking down with wonder at the Mouse's tail; “but why do you call it sad?” And she kept on puzzling about it while the Mouse was speaking.",
+  "“You are not attending!” said the Mouse to Alice severely. “What are you thinking of?” “I beg your pardon,” said Alice very humbly. But the Mouse was offended. It growled, got up and walked away. “Please come back and finish your story!” Alice called after it, but the Mouse only shook its head impatiently and walked a little quicker.",
+  "“I wish I had our Dinah here, I know I do!” said Alice aloud. “She'd soon fetch it back! And she's such a capital one for catching mice, and oh, you ought to see her after the birds!” This speech caused a remarkable sensation among the party. Some of the birds hurried off at once, and on various excuses they all moved off, until Alice was soon left alone.",
+  "“I wish I hadn't mentioned Dinah!” she said to herself in a melancholy tone. “Nobody seems to like her, down here.” And here poor Alice began to cry again, for she felt very lonely and low-spirited. In a little while, however, she again heard a little pattering of footsteps in the distance."]},
+ quiz:[{q:"Alice hears “tale”. What does she think of?",uk:"Аліса чує «tale» (історія). Про що вона думає?",o:["A book","The Mouse's tail","A song"],a:1},
+  {q:"Why does the Mouse walk away?",uk:"Чому Миша йде геть?",o:["Alice does not listen","It is hungry","It is tired"],a:0},
+  {q:"Why do the birds leave?",uk:"Чому птахи йдуть?",o:["It is raining","They are dry now","Alice talks about her cat"],a:2}]},
+
+{ch:4,title:"Будиночок Білого Кролика",en:"The White Rabbit's House",
+ text:{
+ A1:["The White Rabbit comes back. He is looking for his gloves and his fan. He sees Alice. “Mary Ann!” he says. “Run home and get my gloves and my fan! Quick!”",
+  "Alice is surprised. “He thinks I am Mary Ann,” she thinks. But she runs to the Rabbit's little house.",
+  "In the house, she finds the fan and the gloves. She also finds a little bottle. There are no words on it, but Alice drinks.",
+  "Oh no! Alice gets bigger and bigger. Soon her head is on the ceiling. She puts one arm out of the window and one foot up the chimney. She cannot move!"],
+ A2:["It was the White Rabbit, looking for something. “The Duchess! She'll kill me! Where can I have dropped them?” Alice knew he was looking for the fan and the gloves. Then the Rabbit saw her and called out angrily, “Why, Mary Ann, what are you doing here? Run home this moment and get me a pair of gloves and a fan! Quick, now!”",
+  "Alice was so frightened that she ran off at once. “He thinks I'm his housemaid,” she said to herself. Soon she came to a neat little house with a bright brass plate on the door: W. RABBIT.",
+  "Inside, on a table by the window, she found a fan and two or three pairs of tiny white gloves. She also saw a little bottle. There was no label this time, but she drank from it anyway. “I know something interesting always happens when I eat or drink anything,” she thought.",
+  "It happened very quickly! She grew and grew, and soon her head was pressing against the ceiling. She had to kneel on the floor, then lie down. At last she put one arm out of the window and one foot up the chimney. “Now I can do no more, whatever happens,” she said."],
+ B1:["It was the White Rabbit, trotting slowly back again, and looking anxiously about as it went, as if it had lost something; and she heard it muttering to itself, “The Duchess! The Duchess! She'll get me executed, as sure as ferrets are ferrets! Where can I have dropped them, I wonder?” Very soon the Rabbit noticed Alice, and called out to her in an angry tone, “Why, Mary Ann, what are you doing out here? Run home this moment, and fetch me a pair of gloves and a fan! Quick, now!”",
+  "Alice was so much frightened that she ran off at once in the direction it pointed to, without trying to explain the mistake it had made. “He took me for his housemaid,” she said to herself as she ran. As she said this, she came upon a neat little house, on the door of which was a bright brass plate with the name “W. RABBIT” engraved upon it.",
+  "She found her way into a tidy little room with a table in the window, and on it a fan and two or three pairs of tiny white kid gloves. Her eye fell upon a little bottle that stood near the looking-glass. There was no label this time with the words “DRINK ME,” but nevertheless she uncorked it and put it to her lips. “I know something interesting is sure to happen,” she said to herself, “whenever I eat or drink anything.”",
+  "It did so indeed, and much sooner than she had expected: before she had drunk half the bottle, she found her head pressing against the ceiling. She went on growing, and growing, and very soon had to kneel down on the floor; and as a last resource, she put one arm out of the window, and one foot up the chimney, and said to herself, “Now I can do no more, whatever happens. What will become of me?”"]},
+ quiz:[{q:"Who does the Rabbit think Alice is?",uk:"За кого Кролик приймає Алісу?",o:["The Duchess","His housemaid Mary Ann","A mouse"],a:1},
+  {q:"What does Alice find in the house?",uk:"Що Аліса знаходить у будиночку?",o:["Gloves, a fan and a bottle","A cake and a key","A cat"],a:0},
+  {q:"What happens when she drinks?",uk:"Що стається, коли вона п'є?",o:["She falls asleep","She gets very small","She gets very big"],a:2}]},
+{ch:4,title:"Ящірка Білл",en:"Bill the Lizard",
+ text:{
+ A1:["The Rabbit comes to his house. “Mary Ann! Bring me my gloves!” But the door does not open. Alice's arm is in the way.",
+  "The Rabbit has an idea. “Bill! Go down the chimney!” Bill is a little lizard.",
+  "Alice hears Bill in the chimney. She kicks with her foot. Bill flies up into the sky! “There goes Bill!” shout the animals.",
+  "“Let's burn the house down!” says the Rabbit. “No!” shouts Alice. “If you do, I will send Dinah after you!” Everybody is quiet."],
+ A2:["Soon the Rabbit came to the door and tried to open it, but Alice's elbow was pressed hard against it. “Then I'll go round and get in at the window,” said the Rabbit. Alice waited, then suddenly spread out her hand and made a grab in the air. She heard a little scream, a fall, and a crash of broken glass.",
+  "Then she heard the Rabbit talking to his gardener, Pat, and to someone called Bill. They brought a ladder. “Bill's got to go down the chimney,” they decided. Bill was a little lizard, and he did not look happy about it.",
+  "Alice drew her foot as far down the chimney as she could and waited. When she heard a little animal scratching about close above her, she gave one sharp kick. “There goes Bill!” cried a chorus of voices. Poor Bill flew up out of the chimney like a rocket.",
+  "“We must burn the house down!” said the Rabbit. “If you do, I'll set Dinah at you!” Alice shouted as loudly as she could. There was a dead silence at once. “I wonder what they will do next,” thought Alice."],
+ B1:["Presently the Rabbit came up to the door, and tried to open it; but, as the door opened inwards, and Alice's elbow was pressed hard against it, that attempt proved a failure. Alice heard it say to itself “Then I'll go round and get in at the window.” “That you won't,” thought Alice, and she suddenly spread out her hand, and made a snatch in the air. She did not get hold of anything, but she heard a little shriek and a fall, and a crash of broken glass.",
+  "Next came an angry voice, the Rabbit's, “Pat! Pat! Where are you?” and then a great deal of talking about a ladder, and about who was to go down the chimney. “Here, Bill! The master says you're to go down the chimney!” Bill, it seemed, was a little lizard, and nobody else wanted the job.",
+  "Alice drew her foot as far down the chimney as she could, and waited till she heard a little animal scratching and scrambling about in the chimney close above her; then she gave one sharp kick, and waited to see what would happen next. The first thing she heard was a general chorus of “There goes Bill!” and then a confusion of voices, “Catch him, you by the hedge!” “Hold up his head!”",
+  "“We must burn the house down!” said the Rabbit's voice; and Alice called out as loud as she could, “If you do, I'll set Dinah at you!” There was a dead silence instantly, and Alice thought to herself, “I wonder what they will do next! If they had any sense, they'd take the roof off.”"]},
+ quiz:[{q:"Who goes down the chimney?",uk:"Хто лізе в димар?",o:["The Rabbit","Bill the lizard","Pat the gardener"],a:1},
+  {q:"What does Alice do to Bill?",uk:"Що Аліса робить з Біллом?",o:["She kicks him out","She gives him tea","She helps him"],a:0},
+  {q:"Why does everybody go quiet?",uk:"Чому всі замовкають?",o:["It is night","The Queen comes","Alice says she will send Dinah"],a:2}]},
+{ch:4,title:"Камінці-тістечка",en:"The Little Cakes",
+ text:{
+ A1:["The animals throw little stones into the house. On the floor, the stones turn into little cakes!",
+  "Alice eats a cake. She gets small again! She runs out of the house and into a big wood.",
+  "In the wood, there is a very big puppy. It is only a puppy, but it is much bigger than Alice now! Alice is scared. She plays with the puppy and a stick. Then she runs away.",
+  "Alice is tired. She sees a big mushroom. She looks on top of the mushroom, and there is a big blue caterpillar."],
+ A2:["Soon a shower of little pebbles came flying in at the window, and some of them hit her in the face. Alice noticed with surprise that the pebbles were all turning into little cakes as they lay on the floor.",
+  "“If I eat one of these cakes,” she thought, “it's sure to make some change in my size.” So she ate one and began to shrink at once. As soon as she was small enough, she ran out of the house, past the crowd of animals, and into a thick wood.",
+  "In the wood, an enormous puppy was looking down at her with large round eyes. Alice was very small now, so it was like a giant! She was terribly frightened. She held out a little stick, and the puppy jumped at it happily. While it was playing, Alice ran away until she could not hear its bark.",
+  "“The first thing I've got to do,” said Alice, “is to grow to my right size again.” She looked around and saw a large mushroom, about the same height as herself. She stood on tiptoe and looked over the top of it. There sat a large blue caterpillar, quietly smoking a long pipe."],
+ B1:["In a minute or two, a shower of little pebbles came rattling in at the window, and some of them hit her in the face. Alice noticed, with some surprise, that the pebbles were all turning into little cakes as they lay on the floor, and a bright idea came into her head. “If I eat one of these cakes,” she thought, “it's sure to make some change in my size; and as it can't possibly make me larger, it must make me smaller, I suppose.”",
+  "So she swallowed one of the cakes, and was delighted to find that she began shrinking directly. As soon as she was small enough to get through the door, she ran out of the house, and found quite a crowd of little animals and birds waiting outside. They all made a rush at Alice the moment she appeared; but she ran off as hard as she could, and soon found herself safe in a thick wood.",
+  "An enormous puppy was looking down at her with large round eyes, and feebly stretching out one paw, trying to touch her. Alice was terribly frightened all the time at the thought that it might be hungry. Hardly knowing what she did, she picked up a little bit of stick, and held it out to the puppy; whereupon the puppy jumped into the air with a yelp of delight, and rushed at the stick. Alice took the chance to escape, and ran till the puppy's bark sounded quite faint in the distance.",
+  "“The first thing I've got to do,” said Alice to herself, as she wandered about in the wood, “is to grow to my right size again.” There was a large mushroom growing near her, about the same height as herself. She stretched herself up on tiptoe, and peeped over the edge of the mushroom, and her eyes immediately met those of a large blue caterpillar, that was sitting on the top with its arms folded, quietly smoking a long hookah."]},
+ quiz:[{q:"What do the stones turn into?",uk:"На що перетворюються камінці?",o:["Little cakes","Keys","Flowers"],a:0},
+  {q:"What does Alice meet in the wood?",uk:"Кого Аліса зустрічає в лісі?",o:["A cat","A very big puppy","A bird"],a:1},
+  {q:"Who is sitting on the mushroom?",uk:"Хто сидить на грибі?",o:["The Mouse","The White Rabbit","A blue caterpillar"],a:2}]},
+
+{ch:5,title:"«Хто ти така?»",en:"Who Are You?",
+ text:{
+ A1:["The Caterpillar looks at Alice. “Who are you?” it asks.",
+  "“I… I don't know,” says Alice. “I know who I was this morning. But I am big, then small, then big again. It is very strange!”",
+  "“It is not strange,” says the Caterpillar. “Who are you?” Alice is angry. “I think you must tell me who you are first!” she says, and she walks away.",
+  "“Come back!” says the Caterpillar. “I have something important to say!” Alice comes back. “Keep your temper,” says the Caterpillar. That means: do not get angry."],
+ A2:["The Caterpillar and Alice looked at each other for some time in silence. At last the Caterpillar took the pipe out of its mouth and said in a slow, sleepy voice, “Who are you?”",
+  "“I hardly know, sir, just at present,” Alice replied shyly. “I knew who I was when I got up this morning, but I think I must have changed several times since then. Being so many different sizes in a day is very confusing.” “It isn't,” said the Caterpillar.",
+  "“Well, perhaps you haven't found it so yet,” said Alice. “But when you have to turn into a butterfly some day, I think you'll feel it a little strange.” “Not a bit,” said the Caterpillar. “Who are you?” Alice felt a little angry. “I think you ought to tell me who you are, first,” she said, and turned away.",
+  "“Come back!” the Caterpillar called after her. “I've something important to say!” This sounded promising, so Alice turned and came back again. “Keep your temper,” said the Caterpillar. “Is that all?” said Alice, trying not to get angry. “No,” said the Caterpillar."],
+ B1:["The Caterpillar and Alice looked at each other for some time in silence: at last the Caterpillar took the hookah out of its mouth, and addressed her in a languid, sleepy voice. “Who are you?” said the Caterpillar. This was not an encouraging opening for a conversation.",
+  "Alice replied, rather shyly, “I—I hardly know, sir, just at present—at least I know who I was when I got up this morning, but I think I must have been changed several times since then.” “What do you mean by that?” said the Caterpillar sternly. “Explain yourself!” “I can't explain myself, I'm afraid, sir,” said Alice, “because I'm not myself, you see. Being so many different sizes in a day is very confusing.” “It isn't,” said the Caterpillar.",
+  "“Well, perhaps you haven't found it so yet,” said Alice; “but when you have to turn into a chrysalis, and then after that into a butterfly, I should think you'll feel it a little queer, won't you?” “Not a bit,” said the Caterpillar. “You!” it said contemptuously. “Who are you?” Alice felt a little irritated. “I think you ought to tell me who you are, first,” she said very gravely, and turned away.",
+  "“Come back!” the Caterpillar called after her. “I've something important to say!” This sounded promising, certainly: Alice turned and came back again. “Keep your temper,” said the Caterpillar. “Is that all?” said Alice, swallowing down her anger as well as she could. “No,” said the Caterpillar."]},
+ quiz:[{q:"What does the Caterpillar ask?",uk:"Що питає Гусениця?",o:["Where are you going?","Who are you?","What time is it?"],a:1},
+  {q:"Why is Alice confused?",uk:"Чому Аліса розгублена?",o:["She changes size many times","She is lost","She is hungry"],a:0},
+  {q:"What does “Keep your temper” mean?",uk:"Що означає «Keep your temper»?",o:["Keep warm","Be quiet","Don't get angry"],a:2}]},
+{ch:5,title:"Вірш, що вийшов не так",en:"Father William",
+ text:{
+ A1:["“Can you say a poem?” asks the Caterpillar. “Say ‘You are old, Father William.’” Alice says the poem.",
+  "But the words are all wrong! It is a funny, strange poem now. “That is not right,” says the Caterpillar.",
+  "“What size do you want to be?” asks the Caterpillar. “A little bigger, please,” says Alice. “Three inches is very small.”",
+  "“Three inches is a very good size!” says the Caterpillar angrily. The Caterpillar is three inches tall!"],
+ A2:["“So you think you're changed, do you?” said the Caterpillar. “I can't remember things as I used to,” said Alice. “I tried to say a poem, but it all came out different!” “Say ‘You are old, Father William,’” said the Caterpillar.",
+  "Alice folded her hands and began. But the poem was very strange. It was about an old man who stood on his head, did somersaults, and balanced an eel on the end of his nose! These were not the right words at all.",
+  "“That is not said right,” said the Caterpillar. “It is wrong from beginning to end.” Then it asked, “What size do you want to be?” “Oh, I'm not particular,” said Alice. “Only one doesn't like changing so often. I should like to be a little larger, sir. Three inches is such a terrible height to be.”",
+  "“It is a very good height indeed!” said the Caterpillar angrily, standing up straight as it spoke. It was exactly three inches high. “But I'm not used to it!” said poor Alice. “You'll get used to it in time,” said the Caterpillar."],
+ B1:["“So you think you're changed, do you?” “I'm afraid I am, sir,” said Alice; “I can't remember things as I used—and I don't keep the same size for ten minutes together!” “Can't remember what things?” said the Caterpillar. “Well, I've tried to say ‘How doth the little busy bee,’ but it all came different!” “Repeat ‘You are old, Father William,’” said the Caterpillar.",
+  "Alice folded her hands, and began. The verses told of an old man who kept standing on his head, turned back-somersaults in at the door, ate a goose with the bones and the beak, and balanced an eel on the end of his nose. At last he told the young man who kept asking questions to be off, or he would kick him down the stairs.",
+  "“That is not said right,” said the Caterpillar. “Not quite right, I'm afraid,” said Alice, timidly; “some of the words have got altered.” “It is wrong from beginning to end,” said the Caterpillar decidedly, and there was silence for some minutes. “What size do you want to be?” it asked. “Oh, I'm not particular as to size,” Alice hastily replied; “only one doesn't like changing so often, you know. I should like to be a little larger, sir, if you wouldn't mind. Three inches is such a wretched height to be.”",
+  "“It is a very good height indeed!” said the Caterpillar angrily, rearing itself upright as it spoke (it was exactly three inches high). “But I'm not used to it!” pleaded poor Alice in a piteous tone. “You'll get used to it in time,” said the Caterpillar; and it put the hookah into its mouth and began smoking again."]},
+ quiz:[{q:"What does Alice say for the Caterpillar?",uk:"Що Аліса розповідає Гусениці?",o:["A poem","A story about Dinah","A riddle"],a:0},
+  {q:"Are the words of the poem right?",uk:"Чи правильні слова у вірші?",o:["Yes, all of them","No, they are wrong","She forgets everything"],a:1},
+  {q:"How tall is the Caterpillar?",uk:"Якого зросту Гусениця?",o:["Nine feet","Ten inches","Three inches"],a:2}]},
+{ch:5,title:"Чарівний гриб",en:"The Mushroom",
+ text:{
+ A1:["The Caterpillar goes down from the mushroom. “One side makes you taller. The other side makes you shorter,” it says. Then it goes away.",
+  "Alice takes a piece from each side. She eats from her right hand. She gets very small! Her chin is on her foot!",
+  "Then she eats from her left hand. Now her neck is very, very long. Her head is up in the trees! A bird flies at her. “A snake! A snake!” says the bird.",
+  "“I am not a snake! I am a little girl!” says Alice. She eats a little from each side, and slowly she is the right size again."],
+ A2:["After a while, the Caterpillar got down off the mushroom and crawled away into the grass. As it went, it said, “One side will make you grow taller, and the other side will make you grow shorter.” “One side of what?” thought Alice. “Of the mushroom,” said the Caterpillar, as if she had asked aloud.",
+  "Alice broke off a bit of the edge with each hand. She nibbled a little of the right-hand bit, and the next moment her chin hit her foot! She was shrinking very fast, so she quickly ate a little of the left-hand bit.",
+  "Now her neck grew longer and longer, like a snake, until her head was high above the trees. A large pigeon flew into her face and began beating her with its wings. “Serpent!” screamed the Pigeon. “I've been looking after my eggs, and now serpents come down from the sky!”",
+  "“But I'm not a serpent!” said Alice. “I'm a little girl.” The Pigeon did not believe her. Alice carefully ate first one bit, then the other, growing taller and shorter, until she was her usual height again. Soon she came to a little house, and she ate some mushroom to make herself small enough to go near it."],
+ B1:["In a minute or two the Caterpillar got down off the mushroom, and crawled away in the grass, merely remarking as it went, “One side will make you grow taller, and the other side will make you grow shorter.” “One side of what? The other side of what?” thought Alice to herself. “Of the mushroom,” said the Caterpillar, just as if she had asked it aloud; and in another moment it was out of sight.",
+  "Alice remained looking thoughtfully at the mushroom for a minute, then stretched her arms round it as far as they would go, and broke off a bit of the edge with each hand. She nibbled a little of the right-hand bit, and the next moment felt a violent blow underneath her chin: it had struck her foot! She set to work at once to eat some of the other bit.",
+  "Her neck grew so long that it rose like a stalk out of a sea of green leaves far below her. She was just bending it down gracefully, like a serpent, when a large pigeon flew into her face and began beating her violently with its wings. “Serpent!” screamed the Pigeon. “I've tried the roots of trees, and I've tried banks, and I've tried hedges, but those serpents! There's no pleasing them!”",
+  "“But I'm not a serpent, I tell you!” said Alice. “I'm a—I'm a little girl.” The Pigeon did not believe her at all. Alice set to work very carefully, nibbling first at one and then at the other, and growing sometimes taller and sometimes shorter, until she had brought herself down to her usual height. Soon she came upon a little house about four feet high, and she did not venture to go near it till she had brought herself down to nine inches high."]},
+ quiz:[{q:"What can the mushroom do?",uk:"Що вміє гриб?",o:["Make her taller or shorter","Make her fly","Make her sleep"],a:0},
+  {q:"Who thinks Alice is a snake?",uk:"Хто думає, що Аліса — змія?",o:["The Caterpillar","The Rabbit","A pigeon"],a:2},
+  {q:"Does Alice get her right size again?",uk:"Чи повертається Аліса до свого розміру?",o:["No, never","Yes","She becomes a bird"],a:1}]}
+);
+Object.assign(DICT,{
+wet:"мокрий",cold:"холодний",listen:"слухати",listening:"слухати",story:"історія, оповідання",king:"король",kings:"королі",boring:"нудний",driest:"найсухіший",unhappy:"нещасний",question:"запитання",important:"важливий",ring:"коло",ready:"готовий",history:"історія (як наука); біографія",dull:"нудний",gathered:"зібралися",feathers:"пір'я",fur:"хутро",dripping:"мокрий до нитки",cross:"сердитий; (cross-examine) допитувати",uncomfortable:"незручно",authority:"авторитет",silence:"тиша",nobles:"знать",melancholy:"сумний",tone:"тон",
+race:"перегони",idea:"ідея",circle:"коло",winner:"переможець",prize:"приз",prizes:"призи",points:"показує",pointing:"показуючи",sweets:"цукерки",sweet:"цукерка; солодкий",thimble:"наперсток",explain:"пояснити",course:"доріжка; (of course) звісно",won:"переміг",comfits:"цукати, цукерки",seriously:"серйозно",solemnly:"урочисто",exact:"точний",shape:"форма",panting:"задихаючись",finger:"палець",forehead:"чоло",chorus:"хор",despair:"відчай",cheered:"заплескали, закричали «ура»",everybody:"усі",
+tale:"оповідь, казка",tail:"хвіст",tails:"хвости",promised:"пообіцяла",sighing:"зітхаючи",certainly:"звичайно",catch:"ловити",catching:"ловити",alone:"сама",nervous:"знервований",mentioned:"згадала",nobody:"ніхто",attending:"(you are not attending) ти не слухаєш",severely:"суворо",humbly:"покірно",offended:"ображений",growled:"гарчав",impatiently:"нетерпляче",fetch:"принести",excuses:"відмовки",lonely:"самотній",footsteps:"кроки",puzzling:"ламала голову",wish:"хотіла б",mice:"миші",
+housemaid:"покоївка",quick:"швидко",house:"будинок",home:"додому",arm:"рука",window:"вікно",chimney:"димар",move:"рухатися",kill:"вбити",frightened:"наляканий",neat:"охайний",brass:"латунний",plate:"табличка; тарілка",inside:"всередині",interesting:"цікавий",pressing:"притискаючись",kneel:"стати на коліна",lie:"лежати",whatever:"що б не",anxiously:"стривожено",executed:"страчений",ferrets:"тхори",noticed:"помітив(ла)",direction:"напрямок",mistake:"помилка",engraved:"вигравіюваний",tidy:"охайний",nevertheless:"проте",lips:"губи",expected:"очікувала",resource:"засіб",become:"статися",
+lizard:"ящірка",kicks:"штовхає ногою",kick:"удар ногою",flies:"летить",sky:"небо",shout:"кричати",burn:"спалити",elbow:"лікоть",grab:"схопити",scream:"крик",crash:"гуркіт",broken:"розбитий",gardener:"садівник",ladder:"драбина",decided:"вирішили",scratching:"шкрябаючись",sharp:"різкий",rocket:"ракета",loudly:"голосно",dead:"(dead silence) мертва тиша; мертвий",inwards:"всередину",attempt:"спроба",failure:"невдача",snatch:"хапання",shriek:"вереск",job:"робота",scrambling:"дряпаючись",confusion:"плутанина",instantly:"миттю",sense:"розум",master:"господар; вчитель",
+stones:"камінці",pebbles:"камінці",throw:"кидати",wood:"ліс",puppy:"цуценя",stick:"палиця",mushroom:"гриб",top:"верх",caterpillar:"гусениця",blue:"синій",shower:"злива",face:"обличчя",change:"зміна",shrink:"зменшуватися",crowd:"натовп",thick:"густий",enormous:"величезний",giant:"велетень",terribly:"страшенно",bark:"гавкіт",height:"зріст",tiptoe:"навшпиньки",smoking:"курила",pipe:"люлька",swallowed:"проковтнула",delighted:"рада",safe:"у безпеці",paw:"лапа",hungry:"голодний",yelp:"дзявкіт",escape:"втекти",faint:"ледь чутний",peeped:"зазирнула",edge:"край",folded:"складені",hookah:"кальян",feebly:"кволо",rattling:"з торохтінням",
+morning:"ранок",temper:"(keep your temper) не гнівайся",hardly:"ледве",present:"(at present) зараз",shyly:"сором'язливо",sizes:"розміри",confusing:"заплутано",butterfly:"метелик",ought:"слід, треба",promising:"обнадійливо",languid:"млявий",encouraging:"підбадьорливий",sternly:"суворо",chrysalis:"лялечка",contemptuously:"зневажливо",irritated:"роздратована",gravely:"серйозно",swallowing:"ковтаючи",anger:"гнів",
+poem:"вірш",funny:"смішний",remember:"пам'ятати",somersaults:"сальто",balanced:"тримав рівновагу",eel:"вугор",nose:"ніс",particular:"вибагливий",terrible:"жахливий",used:"(be used to) звикнути",verses:"вірші",goose:"гуска",bones:"кістки",beak:"дзьоб",stairs:"сходи",altered:"змінені",decidedly:"рішуче",wretched:"жалюгідний",rearing:"підводячись",upright:"прямо",pleaded:"благала",piteous:"жалібний",three:"три",
+side:"бік",taller:"вищий",shorter:"нижчий",piece:"шматок",neck:"шия",trees:"дерева",bird:"птах",snake:"змія",crawled:"поповзла",grass:"трава",nibbled:"відкусила",nibbling:"відкушуючи",pigeon:"голуб",wings:"крила",serpent:"змій",serpents:"змії",eggs:"яйця",believe:"вірити",carefully:"обережно",usual:"звичайний",merely:"лише",sight:"поле зору",thoughtfully:"задумливо",blow:"удар",underneath:"під",stalk:"стебло",bending:"згинаючи",gracefully:"граційно",roots:"коріння",left:"лівий; пішов",
+miss:"сумувати за; (Miss) панночко"});
+
+BOOK.push(
+{ch:6,title:"Кухня Герцогині",en:"The Duchess's Kitchen",
+ text:{
+ A1:["Alice is near the little house. A fish in fine clothes knocks on the door. A frog in fine clothes opens it. The fish gives a big letter to the frog. “For the Duchess,” says the fish.",
+  "Alice opens the door and goes in. It is a big kitchen. There is a lot of smoke and a lot of pepper in the air.",
+  "The Duchess sits in the middle. She has a baby. A cook is making soup. She puts a lot of pepper in it. Everybody sneezes. Atchoo!",
+  "Only two do not sneeze: the cook and a big cat. The cat sits by the fire and smiles from ear to ear."],
+ A2:["Alice was looking at the little house when a footman in uniform came running out of the wood. His face looked like a fish. He knocked loudly at the door, and another footman with a round face, like a frog, opened it. The Fish-Footman gave him a great letter: “For the Duchess. An invitation from the Queen to play croquet.”",
+  "Alice knocked, but nobody answered, so she opened the door and went in. The door led right into a large kitchen, which was full of smoke from one end to the other.",
+  "The Duchess was sitting on a three-legged stool in the middle, nursing a baby. The cook was leaning over the fire, stirring a large pot of soup. “There's certainly too much pepper in that soup!” Alice said to herself, as well as she could for sneezing. The Duchess sneezed, and the baby was sneezing and howling without stopping.",
+  "The only things in the kitchen that did not sneeze were the cook and a large cat. The cat was sitting on the hearth and grinning from ear to ear. “Please, why does your cat grin like that?” asked Alice. “It's a Cheshire cat,” said the Duchess, “and that's why. Pig!”"],
+ B1:["For a minute or two she stood looking at the house, when suddenly a footman in livery came running out of the wood (judging by his face only, she would have called him a fish) and rapped loudly at the door with his knuckles. It was opened by another footman in livery, with a round face, and large eyes like a frog. The Fish-Footman produced a great letter, nearly as large as himself, and handed it over, saying, in a solemn tone, “For the Duchess. An invitation from the Queen to play croquet.”",
+  "Alice went timidly up to the door, and knocked; but there was so much noise inside that nobody could possibly hear her. So she opened the door and went in. The door led right into a large kitchen, which was full of smoke from one end to the other.",
+  "The Duchess was sitting on a three-legged stool in the middle, nursing a baby; the cook was leaning over the fire, stirring a large cauldron which seemed to be full of soup. “There's certainly too much pepper in that soup!” Alice said to herself, as well as she could for sneezing. There was certainly too much of it in the air. Even the Duchess sneezed occasionally; and as for the baby, it was sneezing and howling alternately without a moment's pause.",
+  "The only things in the kitchen that did not sneeze were the cook, and a large cat which was sitting on the hearth and grinning from ear to ear. “Please would you tell me,” said Alice, a little timidly, “why your cat grins like that?” “It's a Cheshire cat,” said the Duchess, “and that's why. Pig!” She said the last word with such sudden violence that Alice quite jumped; but she saw in another moment that it was addressed to the baby, and not to her."]},
+ quiz:[{q:"What is in the big letter?",uk:"Що у великому листі?",o:["An invitation to play croquet","A cake","A key"],a:0},
+  {q:"Why does everybody sneeze?",uk:"Чому всі чхають?",o:["It is cold","There is too much pepper","They are ill"],a:1},
+  {q:"What does the cat do?",uk:"Що робить кіт?",o:["It sleeps","It sneezes","It grins from ear to ear"],a:2}]},
+{ch:6,title:"Немовля, яке стало поросям",en:"The Baby",
+ text:{
+ A1:["The cook is angry. She throws plates and pans at the Duchess and the baby! The Duchess does not care.",
+  "The Duchess sings a song to the baby. But she shakes the baby up and down. The baby cries.",
+  "“Here! You can have it!” says the Duchess, and she throws the baby to Alice. Then she goes to play croquet with the Queen.",
+  "Alice holds the baby. It makes funny noises. Alice looks at its face. Its nose is very big… It is not a baby. It is a pig! Alice puts it down, and the pig runs into the wood."],
+ A2:["The cook took the pot of soup off the fire and began throwing everything near her at the Duchess and the baby: pans, plates and dishes. The Duchess took no notice of them, even when they hit her.",
+  "The Duchess began singing a lullaby to the baby, but she shook it violently up and down at the end of every line. The poor little thing howled so loudly that Alice could hardly hear the words.",
+  "“Here! You may nurse it a bit, if you like!” said the Duchess to Alice, throwing the baby at her. “I must go and get ready to play croquet with the Queen.” And she hurried out of the room.",
+  "Alice carried the baby out into the open air. It grunted, and she looked anxiously into its face. It had a very turned-up nose, much more like a snout than a real nose, and its eyes were getting extremely small. It grunted again, and this time there was no mistake: it was a pig! So she set it down, and felt quite relieved to see it trot away quietly into the wood."],
+ B1:["While she was speaking, the cook took the cauldron of soup off the fire, and at once set to work throwing everything within her reach at the Duchess and the baby—the fire-irons came first; then followed a shower of saucepans, plates, and dishes. The Duchess took no notice of them even when they hit her; and the baby was howling so much already that it was quite impossible to say whether the blows hurt it or not.",
+  "The Duchess began nursing her child again, singing a sort of lullaby to it as she did so, and giving it a violent shake at the end of every line: “Speak roughly to your little boy, and beat him when he sneezes: he only does it to annoy, because he knows it teases.”",
+  "“Here! you may nurse it a bit, if you like!” the Duchess said to Alice, flinging the baby at her as she spoke. “I must go and get ready to play croquet with the Queen,” and she hurried out of the room. Alice caught the baby with some difficulty, as it was a queer-shaped little creature, and held out its arms and legs in all directions, “just like a star-fish,” thought Alice.",
+  "She carried it out into the open air. The baby grunted, and Alice looked very anxiously into its face. There could be no doubt that it had a very turn-up nose, much more like a snout than a real nose; also its eyes were getting extremely small for a baby. It grunted again so violently that she looked down into its face in some alarm. This time there could be no mistake about it: it was neither more nor less than a pig. So she set the little creature down, and felt quite relieved to see it trot away quietly into the wood."]},
+ quiz:[{q:"What does the cook throw?",uk:"Що кидає кухарка?",o:["Flowers","Plates and pans","Cakes"],a:1},
+  {q:"Where does the Duchess go?",uk:"Куди йде Герцогиня?",o:["To play croquet with the Queen","To bed","To the river"],a:0},
+  {q:"What does the baby turn into?",uk:"На кого перетворюється немовля?",o:["A cat","A bird","A pig"],a:2}]},
+{ch:6,title:"Чеширський Кіт",en:"The Cheshire Cat",
+ text:{
+ A1:["Alice sees the Cheshire Cat in a tree. It smiles at her. It has very long claws and many teeth.",
+  "“Which way can I go?” asks Alice. “The Hatter lives that way,” says the Cat. “The March Hare lives that way. They are both mad.”",
+  "“But I don't want to go to mad people,” says Alice. “Oh, we are all mad here,” says the Cat. “I am mad. You are mad.”",
+  "Then the Cat slowly disappears. First its tail, then its body, then its head. At the end, only its smile is in the tree! “A smile without a cat!” says Alice. “How strange!”"],
+ A2:["Alice was a little startled to see the Cheshire Cat sitting on a branch of a tree. The Cat only grinned. It looked good-natured, but it had very long claws and a great many teeth.",
+  "“Would you tell me, please, which way I ought to go from here?” asked Alice. “That depends a good deal on where you want to get to,” said the Cat. “In that direction lives a Hatter, and in that direction lives a March Hare. Visit either you like: they're both mad.”",
+  "“But I don't want to go among mad people,” said Alice. “Oh, you can't help that,” said the Cat. “We're all mad here. I'm mad. You're mad.” “How do you know I'm mad?” said Alice. “You must be,” said the Cat, “or you wouldn't have come here.”",
+  "Then the Cat vanished quite slowly, beginning with the end of the tail and ending with the grin, which stayed some time after the rest of it had gone. “Well! I've often seen a cat without a grin,” thought Alice, “but a grin without a cat! It's the most curious thing I ever saw in my life!” She decided to visit the March Hare."],
+ B1:["Alice was a little startled by seeing the Cheshire Cat sitting on a bough of a tree a few yards off. The Cat only grinned when it saw Alice. It looked good-natured, she thought: still it had very long claws and a great many teeth, so she felt that it ought to be treated with respect.",
+  "“Cheshire Puss,” she began, rather timidly, “would you tell me, please, which way I ought to go from here?” “That depends a good deal on where you want to get to,” said the Cat. “I don't much care where—” said Alice. “Then it doesn't matter which way you go,” said the Cat. “In that direction lives a Hatter: and in that direction lives a March Hare. Visit either you like: they're both mad.”",
+  "“But I don't want to go among mad people,” Alice remarked. “Oh, you can't help that,” said the Cat: “we're all mad here. I'm mad. You're mad.” “How do you know I'm mad?” said Alice. “You must be,” said the Cat, “or you wouldn't have come here.”",
+  "“I wish you wouldn't keep appearing and vanishing so suddenly: you make one quite giddy.” “All right,” said the Cat; and this time it vanished quite slowly, beginning with the end of the tail, and ending with the grin, which remained some time after the rest of it had gone. “Well! I've often seen a cat without a grin,” thought Alice; “but a grin without a cat! It's the most curious thing I ever saw in my life!”"]},
+ quiz:[{q:"Who lives in the two directions?",uk:"Хто живе в цих двох напрямках?",o:["The Queen and the King","The Hatter and the March Hare","The Mouse and the Dodo"],a:1},
+  {q:"What does the Cat say?",uk:"Що каже Кіт?",o:["We're all mad here","Go home","I am hungry"],a:0},
+  {q:"What stays in the tree at the end?",uk:"Що лишається на дереві наприкінці?",o:["The tail","The head","Only the grin"],a:2}]},
+
+{ch:7,title:"«Немає місця!»",en:"No Room!",
+ text:{
+ A1:["Alice comes to the March Hare's house. Under a tree there is a big table. The March Hare and the Hatter are having tea. A Dormouse sleeps between them.",
+  "“No room! No room!” they shout. “But there is a lot of room!” says Alice, and she sits down in a big chair.",
+  "“Your hair is too long,” says the Hatter. “That is not polite,” says Alice.",
+  "Then the Hatter asks a funny question: “Why is a raven like a writing-desk?” Alice thinks and thinks. “I don't know. What is the answer?” “I don't know either!” says the Hatter."],
+ A2:["There was a table set out under a tree in front of the house, and the March Hare and the Hatter were having tea at it. A Dormouse was sitting between them, fast asleep, and the other two were using it as a cushion.",
+  "The table was a large one, but the three were all crowded together at one corner of it. “No room! No room!” they cried out when they saw Alice coming. “There's plenty of room!” said Alice angrily, and she sat down in a large arm-chair at one end of the table.",
+  "“Your hair wants cutting,” said the Hatter. He had been looking at Alice for some time with great curiosity. “You should learn not to make personal remarks,” Alice said. “It's very rude.”",
+  "The Hatter opened his eyes very wide, but all he said was, “Why is a raven like a writing-desk?” “Come, we shall have some fun now!” thought Alice. “I'm glad they've begun asking riddles.” But after thinking for a long time she gave up. “What's the answer?” “I haven't the slightest idea,” said the Hatter."],
+ B1:["There was a table set out under a tree in front of the house, and the March Hare and the Hatter were having tea at it: a Dormouse was sitting between them, fast asleep, and the other two were using it as a cushion, resting their elbows on it, and talking over its head. “Very uncomfortable for the Dormouse,” thought Alice; “only, as it's asleep, I suppose it doesn't mind.”",
+  "The table was a large one, but the three were all crowded together at one corner of it: “No room! No room!” they cried out when they saw Alice coming. “There's plenty of room!” said Alice indignantly, and she sat down in a large arm-chair at one end of the table. “Have some wine,” the March Hare said in an encouraging tone. Alice looked all round the table, but there was nothing on it but tea. “I don't see any wine,” she remarked. “There isn't any,” said the March Hare.",
+  "“Your hair wants cutting,” said the Hatter. He had been looking at Alice for some time with great curiosity, and this was his first speech. “You should learn not to make personal remarks,” Alice said with some severity; “it's very rude.”",
+  "The Hatter opened his eyes very wide on hearing this; but all he said was, “Why is a raven like a writing-desk?” “Come, we shall have some fun now!” thought Alice. “I'm glad they've begun asking riddles. I believe I can guess that.” But after a long time she gave it up. “What's the answer?” “I haven't the slightest idea,” said the Hatter. “Nor I,” said the March Hare."]},
+ quiz:[{q:"Who is asleep at the table?",uk:"Хто спить за столом?",o:["The Hatter","The March Hare","The Dormouse"],a:2},
+  {q:"What do they shout when they see Alice?",uk:"Що вони кричать, коли бачать Алісу?",o:["No room!","Hello!","Go away!"],a:0},
+  {q:"Does the Hatter know the answer to his riddle?",uk:"Чи знає Капелюшник відповідь на свою загадку?",o:["Yes","No","Only the Dormouse knows"],a:1}]},
+{ch:7,title:"Годинник Капелюшника",en:"The Hatter's Watch",
+ text:{
+ A1:["The Hatter takes out his watch. “What day is it?” he asks. His watch shows the day, not the time.",
+  "“My watch is not working,” says the Hatter. “There is butter in it!” The March Hare puts the watch in his tea.",
+  "“I had a fight with Time,” says the Hatter. “Now it is always six o'clock. It is always tea-time!”",
+  "“That is why there are so many cups on the table,” says Alice. “Yes,” says the Hatter. “We have no time to wash them. We just move to the next chair.”"],
+ A2:["The Hatter took his watch out of his pocket and looked at it uneasily, shaking it every now and then. “What day of the month is it?” he asked. “The fourth,” said Alice. “Two days wrong!” sighed the Hatter. “I told you butter wouldn't suit the works!” he added, looking angrily at the March Hare.",
+  "Alice looked at the watch with curiosity. “What a funny watch!” she said. “It tells the day of the month, and doesn't tell what o'clock it is!” The March Hare took the watch, looked at it sadly, then dipped it into his cup of tea.",
+  "“If you knew Time as well as I do,” said the Hatter, “you wouldn't talk about wasting it. We quarrelled last March. And ever since that, Time won't do a thing I ask! It's always six o'clock now.”",
+  "A bright idea came into Alice's head. “Is that the reason so many tea-things are put out here?” she asked. “Yes, that's it,” said the Hatter with a sigh. “It's always tea-time, and we've no time to wash the things between whiles.” “Then you keep moving round, I suppose?” said Alice. “Exactly so,” said the Hatter."],
+ B1:["“What day of the month is it?” said the Hatter, turning to Alice: he had taken his watch out of his pocket, and was looking at it uneasily, shaking it every now and then, and holding it to his ear. Alice considered a little, and then said “The fourth.” “Two days wrong!” sighed the Hatter. “I told you butter wouldn't suit the works!” he added, looking angrily at the March Hare. “It was the best butter,” the March Hare meekly replied.",
+  "Alice had been looking over his shoulder with some curiosity. “What a funny watch!” she remarked. “It tells the day of the month, and doesn't tell what o'clock it is!” “Why should it?” muttered the Hatter. “Does your watch tell you what year it is?” The March Hare took the watch and looked at it gloomily: then he dipped it into his cup of tea, and looked at it again.",
+  "“If you knew Time as well as I do,” said the Hatter, “you wouldn't talk about wasting it. It's him. We quarrelled last March—just before he went mad, you know—” (pointing with his tea spoon at the March Hare) “and ever since that, he won't do a thing I ask! It's always six o'clock now.”",
+  "A bright idea came into Alice's head. “Is that the reason so many tea-things are put out here?” she asked. “Yes, that's it,” said the Hatter with a sigh: “it's always tea-time, and we've no time to wash the things between whiles.” “Then you keep moving round, I suppose?” said Alice. “Exactly so,” said the Hatter: “as the things get used up.”"]},
+ quiz:[{q:"What is in the Hatter's watch?",uk:"Що в годиннику Капелюшника?",o:["Water","Butter","Jam"],a:1},
+  {q:"What time is it always?",uk:"Котра година завжди?",o:["Six o'clock","Twelve o'clock","Nine o'clock"],a:0},
+  {q:"Why are there so many cups?",uk:"Чому на столі так багато чашок?",o:["They have many guests","They like cups","It is always tea-time"],a:2}]},
+{ch:7,title:"Колодязь із патокою",en:"The Treacle Well",
+ text:{
+ A1:["The Dormouse wakes up and tells a story. “Three little sisters live in a well. It is a well of treacle: sweet, sticky syrup.”",
+  "Alice asks many questions. The Hatter is not polite to her. Alice is angry. “This is the worst tea-party in my life!” she says, and she walks away.",
+  "In the wood, she sees a tree with a door in it. She opens the door and goes in. She is in the long hall again!",
+  "This time, Alice is clever. She takes the little gold key. She eats a little mushroom and gets small. She opens the little door, and at last she is in the lovely garden!"],
+ A2:["The Dormouse woke up and began a story. “Once upon a time there were three little sisters, and they lived at the bottom of a well.” “What did they live on?” asked Alice. “They lived on treacle,” said the Dormouse. It was a treacle-well!",
+  "Alice kept asking questions, and the Hatter kept being rude. At last Alice could not bear it any longer. She got up in great disgust and walked off. “I'll never go there again!” she said. “It's the stupidest tea-party I ever was at in all my life!”",
+  "Just as she said this, she noticed that one of the trees had a door leading right into it. “That's very curious!” she thought. “But everything's curious today. I think I may as well go in at once.” And in she went.",
+  "Once more she found herself in the long hall, close to the little glass table. This time she managed better. She took the little golden key and unlocked the door. Then she nibbled the mushroom until she was about a foot high. She walked down the little passage, and then she found herself at last in the beautiful garden, among the bright flower-beds and the cool fountains."],
+ B1:["“Once upon a time there were three little sisters,” the Dormouse began in a great hurry; “and their names were Elsie, Lacie, and Tillie; and they lived at the bottom of a well—” “What did they live on?” said Alice, who always took a great interest in questions of eating and drinking. “They lived on treacle,” said the Dormouse, after thinking a minute or two. “They couldn't have done that, you know,” Alice gently remarked; “they'd have been ill.” “So they were,” said the Dormouse; “very ill.”",
+  "This piece of rudeness was more than Alice could bear: after the Hatter told her that if she didn't think, she shouldn't talk, she got up in great disgust, and walked off; the Dormouse fell asleep instantly, and the last time she saw them, they were trying to put the Dormouse into the teapot. “At any rate I'll never go there again!” said Alice as she picked her way through the wood. “It's the stupidest tea-party I ever was at in all my life!”",
+  "Just as she said this, she noticed that one of the trees had a door leading right into it. “That's very curious!” she thought. “But everything's curious today. I think I may as well go in at once.” And in she went.",
+  "Once more she found herself in the long hall, and close to the little glass table. “Now, I'll manage better this time,” she said to herself, and began by taking the little golden key, and unlocking the door that led into the garden. Then she went to work nibbling at the mushroom till she was about a foot high: then she walked down the little passage: and then—she found herself at last in the beautiful garden, among the bright flower-beds and the cool fountains."]},
+ quiz:[{q:"Where do the three sisters live?",uk:"Де живуть три сестри?",o:["In a treacle well","In a castle","Under the sea"],a:0},
+  {q:"Why does Alice leave the tea-party?",uk:"Чому Аліса йде з чаювання?",o:["She is tired","The Hatter is rude","It is late"],a:1},
+  {q:"Where is Alice at the end?",uk:"Де Аліса наприкінці?",o:["At home","In the kitchen","In the beautiful garden"],a:2}]},
+
+{ch:8,title:"Червоні троянди",en:"Painting the Roses",
+ text:{
+ A1:["Near the door of the garden, there is a big rose tree. The roses are white. Three gardeners are painting the roses red!",
+  "The gardeners are very strange. They are flat, like playing cards. Their names are Two, Five and Seven.",
+  "“Why are you painting the roses?” asks Alice. “We planted a white rose tree,” says Two. “But the Queen wants red roses. If she sees white roses, she will cut off our heads!”",
+  "Suddenly Five shouts, “The Queen! The Queen!” The three gardeners fall down on their faces."],
+ A2:["A large rose-tree stood near the entrance of the garden. The roses growing on it were white, but there were three gardeners at it, busily painting them red. Alice thought this was a very curious thing.",
+  "The gardeners were very strange: they were flat and oblong, with their hands and feet at the corners, like playing cards. Their names were Two, Five and Seven, and they were arguing. “Look out, Five! Don't splash paint over me like that!”",
+  "“Would you tell me,” said Alice, a little timidly, “why you are painting those roses?” Two began in a low voice, “Why, the fact is, Miss, this here ought to have been a red rose-tree, and we put a white one in by mistake. If the Queen was to find it out, we should all have our heads cut off!”",
+  "At this moment Five, who had been anxiously looking across the garden, called out, “The Queen! The Queen!” and the three gardeners instantly threw themselves flat upon their faces. There was a sound of many footsteps, and Alice looked round, eager to see the Queen."],
+ B1:["A large rose-tree stood near the entrance of the garden: the roses growing on it were white, but there were three gardeners at it, busily painting them red. Alice thought this a very curious thing, and she went nearer to watch them, and just as she came up to them she heard one of them say, “Look out now, Five! Don't go splashing paint over me like that!” “I couldn't help it,” said Five, in a sulky tone; “Seven jogged my elbow.”",
+  "The gardeners were flat and oblong, with their hands and feet at the corners, exactly like the cards in a pack. Soon Alice understood that everybody here was a card: the soldiers were clubs, the courtiers were diamonds, and the royal children were hearts. This was the court of the King and Queen of Hearts.",
+  "“Would you tell me,” said Alice, a little timidly, “why you are painting those roses?” Five and Seven said nothing, but looked at Two. Two began in a low voice, “Why the fact is, you see, Miss, this here ought to have been a red rose-tree, and we put a white one in by mistake; and if the Queen was to find it out, we should all have our heads cut off, you know. So you see, Miss, we're doing our best, afore she comes, to—”",
+  "At this moment Five, who had been anxiously looking across the garden, called out “The Queen! The Queen!” and the three gardeners instantly threw themselves flat upon their faces. There was a sound of many footsteps, and Alice looked round, eager to see the Queen."]},
+ quiz:[{q:"What colour are the roses at first?",uk:"Якого кольору троянди спочатку?",o:["Red","Blue","White"],a:2},
+  {q:"Why are the gardeners painting them?",uk:"Чому садівники їх фарбують?",o:["The Queen wants red roses","They like painting","Alice asks them"],a:0},
+  {q:"What do the gardeners look like?",uk:"На що схожі садівники?",o:["Rabbits","Playing cards","Birds"],a:1}]},
+{ch:8,title:"«Відрубати їй голову!»",en:"Off with Her Head!",
+ text:{
+ A1:["Many soldiers come. They are cards too. Then come the King and the Queen of Hearts.",
+  "The Queen looks at Alice. “What is your name, child?” “My name is Alice,” she says. “They are only a pack of cards,” Alice thinks. “I am not afraid of them.”",
+  "The Queen sees the gardeners. “Who are these?” “I don't know,” says Alice. The Queen gets very angry and red. “Off with her head!” she shouts at Alice.",
+  "“Nonsense!” says Alice very loudly. The Queen is quiet. The King says, “Dear, she is only a child.” Then the Queen asks, “Can you play croquet?” “Yes!” says Alice."],
+ A2:["First came ten soldiers carrying clubs, then ten courtiers, then the royal children, then the guests, among them the White Rabbit. Then came the Knave of Hearts, carrying the King's crown on a red cushion. Last of all came the King and Queen of Hearts.",
+  "When they came to Alice, they all stopped. “Who is this?” said the Queen severely. “What's your name, child?” “My name is Alice, so please your Majesty,” said Alice politely. But she added to herself, “Why, they're only a pack of cards, after all. I needn't be afraid of them!”",
+  "“And who are these?” said the Queen, pointing to the three gardeners lying on their faces. “How should I know?” said Alice, surprised at her own courage. “It's no business of mine.” The Queen turned crimson with fury. She glared at Alice like a wild beast and screamed, “Off with her head! Off—”",
+  "“Nonsense!” said Alice, very loudly and decidedly, and the Queen was silent. The King laid his hand upon her arm and said timidly, “Consider, my dear: she is only a child!” Soon the Queen forgot about Alice. “Can you play croquet?” she shouted. “Yes!” shouted Alice. “Come on, then!” roared the Queen."],
+ B1:["First came ten soldiers carrying clubs; these were all shaped like the three gardeners, oblong and flat, with their hands and feet at the corners: next the ten courtiers; these were ornamented all over with diamonds. After these came the royal children; there were ten of them, and the little dears came jumping merrily along hand in hand, in couples: they were all ornamented with hearts. Next came the guests, mostly Kings and Queens, and among them Alice recognised the White Rabbit. Then followed the Knave of Hearts, carrying the King's crown on a crimson velvet cushion; and, last of all this grand procession, came THE KING AND QUEEN OF HEARTS.",
+  "When the procession came opposite to Alice, they all stopped and looked at her, and the Queen said severely, “Who is this?” “What's your name, child?” “My name is Alice, so please your Majesty,” said Alice very politely; but she added, to herself, “Why, they're only a pack of cards, after all. I needn't be afraid of them!”",
+  "“And who are these?” said the Queen, pointing to the three gardeners who were lying round the rose-tree. “How should I know?” said Alice, surprised at her own courage. “It's no business of mine.” The Queen turned crimson with fury, and, after glaring at her for a moment like a wild beast, screamed “Off with her head! Off—”",
+  "“Nonsense!” said Alice, very loudly and decidedly, and the Queen was silent. The King laid his hand upon her arm, and timidly said “Consider, my dear: she is only a child!” Alice hid the frightened gardeners in a large flower-pot, so the soldiers could not find them. “Can you play croquet?” shouted the Queen. “Yes!” shouted Alice. “Come on, then!” roared the Queen, and Alice joined the procession, wondering very much what would happen next."]},
+ quiz:[{q:"What does the Queen shout?",uk:"Що кричить Королева?",o:["Off with her head!","Good morning!","Bring me tea!"],a:0},
+  {q:"What does Alice answer?",uk:"Що відповідає Аліса?",o:["Sorry!","Nonsense!","Help!"],a:1},
+  {q:"What game will they play?",uk:"У яку гру вони гратимуть?",o:["Football","Chess","Croquet"],a:2}]},
+{ch:8,title:"Дивна гра в крокет",en:"A Strange Game",
+ text:{
+ A1:["The croquet game is very strange. The balls are hedgehogs. The mallets are flamingos. The soldiers stand and make the arches.",
+  "Alice's flamingo turns its head and looks at her. Her hedgehog walks away. Everybody plays at the same time. The Queen shouts “Off with his head!” again and again.",
+  "Then Alice sees a smile in the air. It is the Cheshire Cat! First its mouth comes, then its head. “How are you getting on?” asks the Cat.",
+  "The King does not like the Cat. “Cut off its head!” says the Queen. But the Cat has no body! How can you cut off a head with no body? Everybody argues. Then the Cat disappears."],
+ A2:["Alice thought she had never seen such a curious croquet-ground in her life. The balls were live hedgehogs, the mallets were live flamingos, and the soldiers had to bend over to make the arches.",
+  "Alice's flamingo kept twisting its neck round to look up into her face, and her hedgehog kept walking away. The players all played at once, without waiting for turns, and the Queen was soon in a furious passion, shouting “Off with his head!” or “Off with her head!” about once a minute.",
+  "Alice was looking for a way to escape when she noticed a curious appearance in the air. After a minute she made it out to be a grin. “It's the Cheshire Cat!” she said. “Now I shall have somebody to talk to.” “How are you getting on?” said the Cat, as soon as there was mouth enough for it to speak with.",
+  "The King did not like the look of the Cat at all, and he asked the Queen to remove it. “Off with his head!” said the Queen. But the executioner said that you can't cut off a head unless there is a body to cut it off from. The King said that anything that had a head could be beheaded. While they were all arguing, the Cat's head slowly faded away."],
+ B1:["Alice thought she had never seen such a curious croquet-ground in her life; it was all ridges and furrows; the balls were live hedgehogs, the mallets live flamingoes, and the soldiers had to double themselves up and to stand on their hands and feet, to make the arches.",
+  "The chief difficulty Alice found at first was in managing her flamingo: she got its body tucked away under her arm, with its legs hanging down, but generally, just as she had got its neck nicely straightened out, it would twist itself round and look up in her face, with such a puzzled expression that she could not help bursting out laughing. The players all played at once without waiting for turns, and in a very short time the Queen was in a furious passion, and went stamping about, and shouting “Off with his head!” or “Off with her head!” about once in a minute.",
+  "Alice was looking about for some way of escape, when she noticed a curious appearance in the air: it puzzled her very much at first, but, after watching it a minute or two, she made it out to be a grin, and she said to herself “It's the Cheshire Cat: now I shall have somebody to talk to.” “How are you getting on?” said the Cat, as soon as there was mouth enough for it to speak with.",
+  "The King did not like the look of it at all, and asked the Queen to have it removed. “Off with his head!” she said, without even looking round. The executioner's argument was, that you couldn't cut off a head unless there was a body to cut it off from; the King's argument was, that anything that had a head could be beheaded, and that you weren't to talk nonsense. While they were all arguing, the Cat's head began fading away, and before long it had entirely disappeared."]},
+ quiz:[{q:"What are the croquet balls?",uk:"Що замість м'ячів?",o:["Apples","Hedgehogs","Stones"],a:1},
+  {q:"What are the mallets?",uk:"Що замість молотків?",o:["Flamingos","Sticks","Snakes"],a:0},
+  {q:"Why can't they cut off the Cat's head?",uk:"Чому Котові не можуть відрубати голову?",o:["The Cat runs away","The King says no","The Cat has no body"],a:2}]}
+);
+Object.assign(DICT,{
+fish:"риба",knocks:"стукає",frog:"жаба",letter:"лист",kitchen:"кухня",smoke:"дим",pepper:"перець",air:"повітря",baby:"немовля",cook:"кухарка",soup:"суп",sneezes:"чхає",sneeze:"чхати",sneezing:"чхання",sneezed:"чхнула",fire:"вогонь",smiles:"посміхається",ear:"вухо",footman:"лакей",uniform:"уніформа",invitation:"запрошення",queen:"королева",croquet:"крокет",stool:"табурет",nursing:"тримаючи на руках",nurse:"няньчити",stirring:"помішуючи",pot:"горщик",howling:"верещачи",howled:"верещало",grinning:"усміхаючись на весь рот",grin:"широка усмішка",grins:"шкірить зуби",livery:"ліврея",rapped:"постукав",knuckles:"кісточки пальців",solemn:"урочистий",timidly:"несміливо",noise:"шум",cauldron:"казан",occasionally:"іноді",alternately:"по черзі",pause:"пауза",violence:"сила",addressed:"звернений",hearth:"вогнище, камін",cheshire:"чеширський",fine:"гарний, ошатний",
+throws:"кидає",plates:"тарілки",pans:"каструлі",saucepans:"каструлі",care:"перейматися",sings:"співає",song:"пісня",shakes:"трясе",noises:"звуки",pig:"порося, свиня",dishes:"миски",notice:"увага",lullaby:"колискова",carried:"винесла",open:"відкритий; відчиняти",grunted:"рохнуло",snout:"рило",extremely:"надзвичайно",relieved:"з полегшенням",trot:"дріботіти",roughly:"грубо",annoy:"дратувати",teases:"дражнить",flinging:"кидаючи",difficulty:"труднощі",doubt:"сумнів",alarm:"тривога",star:"зірка (star-fish — морська зірка)",legs:"ноги",holds:"тримає",
+tree:"дерево",claws:"кігті",teeth:"зуби",mad:"божевільний",hatter:"капелюшник",hare:"заєць",march:"березень (March Hare — Березневий Заєць)",body:"тіло",startled:"злякалася",branch:"гілка",natured:"(good-natured) добродушний",depends:"залежить",vanished:"зник",rest:"решта",bough:"гілка",yards:"ярди (≈ 1 м)",respect:"повага",matter:"мати значення",remarked:"зауважила",appearing:"з'являтися",vanishing:"зникати",giddy:"запаморочення",remained:"лишалася",people:"люди",life:"життя",visit:"відвідати",
+tea:"чай",room:"місце; кімната",chair:"крісло",hair:"волосся",polite:"ввічливий",raven:"ворон",desk:"стіл (writing-desk — письмовий стіл)",cushion:"подушка",asleep:"спить",cutting:"(wants cutting) треба підстригти",personal:"особистий",remarks:"зауваження",rude:"грубо",riddles:"загадки",riddle:"загадка",guess:"вгадати",slightest:"найменший",indignantly:"обурено",wine:"вино",dormouse:"соня (звірятко)",
+butter:"масло",fight:"сварка",clock:"(o'clock) година",cups:"чашки",wash:"мити",month:"місяць",uneasily:"неспокійно",suit:"пасувати",works:"механізм",quarrelled:"посварилися",wasting:"марнувати",reason:"причина",sigh:"зітхання",exactly:"саме так",meekly:"покірно",shoulder:"плече",gloomily:"похмуро",spoon:"ложка",working:"працює",six:"шість",fourth:"четверте",
+treacle:"патока (солодкий сироп)",sisters:"сестри",syrup:"сироп",sticky:"липкий",worst:"найгірший",clever:"розумний",bottom:"дно",bear:"терпіти",disgust:"огида",stupidest:"найдурніший",managed:"впоралася",manage:"впоратися",unlocked:"відімкнула",ill:"хворі",rudeness:"грубість",teapot:"чайник",interest:"інтерес",gently:"лагідно",
+rose:"троянда",paint:"фарба; фарбувати",gardeners:"садівники",flat:"пласкі",playing:"(playing cards) гральні карти; граючи",cards:"карти",planted:"посадили",heads:"голови",entrance:"вхід",busily:"заклопотано",oblong:"довгасті",corners:"кути",arguing:"сперечаючись",splash:"бризкати; плюх!",sulky:"набурмосений",jogged:"штовхнув",soldiers:"солдати",clubs:"трефи; кийки",diamonds:"бубни; діаманти",hearts:"чирви; серця",court:"двір; суд",royal:"королівський",pack:"колода",nonsense:"нісенітниця",child:"дитина",courtiers:"придворні",knave:"валет",crown:"корона",majesty:"величність",politely:"ввічливо",courage:"сміливість",business:"справа",crimson:"багряний",fury:"лють",glared:"зиркнула",glaring:"зиркаючи",wild:"дикий",beast:"звір",consider:"подумай",procession:"процесія",velvet:"оксамитовий",recognised:"впізнала",guests:"гості",shouted:"крикнула",roared:"заревла",eager:"з нетерпінням",red:"червоний",
+balls:"м'ячі",hedgehogs:"їжаки",hedgehog:"їжак",mallets:"молотки",flamingos:"фламінго",flamingoes:"фламінго",flamingo:"фламінго",arches:"арки",turns:"черги",smile:"усмішка",argues:"сперечається",furious:"шалений",passion:"лють",appearance:"поява",remove:"прибрати",executioner:"кат",beheaded:"обезголовлений",faded:"зникла",ridges:"горби",furrows:"борозни",managing:"керувати",expression:"вираз",laughing:"сміятися",stamping:"тупаючи",entirely:"цілком",argument:"аргумент",game:"гра",same:"той самий"});
+
+BOOK.push(
+{ch:9,title:"Герцогиня і її мораль",en:"The Duchess and Her Morals",
+ text:{
+ A1:["The Duchess comes and takes Alice's arm. Now she is very nice and friendly. In the kitchen, she was angry. Maybe it was the pepper!",
+  "“Pepper makes people angry,” Alice thinks. “Sugar makes children sweet.”",
+  "The Duchess likes to say clever things. “Everything has a moral,” she says. A moral is a lesson from a story. Her morals are very strange.",
+  "Then the Queen comes. She is very angry. “Go away, or I will cut off your head!” she says to the Duchess. The Duchess goes away quickly."],
+ A2:["“You can't think how glad I am to see you again, you dear old thing!” said the Duchess, as she tucked her arm into Alice's, and they walked off together. Alice was very glad to find her in such a pleasant temper.",
+  "“Maybe it was only the pepper that made her so savage when we met in the kitchen,” Alice thought. “When I'm a Duchess, I won't have any pepper in my kitchen. Maybe it's always pepper that makes people hot-tempered, and sugar that makes children sweet-tempered.”",
+  "The Duchess kept walking very close to Alice and resting her sharp chin on her shoulder. “Everything's got a moral, if only you can find it,” she said. Every few minutes she found a new moral, and they were all very strange.",
+  "Suddenly the Queen stood in front of them, with her arms folded, frowning like a thunderstorm. “Now, I give you fair warning,” shouted the Queen. “Either you or your head must be off, in about half no time! Take your choice!” The Duchess took her choice, and was gone in a moment."],
+ B1:["“You can't think how glad I am to see you again, you dear old thing!” said the Duchess, as she tucked her arm affectionately into Alice's, and they walked off together. Alice was very glad to find her in such a pleasant temper, and thought to herself that perhaps it was only the pepper that had made her so savage when they met in the kitchen.",
+  "“When I'm a Duchess,” she said to herself, “I won't have any pepper in my kitchen at all. Maybe it's always pepper that makes people hot-tempered, and vinegar that makes them sour, and camomile that makes them bitter, and barley-sugar and such things that make children sweet-tempered. I only wish people knew that: then they wouldn't be so stingy about it, you know—”",
+  "She had quite forgotten the Duchess by this time, and was a little startled when she heard her voice close to her ear. “You're thinking about something, my dear, and that makes you forget to talk. I can't tell you just now what the moral of that is, but I shall remember it in a bit.” “Perhaps it hasn't one,” Alice ventured to remark. “Tut, tut, child!” said the Duchess. “Everything's got a moral, if only you can find it.”",
+  "But here, to Alice's great surprise, the Duchess's voice died away, and the arm that was linked into hers began to tremble. Alice looked up, and there stood the Queen in front of them, with her arms folded, frowning like a thunderstorm. “Now, I give you fair warning,” shouted the Queen, stamping on the ground as she spoke; “either you or your head must be off, and that in about half no time! Take your choice!” The Duchess took her choice, and was gone in a moment."]},
+ quiz:[{q:"How is the Duchess now?",uk:"Яка тепер Герцогиня?",o:["Very angry","Very friendly","Very sleepy"],a:1},
+  {q:"What makes people angry, Alice thinks?",uk:"Що, на думку Аліси, робить людей сердитими?",o:["Pepper","Sugar","Tea"],a:0},
+  {q:"Why does the Duchess go away?",uk:"Чому Герцогиня йде?",o:["She is tired","She wants tea","The Queen is angry with her"],a:2}]},
+{ch:9,title:"Грифон",en:"The Gryphon",
+ text:{
+ A1:["The Queen asks Alice, “Have you seen the Mock Turtle?” “No,” says Alice. “What is a Mock Turtle?” “It is the thing Mock Turtle Soup is made from,” says the Queen.",
+  "The Queen calls a Gryphon. A Gryphon has the head and wings of an eagle and the body of a lion. “Take this girl to the Mock Turtle!” says the Queen.",
+  "The Gryphon laughs. “The Queen says ‘Off with his head!’ but nobody really loses his head,” it says.",
+  "They find the Mock Turtle on a rock by the sea. It is very sad. It sighs and cries. “Why is it so sad?” asks Alice. “It is not really sad,” says the Gryphon."],
+ A2:["“Let's go on with the game,” said the Queen to Alice. Then she asked, “Have you seen the Mock Turtle yet?” “No,” said Alice. “I don't even know what a Mock Turtle is.” “It's the thing Mock Turtle Soup is made from,” said the Queen. “Come on, then, and he shall tell you his history.”",
+  "They very soon came upon a Gryphon, lying fast asleep in the sun. (A Gryphon is a creature with the head and wings of an eagle and the body of a lion.) “Up, lazy thing!” said the Queen. “Take this young lady to see the Mock Turtle. I must go back and see after some executions.”",
+  "The Gryphon sat up and rubbed its eyes. Then it watched the Queen till she was out of sight and laughed. “What fun!” said the Gryphon. “It's all her fancy, that: they never execute nobody, you know.”",
+  "They had not gone far before they saw the Mock Turtle in the distance, sitting sad and lonely on a little ledge of rock. As they came nearer, Alice could hear him sighing as if his heart would break. “What is his sorrow?” she asked the Gryphon. “It's all his fancy, that,” said the Gryphon. “He hasn't got no sorrow, you know.”"],
+ B1:["Then the Queen left off, quite out of breath, and said to Alice, “Have you seen the Mock Turtle yet?” “No,” said Alice. “I don't even know what a Mock Turtle is.” “It's the thing Mock Turtle Soup is made from,” said the Queen. “I never saw one, or heard of one,” said Alice. “Come on, then,” said the Queen, “and he shall tell you his history.”",
+  "They very soon came upon a Gryphon, lying fast asleep in the sun. “Up, lazy thing!” said the Queen, “and take this young lady to see the Mock Turtle, and to hear his history. I must go back and see after some executions I have ordered;” and she walked off, leaving Alice alone with the Gryphon. Alice did not quite like the look of the creature, but on the whole she thought it would be quite as safe to stay with it as to go after that savage Queen.",
+  "The Gryphon sat up and rubbed its eyes: then it watched the Queen till she was out of sight: then it chuckled. “What fun!” said the Gryphon, half to itself, half to Alice. “What is the fun?” said Alice. “Why, she,” said the Gryphon. “It's all her fancy, that: they never executes nobody, you know. Come on!”",
+  "They had not gone far before they saw the Mock Turtle in the distance, sitting sad and lonely on a little ledge of rock, and, as they came nearer, Alice could hear him sighing as if his heart would break. She pitied him deeply. “What is his sorrow?” she asked the Gryphon, and the Gryphon answered, very nearly in the same words as before, “It's all his fancy, that: he hasn't got no sorrow, you know. Come on!”"]},
+ quiz:[{q:"What is a Gryphon?",uk:"Хто такий Грифон?",o:["A big fish","An eagle's head and wings with a lion's body","A small dog"],a:1},
+  {q:"Does the Queen really cut off heads?",uk:"Чи справді Королева рубає голови?",o:["No, never","Yes, every day","Only on Sunday"],a:0},
+  {q:"How does the Mock Turtle look?",uk:"Який на вигляд Фальшивий Черепах?",o:["Happy","Angry","Very sad"],a:2}]},
+{ch:9,title:"Школа на дні моря",en:"School in the Sea",
+ text:{
+ A1:["“Once I was a real turtle,” says the Mock Turtle, and it cries.",
+  "“When we were little, we went to school in the sea,” it says. “Our teacher was an old turtle. We called him Tortoise, because he taught us.” (In English, “taught us” sounds like “tortoise”!)",
+  "“What did you learn?” asks Alice. The lessons have funny names. They sound like real lessons, but the words are a joke.",
+  "“How many hours a day did you have lessons?” asks Alice. “Ten hours the first day, nine hours the next day, and so on,” says the Mock Turtle. “They are called lessons because they lessen every day.” (Lessen means “get smaller”.)"],
+ A2:["“Once,” said the Mock Turtle at last, with a deep sigh, “I was a real Turtle.” Then there was a long silence, broken only by the Mock Turtle's heavy sobbing.",
+  "“When we were little,” the Mock Turtle went on, “we went to school in the sea. The master was an old Turtle—we used to call him Tortoise.” “Why did you call him Tortoise, if he wasn't one?” Alice asked. “We called him Tortoise because he taught us,” said the Mock Turtle angrily. “Really you are very dull!”",
+  "“What did you learn?” asked Alice. “Reeling and Writhing, of course, to begin with,” the Mock Turtle replied, “and then the different branches of Arithmetic: Ambition, Distraction, Uglification and Derision.” These were silly versions of real school subjects: reading, writing, addition, subtraction, multiplication and division.",
+  "“And how many hours a day did you do lessons?” said Alice. “Ten hours the first day,” said the Mock Turtle, “nine the next, and so on.” “What a curious plan!” said Alice. “That's the reason they're called lessons,” the Gryphon remarked, “because they lessen from day to day.”"],
+ B1:["“Once,” said the Mock Turtle at last, with a deep sigh, “I was a real Turtle.” These words were followed by a very long silence, broken only by an occasional exclamation of “Hjckrrh!” from the Gryphon, and the constant heavy sobbing of the Mock Turtle.",
+  "“When we were little,” the Mock Turtle went on at last, more calmly, though still sobbing a little now and then, “we went to school in the sea. The master was an old Turtle—we used to call him Tortoise—” “Why did you call him Tortoise, if he wasn't one?” Alice asked. “We called him Tortoise because he taught us,” said the Mock Turtle angrily: “really you are very dull!” “You ought to be ashamed of yourself for asking such a simple question,” added the Gryphon.",
+  "When Alice asked about his lessons, the Mock Turtle replied, “Reeling and Writhing, of course, to begin with; and then the different branches of Arithmetic—Ambition, Distraction, Uglification, and Derision.” “I never heard of ‘Uglification,’” Alice ventured to say. “What is it?” The Gryphon lifted up both its paws in surprise. “Never heard of uglifying!” it exclaimed. “You know what to beautify is, I suppose? Well, then, if you don't know what to uglify is, you are a simpleton.”",
+  "“And how many hours a day did you do lessons?” said Alice, in a hurry to change the subject. “Ten hours the first day,” said the Mock Turtle: “nine the next, and so on.” “What a curious plan!” exclaimed Alice. “That's the reason they're called lessons,” the Gryphon remarked: “because they lessen from day to day.”"]},
+ quiz:[{q:"What was the Mock Turtle once?",uk:"Ким колись був Фальшивий Черепах?",o:["A real turtle","A fish","A king"],a:0},
+  {q:"Why did they call the teacher Tortoise?",uk:"Чому вчителя звали Tortoise?",o:["He was slow","He was a tortoise","Because he taught us"],a:2},
+  {q:"Why are lessons called lessons?",uk:"Чому уроки звуться lessons?",o:["They are long","They lessen every day","They are boring"],a:1}]},
+
+{ch:10,title:"Морський танець",en:"The Dance",
+ text:{
+ A1:["“Do you know the Lobster Quadrille?” asks the Mock Turtle. “No,” says Alice. “What is it?” “It is a dance by the sea!” says the Gryphon.",
+  "“First, you stand in a line on the beach. Every animal dances with a lobster,” says the Mock Turtle. “Then you throw the lobsters into the sea, far, far away! Then you swim after them!”",
+  "“Let's show her!” says the Gryphon. The two animals dance round and round Alice. Sometimes they step on her feet.",
+  "The Mock Turtle sings a sad, slow song. “Will you walk a little faster?” says a fish to a snail in the song."],
+ A2:["The Mock Turtle sighed deeply. “You may not have lived much under the sea,” he said, “so you can have no idea what a delightful thing a Lobster Quadrille is!” “No, indeed,” said Alice. “What sort of a dance is it?”",
+  "“Why,” said the Gryphon, “you first form into a line along the sea-shore. Each one has a lobster as a partner. You advance twice, change lobsters, and then—” “—you throw the lobsters,” shouted the Gryphon, jumping into the air, “as far out to sea as you can!” “Swim after them!” screamed the Mock Turtle.",
+  "“Let's try the first figure!” said the Mock Turtle. “We can do it without lobsters, you know.” So they began dancing round and round Alice, every now and then treading on her toes when they passed too close.",
+  "While they danced, the Mock Turtle sang very slowly and sadly: “Will you walk a little faster?” said a whiting to a snail. “There's a porpoise close behind us, and he's treading on my tail.” “Thank you, it's a very interesting dance to watch,” said Alice, feeling very glad that it was over at last."],
+ B1:["The Mock Turtle sighed deeply, and drew the back of one flapper across his eyes. “You may not have lived much under the sea—” (“I haven't,” said Alice) “—and perhaps you were never even introduced to a lobster—” (Alice began to say “I once tasted—” but checked herself hastily, and said “No, never”) “—so you can have no idea what a delightful thing a Lobster Quadrille is!”",
+  "“Why,” said the Gryphon, “you first form into a line along the sea-shore—” “Two lines!” cried the Mock Turtle. “Seals, turtles, salmon, and so on; then, when you've cleared all the jelly-fish out of the way—you advance twice, each with a lobster as a partner, set to partners, change lobsters, and then—you throw the lobsters as far out to sea as you can! Swim after them! Turn a somersault in the sea! Change lobsters again! Back to land again, and that's all the first figure.”",
+  "“It must be a very pretty dance,” said Alice timidly. “Would you like to see a little of it?” said the Mock Turtle. “We can do without lobsters, you know.” So they began solemnly dancing round and round Alice, every now and then treading on her toes when they passed too close, and waving their forepaws to mark the time.",
+  "Meanwhile the Mock Turtle sang this, very slowly and sadly: “Will you walk a little faster?” said a whiting to a snail. “There's a porpoise close behind us, and he's treading on my tail.” “Thank you, it's a very interesting dance to watch,” said Alice, feeling very glad that it was over at last."]},
+ quiz:[{q:"Where do they dance the Lobster Quadrille?",uk:"Де танцюють кадриль з омарами?",o:["In a kitchen","By the sea","In a garden"],a:1},
+  {q:"What do they throw into the sea?",uk:"Що вони кидають у море?",o:["Lobsters","Stones","Hats"],a:0},
+  {q:"Who sings the song?",uk:"Хто співає пісню?",o:["Alice","The Queen","The Mock Turtle"],a:2}]},
+{ch:10,title:"Риба-мерлан",en:"The Whiting",
+ text:{
+ A1:["“Do you know the whiting?” asks the Gryphon. A whiting is a small white fish. “Yes,” says Alice. “I eat it for dinner sometimes.”",
+  "“The whiting has its tail in its mouth,” says the Mock Turtle. “Why?” asks Alice. “Because it goes to the dance with the lobsters!”",
+  "“Do you know why it is called a whiting?” asks the Gryphon. “It makes the shoes white under the sea!”",
+  "“And what are shoes under the sea made of?” asks Alice. “Soles and eels, of course!” says the Gryphon. (A sole is a fish, and it is also the bottom of a shoe!)"],
+ A2:["“Thank you,” said Alice, “it's a very interesting dance. And I do so like that curious song about the whiting!” “Oh, as to the whiting,” said the Mock Turtle, “you've seen them, of course?” “Yes,” said Alice, “I've often seen them at dinn—” she checked herself hastily.",
+  "“They have their tails in their mouths,” said the Mock Turtle. “The reason is, they would go with the lobsters to the dance. So they got thrown out to sea, and they had to put their tails fast in their mouths. So they couldn't get them out again.”",
+  "“Do you know why it's called a whiting?” asked the Gryphon. “I never thought about it,” said Alice. “Why?” “It does the boots and shoes,” the Gryphon replied very solemnly. “Under the sea, the shoes are done with whiting. That's what makes them so white.”",
+  "“And what are they made of?” Alice asked in a tone of great curiosity. “Soles and eels, of course,” the Gryphon replied rather impatiently. “Any shrimp could have told you that.” (A sole is a fish, but it is also the bottom of a shoe, and the words “eels” and “heels” sound almost the same.)"],
+ B1:["“Thank you, it's a very interesting dance to watch,” said Alice, “and I do so like that curious song about the whiting!” “Oh, as to the whiting,” said the Mock Turtle, “they—you've seen them, of course?” “Yes,” said Alice, “I've often seen them at dinn—” she checked herself hastily. “I don't know where Dinn may be,” said the Mock Turtle, “but if you've seen them so often, of course you know what they're like.”",
+  "“I believe so,” Alice replied thoughtfully. “They have their tails in their mouths—and they're all over crumbs.” “You're wrong about the crumbs,” said the Mock Turtle: “crumbs would all wash off in the sea. But they have their tails in their mouths; and the reason is—” here the Mock Turtle yawned and shut his eyes. “The reason is,” said the Gryphon, “that they would go with the lobsters to the dance. So they got thrown out to sea. So they had to fall a long way. So they got their tails fast in their mouths. So they couldn't get them out again. That's all.”",
+  "“Do you know why it's called a whiting?” said the Gryphon. “I never thought about it,” said Alice. “Why?” “It does the boots and shoes,” the Gryphon replied very solemnly. Alice was thoroughly puzzled. “Boots and shoes under the sea,” the Gryphon went on in a deep voice, “are done with a whiting. Now you know.”",
+  "“And what are they made of?” Alice asked in a tone of great curiosity. “Soles and eels, of course,” the Gryphon replied rather impatiently: “any shrimp could have told you that.” “If I'd been the whiting,” said Alice, whose thoughts were still running on the song, “I'd have said to the porpoise, ‘Keep back, please: we don't want you with us!’”"]},
+ quiz:[{q:"Where does the whiting keep its tail?",uk:"Де мерлан тримає хвіст?",o:["In its mouth","Under a rock","In a box"],a:0},
+  {q:"What does the whiting do under the sea?",uk:"Що робить мерлан під водою?",o:["Sings songs","Makes the shoes white","Teaches lessons"],a:1},
+  {q:"What are sea shoes made of?",uk:"З чого зроблене морське взуття?",o:["Paper","Glass","Soles and eels"],a:2}]},
+{ch:10,title:"«Чудовий суп»",en:"Beautiful Soup",
+ text:{
+ A1:["“Now you tell us a story,” says the Gryphon. Alice tries to say a poem. But again the words come out wrong. The poem is about a lobster now!",
+  "“That is nonsense!” says the Mock Turtle. “Let me sing a song.” And it sings, “Beautiful Soup, so rich and green…”",
+  "The Mock Turtle sings very slowly and sadly. Its voice is full of tears.",
+  "Suddenly they hear a shout from far away: “The trial is beginning!” “Come on!” says the Gryphon. It takes Alice by the hand and runs. A trial is when a judge decides if somebody did something bad."],
+ A2:["“Come, let's hear some of your adventures,” said the Gryphon. Alice told them her adventures from the time she first saw the White Rabbit. When she came to the part about repeating “You are old, Father William” and the words coming out different, the Mock Turtle drew a long breath and said, “That's very curious.”",
+  "“Stand up and repeat ‘'Tis the voice of the sluggard,’” said the Gryphon. Alice got up and began to repeat it, but her head was so full of the Lobster Quadrille that she hardly knew what she was saying. The words came out very strange indeed: “'Tis the voice of the Lobster; I heard him declare, ‘You have baked me too brown, I must sugar my hair.’”",
+  "“It's uncommon nonsense,” said the Mock Turtle. “Would you like the Mock Turtle to sing you a song?” said the Gryphon. “Oh, a song, please,” said Alice. So the Mock Turtle sighed deeply and began, in a voice choked with sobs: “Beautiful Soup, so rich and green, waiting in a hot tureen!”",
+  "“Chorus again!” cried the Gryphon, and the Mock Turtle had just begun to repeat it, when a cry of “The trial's beginning!” was heard in the distance. “Come on!” cried the Gryphon, and, taking Alice by the hand, it hurried off without waiting for the end of the song. “What trial is it?” Alice panted as she ran, but the Gryphon only answered “Come on!” and ran the faster."],
+ B1:["“Come, let's hear some of your adventures,” said the Gryphon. “I could tell you my adventures—beginning from this morning,” said Alice a little timidly: “but it's no use going back to yesterday, because I was a different person then.” So she began telling them her adventures from the time when she first saw the White Rabbit. Her listeners were perfectly quiet till she got to the part about her repeating “You are old, Father William,” to the Caterpillar, and the words all coming different, and then the Mock Turtle drew a long breath, and said “That's very curious.”",
+  "“Stand up and repeat ‘'Tis the voice of the sluggard,’” said the Gryphon. Alice got up and began to repeat it, but her head was so full of the Lobster Quadrille, that she hardly knew what she was saying, and the words came very queer indeed: “'Tis the voice of the Lobster; I heard him declare, ‘You have baked me too brown, I must sugar my hair.’”",
+  "“It's the most confusing thing I ever heard!” said the Mock Turtle. “Shall we try another figure of the Lobster Quadrille?” the Gryphon went on. “Or would you like the Mock Turtle to sing you a song?” “Oh, a song, please, if the Mock Turtle would be so kind,” Alice replied. The Mock Turtle sighed deeply, and began, in a voice sometimes choked with sobs: “Beautiful Soup, so rich and green, waiting in a hot tureen! Who for such dainties would not stoop? Soup of the evening, beautiful Soup!”",
+  "“Chorus again!” cried the Gryphon, and the Mock Turtle had just begun to repeat it, when a cry of “The trial's beginning!” was heard in the distance. “Come on!” cried the Gryphon, and, taking Alice by the hand, it hurried off, without waiting for the end of the song. “What trial is it?” Alice panted as she ran; but the Gryphon only answered “Come on!” and ran the faster."]},
+ quiz:[{q:"What is Alice's poem about now?",uk:"Про кого тепер вірш Аліси?",o:["A lobster","A cat","A queen"],a:0},
+  {q:"What does the Mock Turtle sing about?",uk:"Про що співає Фальшивий Черепах?",o:["The sea","Soup","School"],a:1},
+  {q:"What is beginning?",uk:"Що починається?",o:["A dance","Dinner","A trial"],a:2}]},
+
+{ch:11,title:"У залі суду",en:"The Court",
+ text:{
+ A1:["Alice comes to a big room. It is a court. The King and Queen of Hearts sit on their thrones.",
+  "In the middle there is a table with a big plate of tarts. Tarts are small sweet cakes with jam. They look very good! Alice is hungry.",
+  "The King is the judge. Twelve animals sit in a box. They are the jury. They write on little boards. Bill the lizard is there too.",
+  "The Knave of Hearts stands in front of the King. The White Rabbit reads: “The Queen made some tarts. The Knave of Hearts stole the tarts!”"],
+ A2:["The King and Queen of Hearts were sitting on their throne when they arrived, with a great crowd around them: all sorts of little birds and beasts, as well as the whole pack of cards. The Knave was standing before them, in chains, with a soldier on each side.",
+  "In the very middle of the court was a table, with a large dish of tarts upon it. They looked so good that it made Alice quite hungry to look at them. “I wish they'd get the trial done,” she thought, “and hand round the refreshments!”",
+  "The judge was the King. He wore his crown over his wig, and he did not look at all comfortable. In the jury-box sat twelve creatures, some animals and some birds. They were all writing very busily on slates. One of them was Bill, the Lizard.",
+  "“Herald, read the accusation!” said the King. The White Rabbit blew three blasts on his trumpet and read: “The Queen of Hearts, she made some tarts, all on a summer day: The Knave of Hearts, he stole those tarts, and took them quite away!”"],
+ B1:["The King and Queen of Hearts were seated on their throne when they arrived, with a great crowd assembled about them—all sorts of little birds and beasts, as well as the whole pack of cards: the Knave was standing before them, in chains, with a soldier on each side to guard him; and near the King was the White Rabbit, with a trumpet in one hand, and a scroll of parchment in the other.",
+  "In the very middle of the court was a table, with a large dish of tarts upon it: they looked so good, that it made Alice quite hungry to look at them—“I wish they'd get the trial done,” she thought, “and hand round the refreshments!” But there seemed to be no chance of this, so she began looking at everything about her, to pass away the time.",
+  "The judge, by the way, was the King; and as he wore his crown over the wig, he did not look at all comfortable. The twelve jurors were all writing very busily on slates. One of the jurors had a pencil that squeaked. This of course, Alice could not stand, and she went round the court and got behind him, and very soon found an opportunity of taking it away. She did it so quickly that the poor little juror (it was Bill, the Lizard) could not make out at all what had become of it.",
+  "“Herald, read the accusation!” said the King. On this the White Rabbit blew three blasts on the trumpet, and then unrolled the parchment scroll, and read as follows: “The Queen of Hearts, she made some tarts, all on a summer day: The Knave of Hearts, he stole those tarts, and took them quite away!”"]},
+ quiz:[{q:"Who is the judge?",uk:"Хто суддя?",o:["The Queen","The King","The White Rabbit"],a:1},
+  {q:"What is on the table?",uk:"Що на столі?",o:["A plate of tarts","A teapot","A crown"],a:0},
+  {q:"Who stole the tarts, they say?",uk:"Хто, кажуть, украв пиріжки?",o:["Alice","The Dormouse","The Knave of Hearts"],a:2}]},
+{ch:11,title:"Свідок Капелюшник",en:"The Hatter",
+ text:{
+ A1:["The first witness is the Hatter. He comes in with a cup of tea in one hand and bread and butter in the other.",
+  "The Hatter is very nervous. He bites his teacup, not his bread!",
+  "Then Alice has a strange feeling. She is getting bigger again! The Dormouse sits next to her. “Don't push me!” says the Dormouse.",
+  "“Don't be nervous,” says the King to the Hatter, “or I will cut off your head!” The Hatter is so scared that he runs away. He does not even put on his shoes."],
+ A2:["“Call the first witness,” said the King. The first witness was the Hatter. He came in with a teacup in one hand and a piece of bread-and-butter in the other. “I beg pardon, your Majesty,” he began, “but I hadn't quite finished my tea when I was sent for.”",
+  "“Give your evidence,” said the King, “and don't be nervous, or I'll have you executed on the spot.” This did not encourage the witness at all. He was so nervous that he bit a large piece out of his teacup instead of the bread-and-butter.",
+  "Just at this moment Alice felt a very curious sensation: she was beginning to grow larger again. “I wish you wouldn't squeeze so,” said the Dormouse, who was sitting next to her. “I can hardly breathe.” “I can't help it,” said Alice very meekly. “I'm growing.”",
+  "The miserable Hatter dropped his teacup and bread-and-butter and went down on one knee. “I'm a poor man, your Majesty,” he began. “If that's all you know about it, you may go,” said the King. The Hatter hurriedly left the court, without even waiting to put his shoes on. “And just take his head off outside,” the Queen added. But the Hatter was out of sight before the officer could get to the door."],
+ B1:["“Call the first witness,” said the King; and the White Rabbit blew three blasts on the trumpet, and called out, “First witness!” The first witness was the Hatter. He came in with a teacup in one hand and a piece of bread-and-butter in the other. “I beg pardon, your Majesty,” he began, “for bringing these in: but I hadn't quite finished my tea when I was sent for.”",
+  "“Give your evidence,” said the King; “and don't be nervous, or I'll have you executed on the spot.” This did not seem to encourage the witness at all: he kept shifting from one foot to the other, looking uneasily at the Queen, and in his confusion he bit a large piece out of his teacup instead of the bread-and-butter.",
+  "Just at this moment Alice felt a very curious sensation, which puzzled her a good deal until she made out what it was: she was beginning to grow larger again. “I wish you wouldn't squeeze so,” said the Dormouse, who was sitting next to her. “I can hardly breathe.” “I can't help it,” said Alice very meekly: “I'm growing.” “You've no right to grow here,” said the Dormouse. “Don't talk nonsense,” said Alice more boldly: “you know you're growing too.”",
+  "The miserable Hatter dropped his teacup and bread-and-butter, and went down on one knee. “I'm a poor man, your Majesty,” he began. “You're a very poor speaker,” said the King. “If that's all you know about it, you may stand down.” The Hatter hurriedly left the court, without even waiting to put his shoes on. “—and just take his head off outside,” the Queen added to one of the officers: but the Hatter was out of sight before the officer could get to the door."]},
+ quiz:[{q:"What does the Hatter bring?",uk:"Що приносить Капелюшник?",o:["A teacup and bread and butter","A hat and a cake","A watch"],a:0},
+  {q:"What does he bite?",uk:"Що він кусає?",o:["His bread","His hat","His teacup"],a:2},
+  {q:"What is happening to Alice?",uk:"Що відбувається з Алісою?",o:["She is falling asleep","She is growing again","She is getting small"],a:1}]},
+{ch:11,title:"Наступний свідок",en:"The Next Witness",
+ text:{
+ A1:["The next witness is the Duchess's cook. She has a box of pepper. Everybody sneezes again!",
+  "“What are tarts made of?” asks the King. “Pepper, mostly,” says the cook. “Treacle!” says a sleepy voice. It is the Dormouse.",
+  "Everybody shouts and runs around. When they are quiet again, the cook is not there.",
+  "“Who is the next witness?” asks the King. The White Rabbit looks at his paper and reads very loudly: “Alice!”"],
+ A2:["The next witness was the Duchess's cook. She carried the pepper-box in her hand, and the people near the door began sneezing all at once.",
+  "“Give your evidence,” said the King. “Shan't,” said the cook. The King looked anxiously at the White Rabbit, who said in a low voice, “Your Majesty must cross-examine this witness.” “What are tarts made of?” asked the King. “Pepper, mostly,” said the cook. “Treacle,” said a sleepy voice behind her.",
+  "“Collar that Dormouse!” the Queen shrieked out. “Behead that Dormouse! Turn that Dormouse out of court!” For some minutes the whole court was in confusion. By the time they had settled down again, the cook had disappeared.",
+  "“Never mind!” said the King. “Call the next witness.” Alice watched the White Rabbit as he looked at the list, feeling very curious to see who the next witness would be. Imagine her surprise when the White Rabbit read out, at the top of his shrill little voice, the name “Alice!”"],
+ B1:["The next witness was the Duchess's cook. She carried the pepper-box in her hand, and Alice guessed who it was, even before she got into the court, by the way the people near the door began sneezing all at once. “Give your evidence,” said the King. “Shan't,” said the cook.",
+  "The King looked anxiously at the White Rabbit, who said in a low voice, “Your Majesty must cross-examine this witness.” “Well, if I must, I must,” the King said, with a melancholy air, and, after folding his arms and frowning at the cook till his eyes were nearly out of sight, he said in a deep voice, “What are tarts made of?” “Pepper, mostly,” said the cook. “Treacle,” said a sleepy voice behind her.",
+  "“Collar that Dormouse,” the Queen shrieked out. “Behead that Dormouse! Turn that Dormouse out of court! Suppress him! Pinch him! Off with his whiskers!” For some minutes the whole court was in confusion, getting the Dormouse turned out, and, by the time they had settled down again, the cook had disappeared.",
+  "“Never mind!” said the King, with an air of great relief. “Call the next witness.” Alice watched the White Rabbit as he fumbled over the list, feeling very curious to see what the next witness would be like, “—for they haven't got much evidence yet,” she said to herself. Imagine her surprise, when the White Rabbit read out, at the top of his shrill little voice, the name “Alice!”"]},
+ quiz:[{q:"What does the cook bring?",uk:"Що приносить кухарка?",o:["A box of pepper","A cake","A spoon"],a:0},
+  {q:"What does the Dormouse say tarts are made of?",uk:"З чого, за словами Соні, пиріжки?",o:["Pepper","Butter","Treacle"],a:2},
+  {q:"Who is the next witness?",uk:"Хто наступний свідок?",o:["The Cheshire Cat","Alice","The Mouse"],a:1}]},
+
+{ch:12,title:"Правило сорок друге",en:"Rule Forty-Two",
+ text:{
+ A1:["“Alice!” Alice jumps up. But she is very big now, and she knocks over the box with the jury. The animals fall on the floor!",
+  "“Oh, I'm sorry!” says Alice. She puts them back quickly. But she puts Bill the lizard upside down.",
+  "“What do you know about this?” asks the King. “Nothing,” says Alice. “Nothing at all?” “Nothing at all.”",
+  "Then the King reads from his book: “Rule Forty-two. All people more than a mile high must leave the court.” “I am not a mile high!” says Alice. “And you just made that rule!”"],
+ A2:["“Here!” cried Alice. She jumped up in such a hurry that she forgot how large she had grown. She tipped over the jury-box with the edge of her skirt, and all the jurors fell out onto the heads of the crowd below.",
+  "“Oh, I beg your pardon!” she exclaimed, and began picking them up again as quickly as she could. In her haste she put the Lizard in head downwards, and the poor little thing could only wave its tail about.",
+  "“What do you know about this business?” the King said to Alice. “Nothing,” said Alice. “Nothing whatever?” persisted the King. “Nothing whatever,” said Alice. “That's very important,” the King said, turning to the jury.",
+  "Then the King read out from his book: “Rule Forty-two. All persons more than a mile high to leave the court.” Everybody looked at Alice. “I'm not a mile high,” said Alice. “Nearly two miles high,” added the Queen. “Besides, that's not a regular rule: you invented it just now,” said Alice. “It's the oldest rule in the book,” said the King. “Then it ought to be Number One,” said Alice."],
+ B1:["“Here!” cried Alice, quite forgetting in the flurry of the moment how large she had grown in the last few minutes, and she jumped up in such a hurry that she tipped over the jury-box with the edge of her skirt, upsetting all the jurymen on to the heads of the crowd below, and there they lay sprawling about, reminding her very much of a globe of goldfish she had accidentally upset the week before.",
+  "“Oh, I beg your pardon!” she exclaimed in a tone of great dismay, and began picking them up again as quickly as she could. When she looked again, she found that in her haste she had put the Lizard in head downwards, and the poor little thing was waving its tail about in a melancholy way, being quite unable to move.",
+  "“What do you know about this business?” the King said to Alice. “Nothing,” said Alice. “Nothing whatever?” persisted the King. “Nothing whatever,” said Alice. “That's very important,” the King said, turning to the jury. They were just beginning to write this down on their slates, when the White Rabbit interrupted: “Unimportant, your Majesty means, of course.” “Unimportant, of course, I meant,” the King hastily said.",
+  "At this moment the King, who had been for some time busily writing in his note-book, cackled out “Silence!” and read out from his book, “Rule Forty-two. All persons more than a mile high to leave the court.” Everybody looked at Alice. “I'm not a mile high,” said Alice. “Nearly two miles high,” added the Queen. “Well, I shan't go, at any rate,” said Alice: “besides, that's not a regular rule: you invented it just now.” “It's the oldest rule in the book,” said the King. “Then it ought to be Number One,” said Alice."]},
+ quiz:[{q:"What does Alice knock over?",uk:"Що перекидає Аліса?",o:["The table with tarts","The jury box","The throne"],a:1},
+  {q:"How does she put Bill back?",uk:"Як вона повертає Білла на місце?",o:["Upside down","On the table","In her pocket"],a:0},
+  {q:"What does Rule Forty-Two say?",uk:"Що каже правило 42?",o:["Everybody must sing","No tea in court","People more than a mile high must leave"],a:2}]},
+{ch:12,title:"Таємничий лист",en:"The Letter",
+ text:{
+ A1:["The White Rabbit has a new paper. “It is a letter,” he says. “A letter in verses, like a poem.”",
+  "“Who wrote it?” asks the King. “Nobody knows,” says the White Rabbit. “There is no name on it.”",
+  "“The Knave did not write his name,” says the King. “So he is a bad man! He did it!” Everybody claps.",
+  "“That is silly!” says Alice. “You don't even know what is in the letter!” The Rabbit reads the poem. It is complete nonsense."],
+ A2:["“There's more evidence to come yet, please your Majesty,” said the White Rabbit, jumping up in a great hurry. “This paper has just been picked up. It seems to be a letter, written by the prisoner to—to somebody.”",
+  "“Who is it directed to?” asked one of the jurymen. “It isn't directed at all,” said the White Rabbit. “In fact, there's nothing written on the outside. It isn't a letter, after all: it's a set of verses.” “Are they in the prisoner's handwriting?” asked another juror. “No, they're not,” said the White Rabbit.",
+  "“Please your Majesty,” said the Knave, “I didn't write it, and they can't prove I did. There's no name signed at the end.” “If you didn't sign it,” said the King, “that only makes the matter worse. You must have meant some mischief, or else you'd have signed your name like an honest man.” There was a general clapping of hands at this.",
+  "“It proves nothing of the sort!” said Alice. “Why, you don't even know what they're about!” “Read them,” said the King. The White Rabbit read the verses, but they made no sense at all. “If any one of them can explain it,” said Alice, “I'll give him sixpence. I don't believe there's an atom of meaning in it.”"],
+ B1:["“There's more evidence to come yet, please your Majesty,” said the White Rabbit, jumping up in a great hurry; “this paper has just been picked up.” “What's in it?” said the Queen. “I haven't opened it yet,” said the White Rabbit, “but it seems to be a letter, written by the prisoner to—to somebody.” “It must have been that,” said the King, “unless it was written to nobody, which isn't usual, you know.”",
+  "“Who is it directed to?” said one of the jurymen. “It isn't directed at all,” said the White Rabbit; “in fact, there's nothing written on the outside.” He unfolded the paper as he spoke, and added “It isn't a letter, after all: it's a set of verses.” “Are they in the prisoner's handwriting?” asked another of the jurymen. “No, they're not,” said the White Rabbit, “and that's the queerest thing about it.” (The jury all looked puzzled.)",
+  "“Please your Majesty,” said the Knave, “I didn't write it, and they can't prove I did: there's no name signed at the end.” “If you didn't sign it,” said the King, “that only makes the matter worse. You must have meant some mischief, or else you'd have signed your name like an honest man.” There was a general clapping of hands at this: it was the first really clever thing the King had said that day. “That proves his guilt,” said the Queen.",
+  "“It proves nothing of the sort!” said Alice. “Why, you don't even know what they're about!” “Read them,” said the King. The White Rabbit read the verses, which made no sense at all. “That's the most important piece of evidence we've heard yet,” said the King, rubbing his hands. “If any one of them can explain it,” said Alice, (she had grown so large in the last few minutes that she wasn't a bit afraid of interrupting him,) “I'll give him sixpence. I don't believe there's an atom of meaning in it.”"]},
+ quiz:[{q:"What is the new paper?",uk:"Що за новий папірець?",o:["A map","A letter in verses","A list of names"],a:1},
+  {q:"Is there a name on it?",uk:"Чи є на ньому ім'я?",o:["No","Yes, the Knave's","Yes, Alice's"],a:0},
+  {q:"What does Alice think about the verses?",uk:"Що Аліса думає про вірші?",o:["They are beautiful","They are very important","They make no sense"],a:2}]},
+{ch:12,title:"Колода карт",en:"A Pack of Cards",
+ text:{
+ A1:["“The jury must decide now,” says the King. “No, no!” says the Queen. “First the punishment, then the jury decides!”",
+  "“That is nonsense!” says Alice loudly. “Be quiet!” says the Queen. “I won't!” says Alice. “Off with her head!” shouts the Queen. Nobody moves.",
+  "Alice is her full size now. “You are nothing but a pack of cards!” she says. All the cards fly up into the air and come down on her!",
+  "Alice opens her eyes. She is by the river, with her head on her sister's lap. Some leaves are falling on her face. “Wake up, Alice dear!” says her sister. “What a long sleep you had!” It was all a dream! Alice tells her sister about her wonderful dream."],
+ A2:["“Let the jury consider their verdict,” the King said, for about the twentieth time that day. “No, no!” said the Queen. “Sentence first—verdict afterwards.” (A sentence is the punishment; a verdict is the decision: guilty or not guilty.)",
+  "“Stuff and nonsense!” said Alice loudly. “The idea of having the sentence first!” “Hold your tongue!” said the Queen, turning purple. “I won't!” said Alice. “Off with her head!” the Queen shouted at the top of her voice. Nobody moved.",
+  "“Who cares for you?” said Alice. She had grown to her full size by this time. “You're nothing but a pack of cards!” At this the whole pack rose up into the air and came flying down upon her. She gave a little scream, half of fright and half of anger, and tried to beat them off.",
+  "Then she found herself lying on the bank, with her head in the lap of her sister, who was gently brushing away some dead leaves from her face. “Wake up, Alice dear!” said her sister. “Why, what a long sleep you've had!” “Oh, I've had such a curious dream!” said Alice, and she told her sister all her strange adventures. Then she ran off, thinking what a wonderful dream it had been."],
+ B1:["“Let the jury consider their verdict,” the King said, for about the twentieth time that day. “No, no!” said the Queen. “Sentence first—verdict afterwards.” “Stuff and nonsense!” said Alice loudly. “The idea of having the sentence first!” “Hold your tongue!” said the Queen, turning purple. “I won't!” said Alice. “Off with her head!” the Queen shouted at the top of her voice. Nobody moved.",
+  "“Who cares for you?” said Alice, (she had grown to her full size by this time.) “You're nothing but a pack of cards!” At this the whole pack rose up into the air, and came flying down upon her: she gave a little scream, half of fright and half of anger, and tried to beat them off, and found herself lying on the bank, with her head in the lap of her sister, who was gently brushing away some dead leaves that had fluttered down from the trees upon her face.",
+  "“Wake up, Alice dear!” said her sister; “Why, what a long sleep you've had!” “Oh, I've had such a curious dream!” said Alice, and she told her sister, as well as she could remember them, all these strange Adventures of hers that you have just been reading about; and when she had finished, her sister kissed her, and said, “It was a curious dream, dear, certainly: but now run in to your tea; it's getting late.” So Alice got up and ran off, thinking while she ran, as well she might, what a wonderful dream it had been.",
+  "But her sister sat still just as she left her, leaning her head on her hand, watching the setting sun, and thinking of little Alice and all her wonderful Adventures, till she too began dreaming. She pictured to herself how this same little sister of hers would, in the after-time, be herself a grown woman; and how she would gather about her other little children, and make their eyes bright and eager with many a strange tale, perhaps even with the dream of Wonderland of long ago."]},
+ quiz:[{q:"What does the Queen want first?",uk:"Чого Королева хоче спочатку?",o:["The verdict","Tea","The punishment (sentence)"],a:2},
+  {q:"What are the King, the Queen and the soldiers really?",uk:"Ким насправді є Король, Королева й солдати?",o:["A pack of cards","Animals","Children"],a:0},
+  {q:"Where is Alice at the end?",uk:"Де Аліса наприкінці?",o:["In the court","By the river with her sister","In the sea"],a:1}]}
+);
+Object.assign(DICT,{
+friendly:"привітний",sugar:"цукор",moral:"мораль",morals:"повчання, мораль",glad:"радий",pleasant:"приємний",tucked:"взяла під руку",tempered:"(hot-tempered) запальний; (sweet-tempered) лагідний",warning:"попередження",thunderstorm:"гроза",frowning:"насупившись",choice:"вибір",affectionately:"ніжно",vinegar:"оцет",sour:"кислий",bitter:"гіркий",stingy:"скупий",tremble:"тремтіти",resting:"спираючи",fair:"чесний",linked:"взята під руку",camomile:"ромашка (чай)",
+mock:"фальшивий, несправжній",turtle:"морська черепаха",gryphon:"грифон",lion:"лев",rock:"скеля",sea:"море",sighs:"зітхає",lazy:"ледачий",lady:"пані",executions:"страти",execute:"стратити",rubbed:"потерла",fancy:"вигадка",ledge:"виступ",heart:"серце",sorrow:"горе",breath:"подих",ordered:"наказала",chuckled:"захихотів",pitied:"пожаліла",deeply:"глибоко",loses:"втрачає",sun:"сонце",
+real:"справжній",school:"школа",teacher:"вчитель",tortoise:"суходільна черепаха",taught:"навчав",learn:"вчити",lessons:"уроки",lesson:"урок",hours:"години",lessen:"зменшуватися",sobbing:"ридання",arithmetic:"арифметика",subjects:"предмети",plan:"план",ashamed:"соромно",simple:"простий",paws:"лапи",simpleton:"простак",joke:"жарт",reading:"читання",writing:"письмо",calmly:"спокійно",exclaimed:"вигукнув",
+dance:"танець",dances:"танцює",dancing:"танцюючи",lobster:"омар",lobsters:"омари",beach:"пляж",snail:"равлик",partner:"партнер",advance:"рухатися вперед",toes:"пальці ніг",treading:"наступаючи",whiting:"мерлан (риба); крейда для чищення",porpoise:"морська свиня",delightful:"чудовий",flapper:"ласт",introduced:"представлений",seals:"тюлені",salmon:"лосось",jelly:"(jelly-fish) медуза",figure:"фігура (танцю)",pretty:"гарний",waving:"махаючи",line:"лінія, ряд",show:"показати",faster:"швидше",
+dinner:"обід",shoes:"черевики",boots:"чоботи",soles:"підошви; камбала",eels:"вугрі",heels:"підбори",crumbs:"крихти",yawned:"позіхнув",thoroughly:"цілком",shrimp:"креветка",mouth:"рот",
+adventures:"пригоди",sluggard:"ледар",declare:"заявляти",baked:"спекли",uncommon:"незвичайний",tureen:"супниця",choked:"здушений",trial:"суд",judge:"суддя",beautiful:"чудовий",rich:"густий",green:"зелений",listeners:"слухачі",perfectly:"цілком",dainties:"ласощі",stoop:"нахилитися",evening:"вечір",yesterday:"вчора",kind:"добрий",
+throne:"трон",thrones:"трони",tarts:"пиріжки з джемом",tart:"пиріжок",jam:"джем",jury:"присяжні",boards:"дошки",stole:"вкрав",chains:"кайдани",refreshments:"частування",wig:"перука",slates:"грифельні дошки",herald:"глашатай",accusation:"звинувачення",trumpet:"труба",summer:"літо",assembled:"зібрався",guard:"охороняти",scroll:"сувій",parchment:"пергамент",jurors:"присяжні",juror:"присяжний",jurymen:"присяжні",squeaked:"скрипів",opportunity:"можливість",twelve:"дванадцять",pencil:"олівець",
+witness:"свідок",bread:"хліб",bites:"кусає",bit:"(not a bit) анітрохи; відкусив; шматочок",teacup:"чашка",push:"штовхати",evidence:"свідчення",spot:"(on the spot) на місці",encourage:"підбадьорити",sensation:"відчуття",squeeze:"тиснути",breathe:"дихати",miserable:"нещасний",knee:"коліно",officer:"офіцер",shifting:"переминаючись",boldly:"сміливо",speaker:"промовець",outside:"надворі",
+collar:"схопити за комір",behead:"відрубати голову",shrieked:"верескнула",settled:"заспокоїлися",list:"список",imagine:"уявіть",whiskers:"вуса",relief:"полегшення",fumbled:"порпався",mostly:"здебільшого",
+knocks:"перекидає; стукає",upside:"(upside down) догори дриґом",rule:"правило",mile:"миля (≈ 1,6 км)",miles:"милі",forty:"сорок",invented:"вигадав",regular:"справжній",skirt:"спідниця",haste:"поспіх",persisted:"наполягав",flurry:"метушня",tipped:"перекинула",upsetting:"перекидаючи",goldfish:"золоті рибки",dismay:"жах",unable:"не в змозі",unimportant:"неважливий",interrupted:"перебив",oldest:"найстаріший",nothing:"нічого",
+signed:"підписаний",sign:"підписати",handwriting:"почерк",prisoner:"в'язень, обвинувачений",prove:"довести",proves:"доводить",mischief:"лихо, шкода",honest:"чесний",clapping:"оплески",claps:"плескають",guilt:"провина",atom:"крихта",meaning:"сенс",sixpence:"шість пенсів (монета)",directed:"адресований",unfolded:"розгорнув",paper:"папір",silly:"дурний",complete:"повний",wrote:"написав",
+sentence:"вирок; речення",verdict:"рішення суду",punishment:"покарання",decide:"вирішувати",decides:"вирішує",stuff:"(stuff and nonsense) дурниці",tongue:"(hold your tongue) притримай язика",purple:"фіолетовий",lap:"коліна (на яких сидять)",dream:"сон",dreaming:"мріяти, снити",wake:"прокинутися",wonderful:"чудовий",brushing:"змахуючи",kissed:"поцілувала",setting:"(setting sun) сонце, що заходить",grown:"(grown woman) доросла жінка; виросла",fluttered:"злетіли",guilty:"винний",cares:"(who cares) кому яке діло",sleep:"сон; спати",wonderland:"Країна чудес",children:"діти"});
+
+Object.assign(DICT,{
+the:"означений артикль (цей, той)",a:"неозначений артикль (один, якийсь)",an:"неозначений артикль (перед голосним)",and:"і, та",she:"вона",it:"воно, це",alice:"Аліса",to:"до; (частка перед дієсловом)",of:"(родовий відмінок) — чого, кого",in:"в, у",was:"був, була, було",you:"ти, ви",her:"її, їй",is:"є (to be)",i:"я",at:"біля, на, в",that:"що; той, та",on:"на",with:"з",but:"але",they:"вони",all:"всі, все",as:"як; коли",then:"тоді, потім",so:"тому; так",out:"назовні, геть",not:"не",had:"мав(ла)",what:"що, який",are:"є (to be)",there:"там (there is — є)",down:"вниз",his:"його",one:"один",he:"він",were:"були",this:"цей, ця, це",up:"вгору",about:"про; приблизно",when:"коли",off:"геть, з (off with — геть)",them:"їх, їм",into:"в, всередину",have:"мати",for:"для; бо",know:"знати",be:"бути",your:"твій, ваш",do:"робити",who:"хто",if:"якщо",me:"мене, мені",came:"прийшов(ла)",some:"трохи, деякі",its:"його (про тварину, річ)",herself:"себе, сама",from:"з, від",why:"чому",could:"міг(ла)",by:"біля; (ким) ким-небудь",did:"зробив(ла)",or:"або",how:"як",long:"довгий; довго",my:"мій",get:"отримати; стати",go:"йти",would:"б (умовний спосіб)",just:"просто; щойно",come:"прийти",must:"мусити",here:"тут",went:"пішов(ла)",we:"ми",their:"їхній",can:"могти",asked:"спитав(ла)",got:"отримав; став",thing:"річ",things:"речі",two:"два",last:"останній",make:"робити",called:"звали; покликав",him:"його, йому",asks:"питає",ask:"питати",asking:"питаючи",see:"бачити",other:"інший",has:"має",will:"буде (майбутній час)",much:"багато",upon:"на",saw:"побачила",which:"який, котрий",more:"більше",been:"був (had been — була)",tell:"розповісти",tells:"розповідає",told:"розповіла",telling:"розповідаючи",without:"без",put:"класти",puts:"кладе",am:"є (I am — я є)",say:"сказати",under:"під",such:"такий",name:"ім'я",names:"імена",seen:"бачив(ла)",old:"старий",size:"розмір",than:"ніж",does:"робить",any:"будь-який",these:"ці",beginning:"початок",dinah:"Діна (кішка Аліси)",walked:"пішла",walk:"йти пішки",walks:"іде",walking:"ідучи",set:"поставити",replied:"відповіла",read:"читати",should:"слід",sat:"сіла",us:"нас",each:"кожен",cut:"різати",hear:"чути",hears:"чує",hearing:"почувши",until:"доки",everything:"все",gave:"дала",give:"дати",gives:"дає",giving:"даючи",stood:"стояла",turned:"повернулася",turn:"повернутися",turning:"повертаючись",let:"дозволити; (let's) давай",every:"кожен",want:"хотіти",wants:"хоче",call:"кликати",calls:"кличе",while:"поки",always:"завжди",because:"тому що",added:"додала",where:"де, куди",talk:"говорити",talked:"говорила",talking:"розмовляти",till:"доки",minute:"хвилина",minutes:"хвилини",find:"знайти",finding:"знайшовши",yet:"ще",may:"могти",yes:"так",five:"п'ять",those:"ті",another:"інший",take:"взяти",taking:"беручи",taken:"взятий",keep:"тримати; продовжувати",man:"чоловік",play:"грати",plays:"грає",played:"грали",players:"гравці",enough:"досить",william:"Вільям",own:"власний",our:"наш",knew:"знала",wrong:"неправильний",often:"часто",repeat:"повторити",repeating:"повторюючи",live:"жити",lives:"живе",lived:"жили",stand:"стояти",stands:"стоїть",standing:"стоячи",itself:"себе, саме",spoke:"говорила",best:"найкращий",sort:"сорт, вид",running:"біг",run:"бігти",surprise:"здивування",gone:"пішов",quadrille:"кадриль (танець)",against:"об, проти",also:"також",anything:"будь-що",drew:"витягла; підтягла",suppose:"припускаю",father:"батько",together:"разом",sometimes:"іноді",nearly:"майже",having:"маючи",between:"між",front:"(in front of) перед",done:"зроблений",somebody:"хтось",someone:"хтось",puzzled:"спантеличений",really:"справді",write:"писати",feel:"почуватися",today:"сьогодні",caucus:"(Caucus-race) перегони по колу",mine:"мій",seems:"здається",seem:"здаватися",sure:"впевнений",trying:"намагаючись",try:"спробувати",tries:"намагається",hold:"тримати",held:"тримала",deal:"(a good deal) багато",quietly:"тихо",since:"з того часу",being:"будучи",mind:"заперечувати; розум",work:"працювати",lot:"(a lot) багато",creature:"створіння",both:"обидва",most:"найбільш",few:"кілька",coming:"що йде",begun:"почали",begin:"почати",seven:"сім",sound:"звук",sounded:"звучав",sounds:"звучить",carrying:"несучи",jumping:"стрибаючи",thank:"дякувати",tis:"('Tis) це є (старе)",going:"іти (be going to — збиратися)",hour:"година",doing:"роблячи",pat:"Пет (ім'я)",brought:"принесли",above:"над",flew:"полетів",fly:"летіти",flying:"летючи",else:"ще, інакше",general:"загальний",lay:"лежали",met:"зустріла",young:"молодий",longer:"довше",below:"внизу",knocked:"постукала",leaning:"нахилившись",saying:"кажучи",followed:"пішли слідом",beat:"бити",beating:"б'ючи",cup:"чашка",flower:"квітка",themselves:"себе",ground:"земля",unless:"якщо не",hers:"її",checked:"зупинила",dinn:"(Аліса недоговорила dinner)",sing:"співати",singing:"співаючи",sang:"співав",blew:"дмухнув",blasts:"сигнали (труби)",leave:"залишити, піти",leaving:"залишаючи",meant:"мав на увазі",mean:"мати на увазі",stopping:"зупинка",himself:"себе, сам",ahem:"кхе-кхе",conqueror:"завойовник",however:"однак",finish:"закінчити",bring:"принести",bringing:"приносячи",speech:"промова",w:"В. (W. Rabbit — В. Кролик)",spread:"розставила",might:"міг би",chance:"шанс",stretched:"витягла",stretching:"простягаючи",slow:"повільний",yourself:"себе, сам",myself:"себе, сама",broke:"відламала",break:"зламати",violent:"сильний",knows:"знає",nor:"ні",grinned:"усміхнувся",corner:"кут",wide:"широко",shaking:"трясучи",whiles:"(between whiles) між тим",leading:"що веде",better:"краще",rate:"(at any rate) у будь-якому разі",threw:"кинула",thrown:"кинутий",silent:"мовчазний",laid:"поклав",ornamented:"прикрашений",new:"новий",tut:"(tut, tut!) ну-ну!",heavy:"важкий",reeling:"(жарт: reading — читання)",writhing:"(жарт: writing — письмо)",ambition:"(жарт: addition — додавання)",distraction:"(жарт: subtraction — віднімання)",uglification:"(жарт: multiplication — множення)",derision:"(жарт: division — ділення)",form:"утворити",sole:"підошва; камбала",shoe:"черевик",bad:"поганий",part:"частина",brown:"коричневий",sobs:"ридання",panted:"сказала задихаючись",arrived:"прибули",sorts:"види",soldier:"солдат",dish:"блюдо",wore:"носив",comfortable:"зручно",sent:"послали",send:"послати",instead:"замість",hurriedly:"поспіхом",examine:"(cross-examine) допитувати",picking:"підбираючи",downwards:"донизу",besides:"крім того",number:"номер, число",twentieth:"двадцятий",afterwards:"потім",dark:"темрява",draggled:"скуйовджений, мокрий",clinging:"що прилипло",continued:"продовжувала",draws:"малює",start:"почати",case:"випадок",rising:"встаючи",placed:"розміщені",easy:"легкий",pulled:"витягла",quicker:"швидше",capital:"чудовий",various:"різні",spirited:"(low-spirited) пригнічений",drank:"випила",drunk:"випила",anyway:"все одно",lost:"загубив",pointed:"показав",uncorked:"відкоркувала",whenever:"щоразу, коли",sooner:"раніше",happy:"щасливий",happily:"радісно",presently:"незабаром",loud:"гучний",directly:"одразу",rush:"кинутися",rushed:"кинулося",appeared:"з'явилася",touch:"торкнутися",knowing:"знаючи",whereupon:"після чого",immediately:"негайно",conversation:"розмова",least:"(at least) принаймні",doth:"(старе) does",busy:"працьовитий",bee:"бджола",remarking:"зауважуючи",venture:"наважитися",atchoo:"апчхи!",produced:"дістав",word:"слово",within:"в межах",irons:"(fire-irons) кочерги",already:"вже",impossible:"неможливо",shake:"струс",boy:"хлопчик",caught:"спіймала",neither:"ні той, ні інший",less:"менше",stayed:"лишилася",seeing:"побачивши",treated:"ставитися",puss:"кицю",severity:"суворість",muttered:"пробурмотів",year:"рік",woke:"прокинулася",unlocking:"відмикаючи",understood:"зрозуміла",card:"карта",afore:"(старе) before — до",merrily:"весело",couples:"парами",grand:"величний",opposite:"навпроти",hid:"сховала",joined:"приєдналася",bend:"нахилитися",twisting:"вигинаючи",double:"(double up) зігнутися",chief:"головний",generally:"зазвичай",nicely:"гарно",straightened:"випрямлена",twist:"вигинатися",bursting:"(bursting out laughing) вибухнути сміхом",short:"короткий",fading:"зникати",barley:"ячмінь (barley-sugar — льодяник)",forget:"забути",forgetting:"забуваючи",remark:"зауважити",died:"(died away) стих",laughs:"сміється",laughed:"засміявся",stay:"лишатися",versions:"варіанти",addition:"додавання",subtraction:"віднімання",multiplication:"множення",division:"ділення",occasional:"час від часу",exclamation:"вигук",constant:"постійний",though:"хоча",lifted:"підняв",uglifying:"«спотворення»",beautify:"прикрашати",uglify:"спотворювати",subject:"тема",step:"наступати",cleared:"прибрали",somersault:"сальто",forepaws:"передні лапи",mark:"(mark the time) відбивати такт",meanwhile:"тим часом",almost:"майже",whose:"чиї",seated:"сиділи",pass:"(pass away the time) згаяти час",unrolled:"розгорнув",follows:"(as follows) таке",folding:"схрестивши",suppress:"придушити",pinch:"щипати",onto:"на",wave:"махати",sprawling:"розкинувшись",reminding:"нагадуючи",globe:"акваріум (куля)",accidentally:"випадково",upset:"перекинула",week:"тиждень",note:"(note-book) записник",cackled:"проскрипів",queerest:"найдивніше",rubbing:"потираючи",interrupting:"перебивати",decision:"рішення",woman:"жінка",gather:"збирати",
+"don't":"не (do not)","can't":"не можу (cannot)","doesn't":"не (does not)","i'm":"я є (I am)","i've":"я маю (I have)","i'll":"я буду (I will)","they're":"вони є","you're":"ти є","wouldn't":"не б (would not)","won't":"не буду (will not)","isn't":"не є (is not)","haven't":"не маю (have not)","you've":"ти маєш","didn't":"не (did not)","couldn't":"не міг(ла)","hadn't":"не мав(ла)","they'd":"вони б","you'll":"ти будеш","we're":"ми є","we've":"ми маємо","hasn't":"не має","wasn't":"не був(ла)","shan't":"не буду (shall not)","she'll":"вона буде","they've":"вони мають","needn't":"не треба","i'd":"я б","you'd":"ти б","she'd":"вона б","weren't":"не були","shouldn't":"не слід",cannot:"не можу",o:"о!",bill:"Білл (ім'я ящірки)",afraid:"наляканий (be afraid — боятися)",either:"або; будь-який; також не",mary:"Мері",ann:"Енн",pressed:"притиснутий",elsie:"Елсі",lacie:"Лейсі",tillie:"Тіллі",hjckrrh:"(звук, який видає Грифон)","o'clock":"година (six o'clock — шоста година)"});
+
+BOOK.forEach(p=>{if(!p.ch)p.ch=1});
+
+/* ---------- state ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let level=store.get("lvl","A1"); if(!LEVELS[level]) level="A1";
+let part=store.get("part",0); if(!BOOK[part]) part=0;
+let saved=store.get("saved",[]);      // [{en,uk}]
+let known=store.get("known",[]);      // ["word"]
+let done=store.get("done",{});        // {"A1-0":true}
+let view="read";
+
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function lookup(w){
+  w=w.toLowerCase().replace(/[’']s$/,"").replace(/[’'](ll|ve|m|re|d)$/,"");
+  const tries=[w];
+  if(w.endsWith("ies"))tries.push(w.slice(0,-3)+"y");
+  if(w.endsWith("es"))tries.push(w.slice(0,-2));
+  if(w.endsWith("s"))tries.push(w.slice(0,-1));
+  if(w.endsWith("ed"))tries.push(w.slice(0,-2),w.slice(0,-1));
+  if(w.endsWith("ing"))tries.push(w.slice(0,-3),w.slice(0,-3)+"e");
+  for(const t of tries) if(DICT[t]) return {base:t,uk:DICT[t]};
+  return null;
+}
+
+/* ---------- speech: Claude voice online (tts), else the device voice ---------- */
+let tts=null, ttsOff=false;
+const hasDevice="speechSynthesis" in window;
+let canSpeak=hasDevice;
+function showStop(on){$("stopfab").hidden=!on}
+function deviceSay(text,rate){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=rate;
+    const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^en(-|_)GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang)); if(v)u.voice=v;
+    u.onstart=()=>showStop(true);u.onend=u.onerror=()=>showStop(false);
+    speechSynthesis.speak(u)}catch(e){}
+}
+function say(what,rate){
+  rate=rate||({A1:.8,A2:.9,B1:1}[level]);
+  if(ttsOff) return;
+  const lines=Array.isArray(what)?what:[what];
+  if(tts){
+    tts.speak(lines.map(t=>({text:t})),{language:"en",rate:Math.max(.7,rate)}).catch(e=>{
+      const c=e&&e.code;
+      if(c==="not_granted"){ttsOff=true;tts=null;refreshSpeak()}
+      else if(c==="unavailable"){tts=null;refreshSpeak()}
+    });
+    return;
+  }
+  if(hasDevice) deviceSay(lines.join(" "),rate);
+}
+function stopSpeak(){if(tts)tts.stop().catch(()=>{});if(hasDevice)try{speechSynthesis.cancel()}catch(e){}showStop(false)}
+function refreshSpeak(){
+  canSpeak=!ttsOff&&(!!tts||hasDevice);
+  $("speak").hidden=!canSpeak; $("s-say").hidden=!canSpeak;
+  document.querySelectorAll(".say").forEach(b=>b.hidden=!canSpeak);
+  $("voiceNote").textContent=tts?"🔊 голос Claude":(canSpeak?"🔊 голос пристрою":"озвучка вимкнена, вимову слів слухайте в Cambridge");
+}
+(async()=>{
+  try{const t=window.claude&&window.claude.use?await window.claude.use("tts"):null;
+    if(t){tts=t;t.onState(({state})=>showStop(state!=="idle"))}}catch(e){}
+  refreshSpeak();
+})();
+$("stopfab").onclick=stopSpeak;
+const camUrl=w=>"https://dictionary.cambridge.org/dictionary/english/"+encodeURIComponent(w.toLowerCase());
+
+/* ---------- render ---------- */
+function renderLevels(){
+  const box=$("levels"); box.querySelectorAll("button").forEach(b=>b.remove());
+  for(const L in LEVELS){const b=document.createElement("button");b.className="chip";b.innerHTML=L+"<small>"+LEVELS[L]+"</small>";
+    b.setAttribute("aria-pressed",L===level);b.onclick=()=>{level=L;store.set("lvl",L);closeSheet();render()};box.appendChild(b)}
+}
+function renderParts(){
+  const ch=BOOK[part].ch;
+  const sel=$("chap");
+  sel.innerHTML=Object.keys(CHAPTERS).map(c=>{const all=BOOK.map((p,i)=>[p,i]).filter(([p])=>p.ch==c);const ok=all.length&&all.every(([,i])=>done[level+"-"+i]);return `<option value="${c}"${c==ch?" selected":""}>${c}. ${esc(CHAPTERS[c][1])}${ok?" ✓":""}</option>`}).join("");
+  sel.onchange=()=>{const i=BOOK.findIndex(p=>p.ch==sel.value);if(i>=0)goPart(i)};
+  let k=0;
+  $("parts").innerHTML=BOOK.map((p,i)=>{if(p.ch!==ch)return "";k++;return `<button class="part" aria-pressed="${i===part}" data-i="${i}"><b>Частина ${k} ${done[level+"-"+i]?'<span class="done">✓</span>':""}</b>${esc(p.en)}</button>`}).join("");
+  $("parts").querySelectorAll(".part").forEach(b=>b.onclick=()=>goPart(+b.dataset.i));
+}
+function goPart(i){part=i;store.set("part",part);closeSheet();stopSpeak();render();window.scrollTo({top:0})}
+function renderText(){
+  const p=BOOK[part];
+  $("ptitle").textContent=p.en;
+  const paras=p.text[level];
+  const words=paras.join(" ").split(/\s+/).length;
+  $("pmeta").textContent=`${p.title} · ${level} · ${words} слів · ≈${Math.max(1,Math.round(words/({A1:60,A2:90,B1:120}[level])))} хв`;
+  $("text").innerHTML=paras.map(t=>"<p>"+t.split(/([A-Za-z]+(?:[’'][a-z]+)?)/).map((s,i)=>i%2?`<span class="w${lookup(s)?" k":""}" tabindex="0" role="button">${esc(s)}</span>`:esc(s)).join("")+"</p>").join("");
+  $("speak").hidden=!canSpeak;
+  $("speak").onclick=()=>say(paras);
+}
+function renderQuiz(){
+  const p=BOOK[part]; const ans={};
+  $("quiz").innerHTML=`<h3>Перевірте себе</h3>`+p.quiz.map((q,qi)=>`<div class="q"><p>${esc(q.q)}<br><span class="uk">${esc(q.uk)}</span></p><div class="opts">${q.o.map((o,oi)=>`<button class="opt" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join("")}</div></div>`).join("")+`<p class="result" id="res" aria-live="polite"></p>`+(part<BOOK.length-1?`<button class="btn solid nextbtn" id="nextp">Наступна частина →</button>`:`<p class="result">Це кінець книжки. Ви молодець! 🎉</p>`);
+  if($("nextp"))$("nextp").onclick=()=>goPart(part+1);
+  $("quiz").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const qi=+b.dataset.q, oi=+b.dataset.o; if(qi in ans) return;
+    ans[qi]=oi===p.quiz[qi].a;
+    b.classList.add(ans[qi]?"right":"wrong");
+    if(!ans[qi]) $("quiz").querySelector(`.opt[data-q="${qi}"][data-o="${p.quiz[qi].a}"]`).classList.add("right");
+    if(Object.keys(ans).length===p.quiz.length){
+      const ok=Object.values(ans).filter(Boolean).length;
+      $("res").textContent=ok===p.quiz.length?`Чудово! ${ok} з ${p.quiz.length}. Частину пройдено ✓`:`${ok} з ${p.quiz.length}. Перечитайте текст і спробуйте ще раз (перемкніть частину туди й назад).`;
+      if(ok===p.quiz.length){done[level+"-"+part]=true;store.set("done",done);renderParts()}
+    }
+  });
+}
+
+/* word sheet */
+let cur=null, curEl=null;
+function openWord(el){
+  if(curEl) curEl.classList.remove("on");
+  curEl=el; el.classList.add("on");
+  const w=el.textContent, f=lookup(w);
+  cur={en:(f?f.base:w.toLowerCase()),uk:f?f.uk:""};
+  $("s-en").textContent=cur.en;
+  $("s-tr").textContent=f?"— "+f.uk:"— цього слова немає в міні-словнику";
+  $("s-gt").href="https://translate.google.com/?sl=en&tl=uk&op=translate&text="+encodeURIComponent(w);
+  $("s-cam").href=camUrl(cur.en);
+  const has=saved.some(s=>s.en===cur.en);
+  $("s-add").textContent=has?"✓ Уже в моїх словах":"+ У мої слова"; $("s-add").disabled=has||!f;
+  $("s-add").hidden=!f;
+  $("s-say").hidden=!canSpeak;
+  $("sheet").hidden=false;
+  say(w,.8);
+}
+function closeSheet(){$("sheet").hidden=true;if(curEl)curEl.classList.remove("on");curEl=null}
+$("text").addEventListener("click",e=>{const el=e.target.closest(".w");if(el)openWord(el)});
+$("text").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("w")){e.preventDefault();openWord(e.target)}});
+$("s-close").onclick=closeSheet;
+$("s-say").onclick=()=>cur&&say(cur.en,.8);
+$("s-add").onclick=()=>{if(!cur||!cur.uk)return;saved.push(cur);store.set("saved",saved);$("s-add").textContent="✓ Додано";$("s-add").disabled=true;updateCount()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden){e.preventDefault();closeSheet()}});
+
+/* cards */
+let deck=[],idx=0,flipped=false;
+function buildDeck(){deck=saved.filter(s=>!known.includes(s.en)).sort(()=>Math.random()-.5);idx=0;flipped=false}
+function updateCount(){$("cnt").textContent=saved.filter(s=>!known.includes(s.en)).length}
+function renderCards(){
+  const v=$("v-cards");
+  const left=deck.length-idx;
+  if(!saved.length){v.innerHTML=`<div class="card empty"><p><b>Тут з'являться ваші слова.</b></p><p>Натискайте на слова в книжці й додавайте їх кнопкою «+ У мої слова». Або додайте одразу всі слова з поточної частини.</p><button class="btn solid" id="addall">Додати слова з частини ${part+1}</button></div>`;}
+  else if(left<=0){v.innerHTML=`<div class="card empty"><p><b>Усі картки повторено! 🎉</b></p><p>Вивчено слів: ${known.length}. У повторенні: ${saved.length-known.length}.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn solid" id="again">Повторити ще раз</button><button class="btn" id="addall">Додати слова з частини ${part+1}</button>${known.length?'<button class="btn" id="reset">Повернути вивчені</button>':""}</div></div>`;}
+  else{const c=deck[idx];
+    v.innerHTML=`<div class="card"><div class="stats"><span>Картка ${idx+1} з ${deck.length}</span><span>Вивчено: ${known.length}</span></div>
+    <button class="flash" id="flip">${flipped?`<div><div class="big">${esc(c.uk)}</div><div class="small">${esc(c.en)}</div></div>`:`<div><div class="big">${esc(c.en)}</div><div class="small">Натисніть, щоб побачити переклад</div></div>`}</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="again1">Ще повторю</button><button class="btn solid" id="know">Знаю ✓</button>${canSpeak?'<button class="btn" id="sayc">▶ Вимова</button>':""}</div></div>`;
+    $("flip").onclick=()=>{flipped=!flipped;renderCards()};
+    const sayNext=()=>{if(deck[idx])say(deck[idx].en,.8)};
+    $("again1").onclick=()=>{deck.push(deck[idx]);idx++;flipped=false;renderCards();sayNext()};
+    $("know").onclick=()=>{known.push(c.en);store.set("known",known);idx++;flipped=false;updateCount();renderCards();sayNext()};
+    if(canSpeak)$("sayc").onclick=()=>say(c.en,.8);
+  }
+  const learn=saved.filter(s=>!known.includes(s.en));
+  if(learn.length){
+    const box=document.createElement("div");box.className="wl";
+    box.innerHTML=`<h3>Слова на вивчення (${learn.length})</h3><p class="hint">Натисніть 🔊, щоб почути слово. У Cambridge є запис живого диктора, британська й американська вимова.</p>
+    <ul class="wlist">${learn.map(s=>`<li><button class="btn say" data-w="${esc(s.en)}" aria-label="Послухати ${esc(s.en)}"${canSpeak?"":" hidden"}>🔊</button><span><b>${esc(s.en)}</b><span class="u">${esc(s.uk)}</span></span><a href="${camUrl(s.en)}" target="_blank" rel="noopener">Cambridge ↗</a></li>`).join("")}</ul>`;
+    v.appendChild(box);
+  }
+  const aa=$("addall"); if(aa) aa.onclick=()=>{
+    const txt=BOOK[part].text[level].join(" ");
+    const seen=new Set(saved.map(s=>s.en));
+    (txt.match(/[A-Za-z]+(?:[’'][a-z]+)?/g)||[]).forEach(w=>{const f=lookup(w);if(f&&!seen.has(f.base)&&f.base.length>3){seen.add(f.base);saved.push({en:f.base,uk:f.uk})}});
+    store.set("saved",saved);updateCount();buildDeck();renderCards()};
+  const ag=$("again"); if(ag) ag.onclick=()=>{buildDeck();renderCards()};
+  const rs=$("reset"); if(rs) rs.onclick=()=>{known=[];store.set("known",known);updateCount();buildDeck();renderCards()};
+}
+
+$("v-cards").addEventListener("click",e=>{const b=e.target.closest(".say[data-w]");if(b)say(b.dataset.w,.8)});
+
+/* videos */
+function renderVideos(){
+  $("v-video").innerHTML=`<h2 style="font-family:var(--read);font-weight:600;margin:0 0 4px">Відео для рівня ${level}</h2>
+  <p class="sub">Кожне посилання відкриває пошук YouTube з підібраними відео. Змініть рівень угорі, і список зміниться.</p>
+  <ul class="vlist">${VIDEOS[level].map(v=>`<li><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(v.q)}" target="_blank" rel="noopener"><b>${esc(v.t)} ↗</b><span>${esc(v.d)}</span></a></li>`).join("")}</ul>
+  <div class="tips"><b>Як дивитися з користю</b><ul>
+  <li>Вмикайте субтитри англійською, не українською.</li>
+  <li>Якщо швидко, поставте швидкість 0,75 у налаштуваннях відео.</li>
+  <li>Одне коротке відео двічі корисніше, ніж три довгі один раз.</li>
+  <li>Нові слова з відео записуйте й питайте мене в чаті.</li></ul></div>`;
+}
+
+function setView(v){
+  view=v;
+  ["read","cards","video"].forEach(n=>{$("v-"+n).hidden=n!==v;$("t-"+n).setAttribute("aria-selected",n===v)});
+  closeSheet();
+  if(v==="cards"){buildDeck();renderCards()}
+  if(v==="video")renderVideos();
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>setView(t.dataset.view));
+
+function render(){renderLevels();renderParts();renderText();renderQuiz();updateCount();if(view==="video")renderVideos();if(view==="cards"){buildDeck();renderCards()}}
+render();setView("read");
+</script>
+
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
+document.getElementById("installBtn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById("installBtn").hidden=true};
+window.addEventListener("appinstalled",()=>{const b=document.getElementById("installBtn");if(b)b.hidden=true});
+</script></body></html>
