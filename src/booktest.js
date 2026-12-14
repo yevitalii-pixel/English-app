@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+process.argv[2]);await p.waitForTimeout(300);
+const btns=await p.$$eval('#books button',x=>x.map(e=>e.textContent));console.log('books',btns);
+await p.click('#nextp');await p.waitForTimeout(100);
+const a1=await p.evaluate(()=>[bookId,part,document.getElementById('btitle').textContent]);console.log('alice',a1);
+await p.click('#books button:nth-of-type(2)');await p.waitForTimeout(200);
+console.log('sher',await p.evaluate(()=>[bookId,part,document.getElementById('btitle').textContent,document.getElementById('unitLbl').textContent,BOOK.length,document.querySelector('#chap').options.length]));
+await p.click('#nextp');await p.waitForTimeout(100);console.log('sher part',await p.evaluate(()=>part));
+await p.reload();await p.waitForTimeout(300);console.log('reload',await p.evaluate(()=>[bookId,part]));
+await p.click('#books button:nth-of-type(1)');await p.waitForTimeout(200);console.log('back alice',await p.evaluate(()=>[bookId,part,BOOK.length]));
+console.log('errors',errs);await b.close()})();

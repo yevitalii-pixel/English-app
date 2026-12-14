@@ -100,9 +100,10 @@ button:focus-visible,a:focus-visible,.w:focus-visible{outline:2.5px solid var(--
 <div class="wrap">
   <header>
     <div>
-      <h1>Аліса в Країні чудес</h1>
-      <p class="sub">Уся книжка, 12 розділів, під ваш рівень англійської. Є картки для слів і відео</p>
+      <h1 id="btitle">Аліса в Країні чудес</h1>
+      <p class="sub">Читайте книжки під свій рівень англійської: переклад слів, картки, тести й відео</p>
     </div>
+    <div class="levels" id="books"><span>Книжка</span></div>
     <div class="levels" id="levels"><span>Рівень</span></div>
     <p class="hint" style="margin:0">Не знаєте свого рівня? Почніть з A1. Якщо текст здається легким, перемкніть на A2.</p>
   </header>
@@ -114,7 +115,7 @@ button:focus-visible,a:focus-visible,.w:focus-visible{outline:2.5px solid var(--
   </nav>
 
   <section id="v-read">
-    <label class="chap" for="chap"><span>Розділ</span><select id="chap"></select></label>
+    <label class="chap" for="chap"><span id="unitLbl">Розділ</span><select id="chap"></select></label>
     <div class="parts" id="parts"></div>
     <article class="book">
       <h2 id="ptitle"></h2>
@@ -178,7 +179,7 @@ creatures:"створіння",whole:"увесь",party:"компанія",shore
 fright:"переляк",beg:"(I beg your pardon) перепрошую",pardon:"вибачення",shrill:"пронизливий",passionate:"палкий",crowded:"переповнений",several:"кілька",rather:"досить",feelings:"почуття",understand_:"",
 hello_:"",ma:"(фр.) моя",est:"(фр.) є",chatte:"(фр.) кішка",o:"о!",fell_:""};
 
-const BOOK=[
+let BOOK=[
 {title:"Білий Кролик",en:"The White Rabbit",
  text:{
  A1:["Alice is a little girl. She sits by the river with her sister. It is a hot day.",
@@ -298,17 +299,25 @@ const VIDEOS={
   {t:"VOA: News Words",d:"Слова з новин, пояснені за хвилину.",q:"VOA Learning English News Words"}]
 };
 
-const CHAPTERS={1:["Down the Rabbit-Hole","Униз кролячою норою"],2:["The Pool of Tears","Калюжа сліз"],3:["A Caucus-Race and a Long Tale","Перегони по колу"],4:["The Rabbit Sends in a Little Bill","Кролик посилає Білла"],5:["Advice from a Caterpillar","Порада Гусениці"],6:["Pig and Pepper","Порося і перець"],7:["A Mad Tea-Party","Божевільне чаювання"],8:["The Queen's Croquet-Ground","Королівський крокет"],9:["The Mock Turtle's Story","Історія Фальшивого Черепаха"],10:["The Lobster Quadrille","Кадриль з омарами"],11:["Who Stole the Tarts?","Хто вкрав пиріжки?"],12:["Alice's Evidence","Свідчення Аліси"]};
+let CHAPTERS={1:["Down the Rabbit-Hole","Униз кролячою норою"],2:["The Pool of Tears","Калюжа сліз"],3:["A Caucus-Race and a Long Tale","Перегони по колу"],4:["The Rabbit Sends in a Little Bill","Кролик посилає Білла"],5:["Advice from a Caterpillar","Порада Гусениці"],6:["Pig and Pepper","Порося і перець"],7:["A Mad Tea-Party","Божевільне чаювання"],8:["The Queen's Croquet-Ground","Королівський крокет"],9:["The Mock Turtle's Story","Історія Фальшивого Черепаха"],10:["The Lobster Quadrille","Кадриль з омарами"],11:["Who Stole the Tarts?","Хто вкрав пиріжки?"],12:["Alice's Evidence","Свідчення Аліси"]};
+const SHERLOCK=[], SHERLOCK_CH={};
 /*@@CHAPTERS@@*/
 BOOK.forEach(p=>{if(!p.ch)p.ch=1});
+const LIB={
+  alice:{name:"Аліса",title:"Аліса в Країні чудес",unit:"Розділ",parts:BOOK,ch:CHAPTERS},
+  sherlock:{name:"Шерлок Холмс",title:"Пригоди Шерлока Холмса",unit:"Оповідання",parts:SHERLOCK,ch:SHERLOCK_CH}
+};
 
 /* ---------- state ---------- */
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let level=store.get("lvl","A1"); if(!LEVELS[level]) level="A1";
-let part=store.get("part",0); if(!BOOK[part]) part=0;
+let bookId=store.get("book","alice"); if(!LIB[bookId]||!LIB[bookId].parts.length) bookId="alice";
+const sk=n=>bookId==="alice"?n:n+":"+bookId;   // окремий прогрес для кожної книжки
+BOOK=LIB[bookId].parts; CHAPTERS=LIB[bookId].ch;
+let part=store.get(sk("part"),0); if(!BOOK[part]) part=0;
 let saved=store.get("saved",[]);      // [{en,uk}]
 let known=store.get("known",[]);      // ["word"]
-let done=store.get("done",{});        // {"A1-0":true}
+let done=store.get(sk("done"),{});        // {"A1-0":true}
 let view="read";
 
 const $=id=>document.getElementById(id);
@@ -381,7 +390,7 @@ function renderParts(){
   $("parts").innerHTML=BOOK.map((p,i)=>{if(p.ch!==ch)return "";k++;return `<button class="part" aria-pressed="${i===part}" data-i="${i}"><b>Частина ${k} ${done[level+"-"+i]?'<span class="done">✓</span>':""}</b>${esc(p.en)}</button>`}).join("");
   $("parts").querySelectorAll(".part").forEach(b=>b.onclick=()=>goPart(+b.dataset.i));
 }
-function goPart(i){part=i;store.set("part",part);closeSheet();stopSpeak();render();window.scrollTo({top:0})}
+function goPart(i){part=i;store.set(sk("part"),part);closeSheet();stopSpeak();render();window.scrollTo({top:0})}
 function renderText(){
   const p=BOOK[part];
   $("ptitle").textContent=p.en;
@@ -404,7 +413,7 @@ function renderQuiz(){
     if(Object.keys(ans).length===p.quiz.length){
       const ok=Object.values(ans).filter(Boolean).length;
       $("res").textContent=ok===p.quiz.length?`Чудово! ${ok} з ${p.quiz.length}. Частину пройдено ✓`:`${ok} з ${p.quiz.length}. Перечитайте текст і спробуйте ще раз (перемкніть частину туди й назад).`;
-      if(ok===p.quiz.length){done[level+"-"+part]=true;store.set("done",done);renderParts()}
+      if(ok===p.quiz.length){done[level+"-"+part]=true;store.set(sk("done"),done);renderParts()}
     }
   });
 }
@@ -493,6 +502,18 @@ function setView(v){
 }
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>setView(t.dataset.view));
 
-function render(){renderLevels();renderParts();renderText();renderQuiz();updateCount();if(view==="video")renderVideos();if(view==="cards"){buildDeck();renderCards()}}
+function setBook(id){
+  if(id===bookId||!LIB[id])return;
+  bookId=id;store.set("book",id);BOOK=LIB[id].parts;CHAPTERS=LIB[id].ch;
+  part=store.get(sk("part"),0);if(!BOOK[part])part=0;done=store.get(sk("done"),{});
+  closeSheet();stopSpeak();render();window.scrollTo({top:0});
+}
+function renderBooks(){
+  const box=$("books");box.querySelectorAll("button").forEach(b=>b.remove());
+  for(const id in LIB){if(!LIB[id].parts.length)continue;const b=document.createElement("button");b.className="chip";b.textContent=LIB[id].name;
+    b.setAttribute("aria-pressed",id===bookId);b.onclick=()=>setBook(id);box.appendChild(b)}
+  $("btitle").textContent=LIB[bookId].title;$("unitLbl").textContent=LIB[bookId].unit;
+}
+function render(){renderBooks();renderLevels();renderParts();renderText();renderQuiz();updateCount();if(view==="video")renderVideos();if(view==="cards"){buildDeck();renderCards()}}
 render();setView("read");
 </script>
