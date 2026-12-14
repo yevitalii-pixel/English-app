@@ -1,0 +1,498 @@
+<title>Аліса англійською</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: one reading column; level switch + tabs on top; word sheet slides up from the bottom */
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --ink:#1b2136; --muted:#5e6680; --line:#dfe3ee;
+  --accent:#3347c9; --accent-soft:#e7eafb; --ok:#1f8a5b; --ok-soft:#e2f4eb; --bad:#c2413b; --bad-soft:#fbe7e5;
+  --read:"Literata",Georgia,"Times New Roman",serif;
+  --ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11131b; --surface:#1a1d29; --ink:#e7e9f2; --muted:#9aa1b9; --line:#2c3142;
+  --accent:#8c9bff; --accent-soft:#252b4a; --ok:#5fd09a; --ok-soft:#183427; --bad:#ff8a80; --bad-soft:#3a1f1e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11131b; --surface:#1a1d29; --ink:#e7e9f2; --muted:#9aa1b9; --line:#2c3142;
+  --accent:#8c9bff; --accent-soft:#252b4a; --ok:#5fd09a; --ok-soft:#183427; --bad:#ff8a80; --bad-soft:#3a1f1e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 120px}
+header{display:grid;gap:14px;margin-bottom:18px}
+h1{font-family:var(--read);font-weight:600;font-size:1.7rem;line-height:1.2;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:2px 0 0}
+.levels{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.levels span{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:4px}
+.chip{font:inherit;font-weight:700;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip small{font-weight:500;color:var(--muted);margin-left:4px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.chip[aria-pressed="true"] small{color:inherit;opacity:.8}
+.tabs{display:flex;border-bottom:1.5px solid var(--line);gap:4px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;margin-bottom:20px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tab{font:inherit;font-weight:700;background:none;border:0;color:var(--muted);padding:12px 12px 10px;border-bottom:3px solid transparent;margin-bottom:-1.5px;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--accent);border-color:var(--accent)}
+.tab .n{display:inline-block;min-width:20px;font-size:.75rem;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 6px;margin-left:4px;font-variant-numeric:tabular-nums}
+button:focus-visible,a:focus-visible,.w:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.parts{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scroll-snap-type:x mandatory}
+.part{flex:0 0 auto;scroll-snap-align:start;font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;min-width:0}
+.part b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.part[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.part .done{color:var(--ok)}
+.chap{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.chap span{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.chap select{font:inherit;font-weight:700;flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.nextbtn{justify-self:start}
+.book{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.book h2{font-family:var(--read);font-weight:600;font-size:1.3rem;margin:0 0 4px;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--muted);font-size:.85rem;margin-bottom:14px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 14px;background:var(--accent-soft);color:var(--accent);cursor:pointer}
+.btn.solid{background:var(--accent);color:var(--bg)}
+.text p{font-family:var(--read);font-size:1.16rem;line-height:1.75;margin:0 0 1em;max-width:62ch}
+.w{cursor:pointer;border-radius:3px}
+.w.k{text-decoration:underline dotted var(--muted);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.w:hover{background:var(--accent-soft)}
+.w.on{background:var(--accent);color:var(--bg)}
+.hint{font-size:.85rem;color:var(--muted);margin:4px 0 0}
+.quiz{margin-top:22px;display:grid;gap:16px}
+.quiz h3{margin:0;font-size:1.05rem}
+.q{display:grid;gap:8px}
+.q p{margin:0;font-weight:700}
+.q .uk{font-weight:500;color:var(--muted);font-size:.85rem}
+.opts{display:grid;gap:6px}
+.opt{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.result{font-weight:700}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.12);padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet .in{max-width:680px;margin:0 auto;display:grid;gap:10px}
+.sheet .row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sheet .en{font-family:var(--read);font-size:1.4rem;font-weight:600}
+.sheet .tr{font-size:1.1rem}
+.sheet .acts{display:flex;gap:8px;flex-wrap:wrap}
+.sheet a{color:var(--accent);font-weight:700}
+.close{margin-left:auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.flash{min-height:200px;display:grid;place-items:center;text-align:center;cursor:pointer;border:1.5px dashed var(--line);border-radius:14px;padding:20px;margin:12px 0;width:100%;font:inherit;background:var(--bg);color:var(--ink)}
+.flash .big{font-family:var(--read);font-size:2rem;font-weight:600}
+.flash .small{color:var(--muted);font-size:.9rem}
+.stats{display:flex;gap:14px;color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.vlist{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.vlist a{display:grid;gap:2px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.vlist a:hover{border-color:var(--accent)}
+.vlist b{color:var(--accent)}
+.vlist span{color:var(--muted);font-size:.9rem}
+.tips{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--accent-soft)}
+.tips ul{margin:6px 0 0;padding-left:20px}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.stopfab{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));font:inherit;font-weight:800;border:0;border-radius:999px;padding:10px 16px;background:var(--ink);color:var(--bg);box-shadow:0 6px 20px rgba(0,0,0,.2);cursor:pointer}
+.wl{margin-top:18px}
+.wl h3{margin:0 0 4px;font-size:1.05rem}
+.wlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.wlist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.wlist .say{padding:8px 11px}
+.wlist b{font-family:var(--read);font-size:1.1rem}
+.wlist .u{display:block;color:var(--muted);font-size:.88rem;font-weight:500;font-family:var(--ui)}
+.wlist a{color:var(--accent);font-weight:700;font-size:.85rem;text-decoration:none}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(20px);opacity:.6}}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Аліса в Країні чудес</h1>
+      <p class="sub">Уся книжка, 12 розділів, під ваш рівень англійської. Є картки для слів і відео</p>
+    </div>
+    <div class="levels" id="levels"><span>Рівень</span></div>
+    <p class="hint" style="margin:0">Не знаєте свого рівня? Почніть з A1. Якщо текст здається легким, перемкніть на A2.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-read" data-view="read">Книжка</button>
+    <button class="tab" role="tab" id="t-cards" data-view="cards">Мої слова <span class="n" id="cnt">0</span></button>
+    <button class="tab" role="tab" id="t-video" data-view="video">Відео</button>
+  </nav>
+
+  <section id="v-read">
+    <label class="chap" for="chap"><span>Розділ</span><select id="chap"></select></label>
+    <div class="parts" id="parts"></div>
+    <article class="book">
+      <h2 id="ptitle"></h2>
+      <div class="meta"><span id="pmeta"></span><button class="btn" id="speak" hidden>▶ Слухати</button><span id="voiceNote"></span></div>
+      <div class="text" id="text"></div>
+      <p class="hint">Натисніть на будь-яке слово, щоб побачити переклад. Підкреслені слова є в словнику.</p>
+      <div class="quiz" id="quiz"></div>
+    </article>
+  </section>
+
+  <section id="v-cards" hidden></section>
+  <section id="v-video" hidden></section>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="in">
+    <div class="row"><span class="en" id="s-en"></span><span class="tr" id="s-tr"></span><button class="btn close" id="s-close" aria-label="Закрити">✕</button></div>
+    <div class="acts"><button class="btn solid" id="s-add">+ У мої слова</button><button class="btn" id="s-say">▶ Вимова</button><a id="s-cam" target="_blank" rel="noopener">Cambridge 🔊 ↗</a><a id="s-gt" target="_blank" rel="noopener">Google Перекладач ↗</a></div>
+  </div>
+</div>
+<button class="stopfab" id="stopfab" hidden>■ Стоп</button>
+
+<script>
+const LEVELS={A1:"початківець",A2:"базовий",B1:"середній"};
+
+const DICT={girl:"дівчинка",little:"маленький",sits:"сидить",sit:"сидіти",sitting:"сидіти",river:"річка",sister:"сестра",hot:"спекотний",day:"день",
+reads:"читає",reading:"читає",book:"книжка",pictures:"малюнки",picture:"малюнок",bored:"нудно (їй нудно)",fun:"весело, цікаво",thinks:"думає",thought:"подумала",sleepy:"сонний",
+suddenly:"раптом",rabbit:"кролик",white:"білий",runs:"біжить",ran:"побіг(ла)",past:"повз",pink:"рожевий",eyes:"очі",late:"запізнююсь (be late — запізнюватися)",dear:"(Oh dear!) — Ой лишенько!",
+takes:"бере, дістає",took:"дістав(ла)",watch:"годинник (наручний або кишеньковий)",pocket:"кишеня",surprised:"здивований",jumps:"стрибає",jumped:"схопилася, стрибнула",after:"за, слідом",
+conversations:"розмови",use:"користь",felt:"почувалася",strange:"дивний",shall:"(I shall be) — я буду",waistcoat:"жилет",never:"ніколи",before:"раніше",across:"через",field:"поле",
+tired:"втомлений",bank:"берег",once:"одного разу",twice:"двічі",wondering:"роздумувала",wonder:"цікаво, чи…",daisy:"ромашка",chain:"ланцюжок (daisy-chain — віночок)",worth:"вартий",trouble:"клопіт",
+remarkable:"незвичайний",actually:"насправді",hurried:"поспішив",feet:"ноги, ступні",burning:"що горить",curiosity:"цікавість",time:"час",disappear:"зникнути",disappeared:"зник",large:"великий",hole:"нора, яма",hedge:"живопліт",
+goes:"іде",too:"теж; занадто",deep:"глибокий",falls:"падає",fell:"впала",fall:"падіння; падати",fallen:"впала",falling:"падала",slowly:"повільно",sees:"бачить",shelves:"полиці",shelf:"полиця",walls:"стіни",jar:"банка",
+says:"каже",said:"сказав(ла)",orange:"апельсиновий",marmalade:"джем",empty:"порожній",sad:"сумний",sadly:"сумно",cat:"кіт, кішка",miss:"сумувати за",bump:"бух!",thump:"гуп!",heap:"купа",leaves:"листя",hurt:"забилася",
+straight:"прямо",tunnel:"тунель",stop:"зупинитися",well:"колодязь",around:"навколо",full:"повний",cupboards:"шафи",great:"великий",disappointment:"розчарування",miles:"милі",maybe:"можливо",right:"прямо, якраз",through:"крізь",
+earth:"Земля",tonight:"сьогодні ввечері",landed:"приземлилася",sticks:"палиці",dry:"сухий",over:"закінчилося",dipped:"різко пішов униз",moment:"мить",found:"знайшла",plenty:"багато",happen:"статися",next:"далі",
+sides:"стінки",filled:"заповнені",passed:"пролітала повз",labelled:"з написом",end:"кінець",aloud:"вголос",centre:"центр",somewhere:"десь",near:"біля",bit:"(not a bit) — анітрохи",
+hall:"зала",doors:"двері",door:"двері",locked:"замкнений",glass:"скло; скляний",table:"стіл",tiny:"крихітний",gold:"золотий",golden:"золотий",key:"ключ",finds:"знаходить",opens:"відчиняє",opened:"відчинила",
+behind:"за, позаду",lovely:"чудовий",loveliest:"найчарівніший",garden:"сад",flowers:"квіти",small:"малий",bottle:"пляшечка",label:"етикетка, напис",drink:"пити; випий",drinks:"п'є",smaller:"менший",high:"високо; заввишки",
+low:"низький",round:"навколо",curtain:"завіса, шторка",fifteen:"п'ятнадцять",ten:"десять",inches:"дюйми (1 дюйм ≈ 2,5 см)",tried:"спробувала",lock:"замок",fitted:"підійшов",bright:"яскравий",cool:"прохолодний",fountains:"фонтани",
+even:"навіть",head:"голова",doorway:"дверний отвір",marked:"позначений",poison:"отрута",tasted:"скуштувала",taste:"скуштувати",curious:"дивний",feeling:"відчуття",shutting:"складаюся",telescope:"телескоп",
+soon:"скоро",reach:"дістати",lit:"освітлений",row:"ряд",lamps:"лампи",hanging:"що висять",roof:"стеля, дах",middle:"середина",ever:"колись",legged:"ногий (three-legged — триногий)",solid:"суцільний",
+except:"крім",second:"другий",delight:"радість",led:"вела",passage:"прохід",knelt:"стала на коліна",along:"уздовж",longed:"дуже хотіла",wander:"бродити",among:"серед",beds:"клумби",letters:"літери",
+ventured:"наважилася",finished:"допила",indeed:"справді",alas:"на жаль",poor:"бідолашна",forgotten:"забула",possibly:"ніяк",nice:"смачний, приємний",sees_:"",again:"знову",ago:"тому",
+oh:"о!",no:"ні",now:"тепер",very:"дуже",think:"думати",began:"почала",close:"близько",nothing:"нічого",whether:"чи",getting:"вставати; ставати",
+makes:"робить",made:"зроблений",making:"плести, робити",looked:"подивилася",look:"дивитися",quite:"досить",gets:"стає",help:"допомога",
+cries:"плаче",cry:"плакати",cried:"заплакала; вигукнула",box:"коробочка",cake:"тістечко",words:"слова",eat:"їсти; з'їж",eats:"їсть",ate:"з'їла",bigger:"більший",big:"великий",tall:"високий",ceiling:"стеля",
+goodbye:"до побачення",good:"добрий (good-bye — до побачення)",bye:"бувай",tears:"сльози",pool:"калюжа, ставок",floor:"підлога",written:"написаний",currants:"родзинки",grow:"рости",grew:"виросла",
+curiouser:"чимдалі дивовижніше (жартівливе слово)",speak:"говорити",english:"англійська",hit:"вдарилася",nine:"дев'ять",far:"далеко",away:"геть, далеко",lying:"лежачи",eye:"око",gallons:"галони, цілі відра",
+beautifully:"гарно",creep:"проповзти",way:"шлях, спосіб",larger:"більший",largest:"найбільший",struck:"вдарилася",fact:"(in fact) насправді",hopeless:"безнадійний",shedding:"проливаючи",half:"половина",four:"чотири",reaching:"сягаючи",opening:"розсуваюся",
+comes:"приходить",back:"назад",gloves:"рукавички",fan:"віяло",fans:"обмахується",fanned:"обмахувалася",fanning:"обмахуючись",duchess:"герцогиня",angry:"сердитий",angrily:"сердито",please:"будь ласка",sir:"пане",scared:"наляканий",
+drops:"впускає",dropped:"впустив(ла)",hands:"руки",hand:"рука",closed:"зачинений",shut:"зачинений",splash:"плюх!",water:"вода",salty:"солоний",salt:"сіль; солоний",heard:"почула",wearing:"був одягнений у",clothes:"одяг",pair:"пара",
+wait:"чекати",waiting:"чекати",wanted:"хотіла",quiet:"тихий",voice:"голос",fast:"швидко",picked:"підняла",still:"досі",different:"інший",person:"людина",quickly:"швидко",shrinking:"зменшення; що зменшується",stopped:"припинилося",
+worse:"гірше",slipped:"послизнулася",foot:"нога, ступня",chin:"підборіддя",pattering:"тупотіння",distance:"далечінь",returning:"що повертався",splendidly:"розкішно",dressed:"одягнений",kid:"(kid gloves) лайкові рукавички",
+trotting:"дріботів",hurry:"поспіх",muttering:"бурмочучи",savage:"лютий",kept:"змусив",desperate:"у відчаї",anyone:"будь-хто",timid:"несміливий",started:"здригнувся",violently:"сильно",darkness:"темрява",hard:"щосили",
+queer:"дивний",changed:"змінена",night:"ніч",rapidly:"швидко",cause:"причина",holding:"тримала",hastily:"поспішно",avoid:"уникнути",altogether:"зовсім",wept:"виплакала",
+swims:"пливе",swim:"плавати",swam:"попливла",swimming:"плавати",something:"щось",animal:"тварина",animals:"тварини",mouse:"миша",hello:"привіт",answer:"відповідати",french:"французька; французький",means:"означає",
+sorry:"вибач",like:"любити; як",dogs:"собаки",dog:"собака",many:"багато",duck:"качка",dodo:"птах додо",parrot:"папуга",eagle:"орел",land:"суша, берег",splashing:"хлюпалося",walrus:"морж",hippopotamus:"бегемот",
+remembered:"згадала",only:"лише",understand:"розуміти",perhaps:"можливо",first:"перший",sentence:"речення",shook:"тремтіла",fear:"страх",forgot:"забула",birds:"птахи",lory:"лорі (папуга)",eaglet:"орлятко",
+creatures:"створіння",whole:"увесь",party:"компанія",shore:"берег",nearer:"ближче",inquisitively:"допитливо",daresay:"мабуть",lesson:"урок",sudden:"раптовий",leap:"стрибок",seemed:"здавалося",quiver:"тремтіти",
+fright:"переляк",beg:"(I beg your pardon) перепрошую",pardon:"вибачення",shrill:"пронизливий",passionate:"палкий",crowded:"переповнений",several:"кілька",rather:"досить",feelings:"почуття",understand_:"",
+hello_:"",ma:"(фр.) моя",est:"(фр.) є",chatte:"(фр.) кішка",o:"о!",fell_:""};
+
+const BOOK=[
+{title:"Білий Кролик",en:"The White Rabbit",
+ text:{
+ A1:["Alice is a little girl. She sits by the river with her sister. It is a hot day.",
+  "Her sister reads a book. The book has no pictures. Alice is bored. “A book with no pictures is not fun,” she thinks. She is sleepy.",
+  "Suddenly, a White Rabbit runs past her. The rabbit has pink eyes. It says, “Oh dear! Oh dear! I am late!”",
+  "Then the rabbit takes a watch out of its pocket. Alice is very surprised. A rabbit with a watch? She jumps up and runs after it."],
+ A2:["Alice was sitting by the river with her sister, and she was very bored. Her sister was reading a book, but it had no pictures and no conversations. “What is the use of a book without pictures?” Alice thought.",
+  "It was a hot day, and Alice felt sleepy. Suddenly, a White Rabbit with pink eyes ran past her.",
+  "That was not very strange. Alice did not think it was strange when the Rabbit said, “Oh dear! Oh dear! I shall be late!”",
+  "But then the Rabbit took a watch out of its waistcoat pocket and looked at it. Alice had never seen a rabbit with a pocket or a watch before! She jumped up and ran across the field after it."],
+ B1:["Alice was beginning to get very tired of sitting by her sister on the bank of the river with nothing to do. Once or twice she had looked into the book her sister was reading, but it had no pictures or conversations in it. “And what is the use of a book,” thought Alice, “without pictures or conversations?”",
+  "The hot day made her feel very sleepy, and she was wondering whether making a daisy-chain would be worth the trouble of getting up, when suddenly a White Rabbit with pink eyes ran close by her.",
+  "There was nothing very remarkable in that, and Alice did not think it very strange to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!”",
+  "But when the Rabbit actually took a watch out of its waistcoat pocket, looked at it, and hurried on, Alice jumped to her feet. She had never before seen a rabbit with either a waistcoat pocket or a watch. Burning with curiosity, she ran across the field after it, just in time to see it disappear down a large rabbit-hole under the hedge."]},
+ quiz:[{q:"Why is Alice bored?",uk:"Чому Алісі нудно?",o:["Her sister's book has no pictures","It is raining","She is hungry"],a:0},
+  {q:"What does the Rabbit take out of its pocket?",uk:"Що Кролик дістає з кишені?",o:["A key","A watch","An apple"],a:1},
+  {q:"What colour are the Rabbit's eyes?",uk:"Якого кольору очі в Кролика?",o:["Blue","Green","Pink"],a:2}]},
+{title:"Униз кролячою норою",en:"Down the Rabbit-Hole",
+ text:{
+ A1:["The rabbit goes into a big hole. Alice goes into the hole too.",
+  "The hole is very deep. Alice falls down, down, down. She falls very slowly.",
+  "She sees shelves on the walls. She takes a jar from a shelf. The jar says “ORANGE MARMALADE”. But the jar is empty! Alice is sad.",
+  "Alice thinks about her cat, Dinah. “I miss you, Dinah!” she says. Then, bump! She is on a heap of leaves. She is not hurt."],
+ A2:["The rabbit-hole went straight on like a tunnel, and then it suddenly went down. Alice did not have time to stop. She fell into a very deep well.",
+  "She was falling very slowly, so she had time to look around. The walls of the well were full of cupboards and shelves. She took a jar from one of the shelves. It said “ORANGE MARMALADE”, but to her great disappointment it was empty.",
+  "Down, down, down. “I wonder how many miles I've fallen?” she said. “Maybe I will fall right through the Earth!” Then she began to think about her cat. “Dinah will miss me very much tonight,” she said sadly.",
+  "Suddenly, thump! thump! She landed on a heap of sticks and dry leaves, and the fall was over. She was not hurt at all."],
+ B1:["The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment to think about stopping herself before she found herself falling down a very deep well.",
+  "Either the well was very deep, or she fell very slowly, for she had plenty of time as she went down to look about her and to wonder what was going to happen next. The sides of the well were filled with cupboards and book-shelves. She took down a jar from one of the shelves as she passed; it was labelled “ORANGE MARMALADE”, but to her great disappointment it was empty.",
+  "Down, down, down. Would the fall never come to an end? “I wonder how many miles I've fallen by this time?” she said aloud. “I must be getting somewhere near the centre of the Earth.” Then she began talking about her cat: “Dinah'll miss me very much tonight, I should think!”",
+  "Suddenly, thump! thump! down she came upon a heap of sticks and dry leaves, and the fall was over. Alice was not a bit hurt, and she jumped up on to her feet in a moment."]},
+ quiz:[{q:"Where does Alice go after the Rabbit?",uk:"Куди Аліса біжить за Кроликом?",o:["Into a house","Down a rabbit-hole","Into the river"],a:1},
+  {q:"What is in the jar?",uk:"Що в банці?",o:["Nothing, it is empty","Orange marmalade","A key"],a:0},
+  {q:"Who is Dinah?",uk:"Хто така Діна?",o:["Alice's sister","The Rabbit","Alice's cat"],a:2}]},
+{title:"Пляшечка з написом «Випий мене»",en:"Drink Me",
+ text:{
+ A1:["Alice is in a long hall. There are many doors in the hall. But all the doors are locked.",
+  "On a glass table, she sees a tiny gold key. She finds a very little door. The key opens it!",
+  "Behind the door is a lovely garden with flowers. But the door is too small for Alice. She is sad.",
+  "Now there is a little bottle on the table. The label says “DRINK ME”. Alice drinks. She gets smaller and smaller! But oh no! The key is on the table, and the table is very high now."],
+ A2:["Alice was in a long, low hall. There were doors all round the hall, but they were all locked. How was she going to get out again?",
+  "Suddenly she saw a little table made of glass. On it was a tiny golden key. Behind a low curtain she found a little door, about fifteen inches high. She tried the key in the lock, and it fitted!",
+  "Alice opened the door and looked through it into the loveliest garden you ever saw, with bright flowers and cool fountains. But she could not even get her head through the doorway.",
+  "She went back to the table and found a little bottle on it. The label said “DRINK ME”. It was not marked “poison”, so Alice tasted it. It was very nice! “What a curious feeling!” said Alice. “I'm shutting up like a telescope!” Soon she was only ten inches high. But now the key was on the table, and she was too small to reach it!"],
+ B1:["Alice found herself in a long, low hall, which was lit up by a row of lamps hanging from the roof. There were doors all round the hall, but they were all locked, and she walked sadly down the middle, wondering how she was ever to get out again.",
+  "Suddenly she came upon a little three-legged table, all made of solid glass. There was nothing on it except a tiny golden key. On the second time round, she came upon a low curtain, and behind it was a little door about fifteen inches high. She tried the little golden key in the lock, and to her great delight it fitted!",
+  "Alice opened the door and found that it led into a small passage. She knelt down and looked along the passage into the loveliest garden you ever saw. How she longed to wander about among those beds of bright flowers and those cool fountains! But she could not even get her head through the doorway.",
+  "She went back to the table and found a little bottle on it, with a paper label that said “DRINK ME” in large letters. It was not marked “poison”, so Alice ventured to taste it, and finding it very nice, she very soon finished it off. “What a curious feeling!” said Alice. “I must be shutting up like a telescope.” And so it was indeed: she was now only ten inches high. But, alas for poor Alice! When she got to the door, she found she had forgotten the little golden key, and when she went back to the table for it, she found she could not possibly reach it."]},
+ quiz:[{q:"What does Alice find on the glass table?",uk:"Що Аліса знаходить на скляному столі?",o:["A tiny golden key","A bottle of milk","A watch"],a:0},
+  {q:"What can she see through the little door?",uk:"Що вона бачить крізь маленькі двері?",o:["The river","A lovely garden","Her sister"],a:1},
+  {q:"What happens after she drinks from the bottle?",uk:"Що стається, коли вона п'є з пляшечки?",o:["She gets very tall","She falls asleep","She gets very small"],a:2}]},
+{ch:2,title:"Тістечко з написом «З'їж мене»",en:"Eat Me",
+ text:{
+ A1:["Alice is very small now. She sits down and cries.",
+  "Then she sees a little box under the table. In the box there is a small cake. On the cake are the words “EAT ME”.",
+  "Alice eats the cake. She gets bigger and bigger! Now she is very, very tall. Her head is near the ceiling. She cannot see her feet!",
+  "“Goodbye, feet!” says Alice. She takes the little gold key. But now she is too big for the little door. She sits down and cries again. She cries and cries. Her tears make a big pool on the floor."],
+ A2:["Soon Alice saw a little glass box under the table. She opened it and found a very small cake. On the cake, the words “EAT ME” were written in currants. “Well, I'll eat it,” said Alice. “If it makes me bigger, I can reach the key. If it makes me smaller, I can go under the door.”",
+  "She ate the cake, and very soon she began to grow. “Curiouser and curiouser!” cried Alice. She was so surprised that she forgot how to speak good English.",
+  "She grew and grew until her head hit the ceiling of the hall. Now she was more than nine feet high! When she looked down at her feet, they were so far away that she said, “Goodbye, feet!”",
+  "She took the little golden key and hurried to the garden door. But now she could only look through it with one eye, lying on the floor. She sat down and began to cry. She cried gallons of tears, until there was a large pool all round her."],
+ B1:["Soon her eye fell on a little glass box that was lying under the table. She opened it, and found in it a very small cake, on which the words “EAT ME” were beautifully marked in currants. “Well, I'll eat it,” said Alice, “and if it makes me grow larger, I can reach the key; and if it makes me grow smaller, I can creep under the door; so either way I'll get into the garden.”",
+  "She ate a little bit, and very soon finished off the cake. “Curiouser and curiouser!” cried Alice (she was so much surprised that for the moment she quite forgot how to speak good English). “Now I'm opening out like the largest telescope that ever was! Good-bye, feet!”",
+  "Just then her head struck against the roof of the hall: in fact she was now more than nine feet high, and she at once took up the little golden key and hurried off to the garden door.",
+  "Poor Alice! It was as much as she could do, lying down on one side, to look through into the garden with one eye; but to get through was more hopeless than ever. She sat down and began to cry again, shedding gallons of tears, until there was a large pool all round her, about four inches deep and reaching half down the hall."]},
+ quiz:[{q:"What is written on the cake?",uk:"Що написано на тістечку?",o:["DRINK ME","EAT ME","OPEN ME"],a:1},
+  {q:"What happens after Alice eats the cake?",uk:"Що стається, коли Аліса з'їдає тістечко?",o:["She gets very tall","She gets very small","She falls asleep"],a:0},
+  {q:"What makes the big pool?",uk:"Звідки взялася велика калюжа?",o:["Rain","A river","Alice's tears"],a:2}]},
+{ch:2,title:"Віяло й рукавички",en:"The Fan and the Gloves",
+ text:{
+ A1:["Then the White Rabbit comes back. He has white gloves and a fan. “Oh! The Duchess! She will be angry! I am late!” he says.",
+  "Alice says, “Please, sir…” The Rabbit is very scared. He drops the gloves and the fan and runs away.",
+  "Alice takes the fan. It is hot in the hall, so she fans herself. Then she looks at her hands. Oh! She is small again!",
+  "Alice runs to the little door. But the door is closed, and the key is on the table again. Then, splash! Alice falls into water. It is salty water. It is the pool of her tears!"],
+ A2:["After some time, Alice heard little feet. It was the White Rabbit again. He was wearing nice clothes, and he had a pair of white gloves in one hand and a big fan in the other. “Oh! The Duchess, the Duchess! She will be so angry if I make her wait!” he said.",
+  "Alice wanted help, so she said in a quiet voice, “If you please, sir…” The Rabbit jumped, dropped the gloves and the fan, and ran away into the dark as fast as he could.",
+  "Alice picked up the fan and the gloves. The hall was very hot, so she fanned herself. “How strange everything is today!” she said. “Am I still me? Or am I a different person?” Then she looked at her hands and saw that she had put on one of the Rabbit's little gloves. She was getting small again!",
+  "She quickly dropped the fan, and the shrinking stopped. She ran to the little door, but it was shut, and the golden key was on the glass table again. “Things are worse than ever!” thought Alice. Just then her foot slipped, and splash! She was up to her chin in salt water. It was the pool of tears that she had cried when she was nine feet high!"],
+ B1:["After a time she heard a little pattering of feet in the distance. It was the White Rabbit returning, splendidly dressed, with a pair of white kid gloves in one hand and a large fan in the other. He came trotting along in a great hurry, muttering to himself, “Oh! the Duchess, the Duchess! Oh! won't she be savage if I've kept her waiting!”",
+  "Alice felt so desperate that she was ready to ask help of anyone, so when the Rabbit came near her, she began, in a low, timid voice, “If you please, sir…” The Rabbit started violently, dropped the white kid gloves and the fan, and hurried away into the darkness as hard as he could go.",
+  "Alice took up the fan and gloves, and, as the hall was very hot, she kept fanning herself all the time she went on talking: “Dear, dear! How queer everything is today! I wonder if I've been changed in the night?” As she said this, she looked down at her hands, and was surprised to see that she had put on one of the Rabbit's little white kid gloves. She was shrinking rapidly!",
+  "She soon found out that the cause of this was the fan she was holding, and she dropped it hastily, just in time to avoid shrinking away altogether. She ran back to the little door, but it was shut again, and the little golden key was lying on the glass table as before. Just then her foot slipped, and in another moment, splash! she was up to her chin in salt water. It was the pool of tears which she had wept when she was nine feet high."]},
+ quiz:[{q:"What does the Rabbit drop?",uk:"Що впускає Кролик?",o:["A key and a bottle","Gloves and a fan","His watch"],a:1},
+  {q:"Why does Alice get small again?",uk:"Чому Аліса знову стає маленькою?",o:["Because of the fan","Because of the cake","Because she is sad"],a:0},
+  {q:"Where does Alice fall?",uk:"Куди падає Аліса?",o:["Into the river","Down a rabbit-hole","Into the pool of her tears"],a:2}]},
+{ch:2,title:"Миша в калюжі сліз",en:"The Mouse in the Pool",
+ text:{
+ A1:["Alice swims in the pool. Then she sees something in the water. Is it a big animal? No, it is a little mouse.",
+  "“Hello, Mouse!” says Alice. The mouse does not answer. “Maybe it is a French mouse,” Alice thinks. So she says in French, “Où est ma chatte?” That means “Where is my cat?”",
+  "The mouse jumps in the water. It is very scared! “Oh, sorry!” says Alice. “You do not like cats!” “No, I do not like cats!” says the mouse. “And I do not like dogs!”",
+  "Now there are many animals in the pool: a duck, a dodo, a parrot, an eagle and more. Alice swims to the land, and all the animals swim after her."],
+ A2:["Alice was swimming in the pool when she heard something splashing near her. At first she thought it was a walrus or a hippopotamus. Then she remembered how small she was, and she saw that it was only a mouse.",
+  "“O Mouse, do you know the way out of this pool?” said Alice. The Mouse looked at her but said nothing. “Perhaps it doesn't understand English,” thought Alice. “Maybe it is a French mouse.” So she said the first sentence from her French book: “Où est ma chatte?” which means “Where is my cat?”",
+  "The Mouse jumped out of the water and shook with fear. “Oh, I'm sorry!” cried Alice. “I forgot that you don't like cats.” “Not like cats!” cried the Mouse angrily. “Would YOU like cats if you were me?” Then Alice talked about a nice little dog, but that made the Mouse even more afraid.",
+  "By now the pool was full of birds and animals that had fallen into it: a Duck and a Dodo, a Lory and an Eaglet, and many other strange creatures. Alice led the way, and the whole party swam to the shore."],
+ B1:["Just then she heard something splashing about in the pool a little way off, and she swam nearer to make out what it was. At first she thought it must be a walrus or hippopotamus, but then she remembered how small she was now, and she soon made out that it was only a mouse that had slipped in like herself.",
+  "“Would it be of any use, now,” thought Alice, “to speak to this mouse?” So she began: “O Mouse, do you know the way out of this pool? I am very tired of swimming about here, O Mouse!” The Mouse looked at her rather inquisitively, but it said nothing. “Perhaps it doesn't understand English,” thought Alice; “I daresay it's a French mouse.” So she began again: “Où est ma chatte?” which was the first sentence in her French lesson-book.",
+  "The Mouse gave a sudden leap out of the water, and seemed to quiver all over with fright. “Oh, I beg your pardon!” cried Alice hastily, afraid that she had hurt the poor animal's feelings. “I quite forgot you didn't like cats.” “Not like cats!” cried the Mouse, in a shrill, passionate voice. “Would YOU like cats if you were me?”",
+  "The pool was getting quite crowded with the birds and animals that had fallen into it: there were a Duck and a Dodo, a Lory and an Eaglet, and several other curious creatures. Alice led the way, and the whole party swam to the shore."]},
+ quiz:[{q:"Who is in the pool with Alice?",uk:"Хто в калюжі разом з Алісою?",o:["The White Rabbit","A mouse","Dinah the cat"],a:1},
+  {q:"What does “Où est ma chatte?” mean?",uk:"Що означає «Où est ma chatte?»",o:["Where is my cat?","Hello, Mouse!","I am lost"],a:0},
+  {q:"What does the Mouse NOT like?",uk:"Чого НЕ любить Миша?",o:["Water","French","Cats and dogs"],a:2}]}
+];
+
+const VIDEOS={
+ A1:[{t:"BBC Learning English для початківців",d:"Короткі уроки від BBC: слова, фрази, вимова.",q:"BBC Learning English beginners"},
+  {t:"Аліса в Країні чудес простою англійською",d:"Ця ж історія для дітей і початківців. Ви вже знаєте сюжет, тому розуміти буде легше.",q:"Alice in Wonderland story in English for beginners"},
+  {t:"English Singsing",d:"Дуже прості діалоги й пісеньки. Підходить, щоб звикнути до звучання мови.",q:"English Singsing"},
+  {t:"Повільна англійська на слух",d:"Аудіювання рівня A1 з повільним мовленням.",q:"English listening practice A1 slow"}],
+ A2:[{t:"VOA: Let's Learn English",d:"Серіал-курс від VOA Learning English. Прості сцени з життя, повільне мовлення.",q:"VOA Learning English Let's Learn English"},
+  {t:"BBC: English in a Minute",d:"Хвилинні пояснення фраз і граматики.",q:"BBC Learning English English In A Minute"},
+  {t:"Аліса: адаптована аудіокнига",d:"Адаптовані версії книжки для рівня A2, щоб послухати те, що ви читаєте.",q:"Alice in Wonderland graded reader level 2 audiobook"},
+  {t:"Аудіювання A2",d:"Короткі тексти з субтитрами.",q:"English listening practice A2"}],
+ B1:[{t:"BBC: 6 Minute English",d:"Шість хвилин живої розмови на цікаві теми, з поясненням слів.",q:"BBC Learning English 6 Minute English"},
+  {t:"Easy English",d:"Вуличні інтерв'ю зі справжніми людьми, з субтитрами англійською.",q:"Easy English street interviews"},
+  {t:"Аліса: оригінальна аудіокнига",d:"Повний оригінальний текст. Слухайте розділ, який щойно прочитали на рівні B1.",q:"Alice's Adventures in Wonderland audiobook"},
+  {t:"VOA: News Words",d:"Слова з новин, пояснені за хвилину.",q:"VOA Learning English News Words"}]
+};
+
+const CHAPTERS={1:["Down the Rabbit-Hole","Униз кролячою норою"],2:["The Pool of Tears","Калюжа сліз"],3:["A Caucus-Race and a Long Tale","Перегони по колу"],4:["The Rabbit Sends in a Little Bill","Кролик посилає Білла"],5:["Advice from a Caterpillar","Порада Гусениці"],6:["Pig and Pepper","Порося і перець"],7:["A Mad Tea-Party","Божевільне чаювання"],8:["The Queen's Croquet-Ground","Королівський крокет"],9:["The Mock Turtle's Story","Історія Фальшивого Черепаха"],10:["The Lobster Quadrille","Кадриль з омарами"],11:["Who Stole the Tarts?","Хто вкрав пиріжки?"],12:["Alice's Evidence","Свідчення Аліси"]};
+/*@@CHAPTERS@@*/
+BOOK.forEach(p=>{if(!p.ch)p.ch=1});
+
+/* ---------- state ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let level=store.get("lvl","A1"); if(!LEVELS[level]) level="A1";
+let part=store.get("part",0); if(!BOOK[part]) part=0;
+let saved=store.get("saved",[]);      // [{en,uk}]
+let known=store.get("known",[]);      // ["word"]
+let done=store.get("done",{});        // {"A1-0":true}
+let view="read";
+
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function lookup(w){
+  w=w.toLowerCase().replace(/[’']s$/,"").replace(/[’'](ll|ve|m|re|d)$/,"");
+  const tries=[w];
+  if(w.endsWith("ies"))tries.push(w.slice(0,-3)+"y");
+  if(w.endsWith("es"))tries.push(w.slice(0,-2));
+  if(w.endsWith("s"))tries.push(w.slice(0,-1));
+  if(w.endsWith("ed"))tries.push(w.slice(0,-2),w.slice(0,-1));
+  if(w.endsWith("ing"))tries.push(w.slice(0,-3),w.slice(0,-3)+"e");
+  for(const t of tries) if(DICT[t]) return {base:t,uk:DICT[t]};
+  return null;
+}
+
+/* ---------- speech: Claude voice online (tts), else the device voice ---------- */
+let tts=null, ttsOff=false;
+const hasDevice="speechSynthesis" in window;
+let canSpeak=hasDevice;
+function showStop(on){$("stopfab").hidden=!on}
+function deviceSay(text,rate){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=rate;
+    const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^en(-|_)GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang)); if(v)u.voice=v;
+    u.onstart=()=>showStop(true);u.onend=u.onerror=()=>showStop(false);
+    speechSynthesis.speak(u)}catch(e){}
+}
+function say(what,rate){
+  rate=rate||({A1:.8,A2:.9,B1:1}[level]);
+  if(ttsOff) return;
+  const lines=Array.isArray(what)?what:[what];
+  if(tts){
+    tts.speak(lines.map(t=>({text:t})),{language:"en",rate:Math.max(.7,rate)}).catch(e=>{
+      const c=e&&e.code;
+      if(c==="not_granted"){ttsOff=true;tts=null;refreshSpeak()}
+      else if(c==="unavailable"){tts=null;refreshSpeak()}
+    });
+    return;
+  }
+  if(hasDevice) deviceSay(lines.join(" "),rate);
+}
+function stopSpeak(){if(tts)tts.stop().catch(()=>{});if(hasDevice)try{speechSynthesis.cancel()}catch(e){}showStop(false)}
+function refreshSpeak(){
+  canSpeak=!ttsOff&&(!!tts||hasDevice);
+  $("speak").hidden=!canSpeak; $("s-say").hidden=!canSpeak;
+  document.querySelectorAll(".say").forEach(b=>b.hidden=!canSpeak);
+  $("voiceNote").textContent=tts?"🔊 голос Claude":(canSpeak?"🔊 голос пристрою":"озвучка вимкнена, вимову слів слухайте в Cambridge");
+}
+(async()=>{
+  try{const t=window.claude&&window.claude.use?await window.claude.use("tts"):null;
+    if(t){tts=t;t.onState(({state})=>showStop(state!=="idle"))}}catch(e){}
+  refreshSpeak();
+})();
+$("stopfab").onclick=stopSpeak;
+const camUrl=w=>"https://dictionary.cambridge.org/dictionary/english/"+encodeURIComponent(w.toLowerCase());
+
+/* ---------- render ---------- */
+function renderLevels(){
+  const box=$("levels"); box.querySelectorAll("button").forEach(b=>b.remove());
+  for(const L in LEVELS){const b=document.createElement("button");b.className="chip";b.innerHTML=L+"<small>"+LEVELS[L]+"</small>";
+    b.setAttribute("aria-pressed",L===level);b.onclick=()=>{level=L;store.set("lvl",L);closeSheet();render()};box.appendChild(b)}
+}
+function renderParts(){
+  const ch=BOOK[part].ch;
+  const sel=$("chap");
+  sel.innerHTML=Object.keys(CHAPTERS).map(c=>{const all=BOOK.map((p,i)=>[p,i]).filter(([p])=>p.ch==c);const ok=all.length&&all.every(([,i])=>done[level+"-"+i]);return `<option value="${c}"${c==ch?" selected":""}>${c}. ${esc(CHAPTERS[c][1])}${ok?" ✓":""}</option>`}).join("");
+  sel.onchange=()=>{const i=BOOK.findIndex(p=>p.ch==sel.value);if(i>=0)goPart(i)};
+  let k=0;
+  $("parts").innerHTML=BOOK.map((p,i)=>{if(p.ch!==ch)return "";k++;return `<button class="part" aria-pressed="${i===part}" data-i="${i}"><b>Частина ${k} ${done[level+"-"+i]?'<span class="done">✓</span>':""}</b>${esc(p.en)}</button>`}).join("");
+  $("parts").querySelectorAll(".part").forEach(b=>b.onclick=()=>goPart(+b.dataset.i));
+}
+function goPart(i){part=i;store.set("part",part);closeSheet();stopSpeak();render();window.scrollTo({top:0})}
+function renderText(){
+  const p=BOOK[part];
+  $("ptitle").textContent=p.en;
+  const paras=p.text[level];
+  const words=paras.join(" ").split(/\s+/).length;
+  $("pmeta").textContent=`${p.title} · ${level} · ${words} слів · ≈${Math.max(1,Math.round(words/({A1:60,A2:90,B1:120}[level])))} хв`;
+  $("text").innerHTML=paras.map(t=>"<p>"+t.split(/([A-Za-z]+(?:[’'][a-z]+)?)/).map((s,i)=>i%2?`<span class="w${lookup(s)?" k":""}" tabindex="0" role="button">${esc(s)}</span>`:esc(s)).join("")+"</p>").join("");
+  $("speak").hidden=!canSpeak;
+  $("speak").onclick=()=>say(paras);
+}
+function renderQuiz(){
+  const p=BOOK[part]; const ans={};
+  $("quiz").innerHTML=`<h3>Перевірте себе</h3>`+p.quiz.map((q,qi)=>`<div class="q"><p>${esc(q.q)}<br><span class="uk">${esc(q.uk)}</span></p><div class="opts">${q.o.map((o,oi)=>`<button class="opt" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join("")}</div></div>`).join("")+`<p class="result" id="res" aria-live="polite"></p>`+(part<BOOK.length-1?`<button class="btn solid nextbtn" id="nextp">Наступна частина →</button>`:`<p class="result">Це кінець книжки. Ви молодець! 🎉</p>`);
+  if($("nextp"))$("nextp").onclick=()=>goPart(part+1);
+  $("quiz").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const qi=+b.dataset.q, oi=+b.dataset.o; if(qi in ans) return;
+    ans[qi]=oi===p.quiz[qi].a;
+    b.classList.add(ans[qi]?"right":"wrong");
+    if(!ans[qi]) $("quiz").querySelector(`.opt[data-q="${qi}"][data-o="${p.quiz[qi].a}"]`).classList.add("right");
+    if(Object.keys(ans).length===p.quiz.length){
+      const ok=Object.values(ans).filter(Boolean).length;
+      $("res").textContent=ok===p.quiz.length?`Чудово! ${ok} з ${p.quiz.length}. Частину пройдено ✓`:`${ok} з ${p.quiz.length}. Перечитайте текст і спробуйте ще раз (перемкніть частину туди й назад).`;
+      if(ok===p.quiz.length){done[level+"-"+part]=true;store.set("done",done);renderParts()}
+    }
+  });
+}
+
+/* word sheet */
+let cur=null, curEl=null;
+function openWord(el){
+  if(curEl) curEl.classList.remove("on");
+  curEl=el; el.classList.add("on");
+  const w=el.textContent, f=lookup(w);
+  cur={en:(f?f.base:w.toLowerCase()),uk:f?f.uk:""};
+  $("s-en").textContent=cur.en;
+  $("s-tr").textContent=f?"— "+f.uk:"— цього слова немає в міні-словнику";
+  $("s-gt").href="https://translate.google.com/?sl=en&tl=uk&op=translate&text="+encodeURIComponent(w);
+  $("s-cam").href=camUrl(cur.en);
+  const has=saved.some(s=>s.en===cur.en);
+  $("s-add").textContent=has?"✓ Уже в моїх словах":"+ У мої слова"; $("s-add").disabled=has||!f;
+  $("s-add").hidden=!f;
+  $("s-say").hidden=!canSpeak;
+  $("sheet").hidden=false;
+  say(w,.8);
+}
+function closeSheet(){$("sheet").hidden=true;if(curEl)curEl.classList.remove("on");curEl=null}
+$("text").addEventListener("click",e=>{const el=e.target.closest(".w");if(el)openWord(el)});
+$("text").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("w")){e.preventDefault();openWord(e.target)}});
+$("s-close").onclick=closeSheet;
+$("s-say").onclick=()=>cur&&say(cur.en,.8);
+$("s-add").onclick=()=>{if(!cur||!cur.uk)return;saved.push(cur);store.set("saved",saved);$("s-add").textContent="✓ Додано";$("s-add").disabled=true;updateCount()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden){e.preventDefault();closeSheet()}});
+
+/* cards */
+let deck=[],idx=0,flipped=false;
+function buildDeck(){deck=saved.filter(s=>!known.includes(s.en)).sort(()=>Math.random()-.5);idx=0;flipped=false}
+function updateCount(){$("cnt").textContent=saved.filter(s=>!known.includes(s.en)).length}
+function renderCards(){
+  const v=$("v-cards");
+  const left=deck.length-idx;
+  if(!saved.length){v.innerHTML=`<div class="card empty"><p><b>Тут з'являться ваші слова.</b></p><p>Натискайте на слова в книжці й додавайте їх кнопкою «+ У мої слова». Або додайте одразу всі слова з поточної частини.</p><button class="btn solid" id="addall">Додати слова з частини ${part+1}</button></div>`;}
+  else if(left<=0){v.innerHTML=`<div class="card empty"><p><b>Усі картки повторено! 🎉</b></p><p>Вивчено слів: ${known.length}. У повторенні: ${saved.length-known.length}.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn solid" id="again">Повторити ще раз</button><button class="btn" id="addall">Додати слова з частини ${part+1}</button>${known.length?'<button class="btn" id="reset">Повернути вивчені</button>':""}</div></div>`;}
+  else{const c=deck[idx];
+    v.innerHTML=`<div class="card"><div class="stats"><span>Картка ${idx+1} з ${deck.length}</span><span>Вивчено: ${known.length}</span></div>
+    <button class="flash" id="flip">${flipped?`<div><div class="big">${esc(c.uk)}</div><div class="small">${esc(c.en)}</div></div>`:`<div><div class="big">${esc(c.en)}</div><div class="small">Натисніть, щоб побачити переклад</div></div>`}</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="again1">Ще повторю</button><button class="btn solid" id="know">Знаю ✓</button>${canSpeak?'<button class="btn" id="sayc">▶ Вимова</button>':""}</div></div>`;
+    $("flip").onclick=()=>{flipped=!flipped;renderCards()};
+    const sayNext=()=>{if(deck[idx])say(deck[idx].en,.8)};
+    $("again1").onclick=()=>{deck.push(deck[idx]);idx++;flipped=false;renderCards();sayNext()};
+    $("know").onclick=()=>{known.push(c.en);store.set("known",known);idx++;flipped=false;updateCount();renderCards();sayNext()};
+    if(canSpeak)$("sayc").onclick=()=>say(c.en,.8);
+  }
+  const learn=saved.filter(s=>!known.includes(s.en));
+  if(learn.length){
+    const box=document.createElement("div");box.className="wl";
+    box.innerHTML=`<h3>Слова на вивчення (${learn.length})</h3><p class="hint">Натисніть 🔊, щоб почути слово. У Cambridge є запис живого диктора, британська й американська вимова.</p>
+    <ul class="wlist">${learn.map(s=>`<li><button class="btn say" data-w="${esc(s.en)}" aria-label="Послухати ${esc(s.en)}"${canSpeak?"":" hidden"}>🔊</button><span><b>${esc(s.en)}</b><span class="u">${esc(s.uk)}</span></span><a href="${camUrl(s.en)}" target="_blank" rel="noopener">Cambridge ↗</a></li>`).join("")}</ul>`;
+    v.appendChild(box);
+  }
+  const aa=$("addall"); if(aa) aa.onclick=()=>{
+    const txt=BOOK[part].text[level].join(" ");
+    const seen=new Set(saved.map(s=>s.en));
+    (txt.match(/[A-Za-z]+(?:[’'][a-z]+)?/g)||[]).forEach(w=>{const f=lookup(w);if(f&&!seen.has(f.base)&&f.base.length>3){seen.add(f.base);saved.push({en:f.base,uk:f.uk})}});
+    store.set("saved",saved);updateCount();buildDeck();renderCards()};
+  const ag=$("again"); if(ag) ag.onclick=()=>{buildDeck();renderCards()};
+  const rs=$("reset"); if(rs) rs.onclick=()=>{known=[];store.set("known",known);updateCount();buildDeck();renderCards()};
+}
+
+$("v-cards").addEventListener("click",e=>{const b=e.target.closest(".say[data-w]");if(b)say(b.dataset.w,.8)});
+
+/* videos */
+function renderVideos(){
+  $("v-video").innerHTML=`<h2 style="font-family:var(--read);font-weight:600;margin:0 0 4px">Відео для рівня ${level}</h2>
+  <p class="sub">Кожне посилання відкриває пошук YouTube з підібраними відео. Змініть рівень угорі, і список зміниться.</p>
+  <ul class="vlist">${VIDEOS[level].map(v=>`<li><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(v.q)}" target="_blank" rel="noopener"><b>${esc(v.t)} ↗</b><span>${esc(v.d)}</span></a></li>`).join("")}</ul>
+  <div class="tips"><b>Як дивитися з користю</b><ul>
+  <li>Вмикайте субтитри англійською, не українською.</li>
+  <li>Якщо швидко, поставте швидкість 0,75 у налаштуваннях відео.</li>
+  <li>Одне коротке відео двічі корисніше, ніж три довгі один раз.</li>
+  <li>Нові слова з відео записуйте й питайте мене в чаті.</li></ul></div>`;
+}
+
+function setView(v){
+  view=v;
+  ["read","cards","video"].forEach(n=>{$("v-"+n).hidden=n!==v;$("t-"+n).setAttribute("aria-selected",n===v)});
+  closeSheet();
+  if(v==="cards"){buildDeck();renderCards()}
+  if(v==="video")renderVideos();
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>setView(t.dataset.view));
+
+function render(){renderLevels();renderParts();renderText();renderQuiz();updateCount();if(view==="video")renderVideos();if(view==="cards"){buildDeck();renderCards()}}
+render();setView("read");
+</script>
